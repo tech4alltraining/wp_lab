@@ -2,10 +2,22 @@
   {
     "listing": "/experiments/index.html",
     "items": [
-      "/experiments/exp01-control-structures.html",
-      "/experiments/exp02-arrays.html",
-      "/experiments/exp03-sessions-cookies.html",
-      "/experiments/exp04-files.html"
+      "/experiments/exp01-calculator.html",
+      "/experiments/exp02-armstrong.html",
+      "/experiments/exp03-electricity-bill.html",
+      "/experiments/exp04-temperature.html",
+      "/experiments/exp05-movie-ticket.html",
+      "/experiments/exp06-grocery.html",
+      "/experiments/exp07-student-search.html",
+      "/experiments/exp08-result-lookup.html",
+      "/experiments/exp09-yearly-sales.html",
+      "/experiments/exp10-inventory.html",
+      "/experiments/exp11-refresh-counter.html",
+      "/experiments/exp12-theme.html",
+      "/experiments/exp13-tax-preference.html",
+      "/experiments/exp14-language.html",
+      "/experiments/exp15-store-form-data.html",
+      "/experiments/exp16-file-counter.html"
     ]
   }
 ]
