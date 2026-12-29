@@ -5,7 +5,7 @@ draft: true
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 6](../experiments/exp06-crud.qmd).
+Finish [Experiment 18](../experiments/exp18-student-management.qmd).
 :::
 
 ## Three jobs, three places
@@ -43,4 +43,4 @@ Two practice demos: split the student list into three files; follow one Laravel 
 
 ## Next
 
-[Experiment 7](../experiments/exp07-frameworks.qmd) builds a site with one of these.
+[Experiment 19](../experiments/exp19-frameworks.qmd) builds a site with one of these.

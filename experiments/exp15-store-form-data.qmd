@@ -1,0 +1,175 @@
+---
+title: "Experiment 15: Store form data in a file"
+description: "Save users from a form in users.txt and show them as a table. (CO2, M2.02)"
+order: 15
+lab:
+  exp: "15"
+  title: "Store form data in a file"
+  aim: "To store the name, email and age entered in a form in the text file users.txt, and to read the file back and display it as a table."
+  project: "exp15"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None (data/users.txt)"
+  entry: "save_user.php"
+  scripts: "save_user.php, view_users.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Module 5](../modules/05-files.qmd). You should know why mode `"w"` is dangerous for a list that must grow.
+:::
+
+## Concept primer
+
+Here data **outlives the visitor** for the first time. Close the browser, restart the computer, and the users are still there.
+
+```{mermaid}
+flowchart LR
+    F[Form] -->|POST| S[save_user.php]
+    S -->|adds one line| T[(users.txt)]
+    S -->|redirect| V[view_users.php]
+    T -->|all lines| V
+    V --> H[HTML table]
+```
+
+One page writes and another reads. They share nothing except the file. An application with a database has the same shape.
+
+Two decisions come before the code:
+
+- **The format.** One line per user, with commas between the values (CSV). `fputcsv` and `fgetcsv` handle names that contain commas or quotes.
+- **The place.** Everything in `htdocs` can be opened from a browser. If `users.txt` sits there unprotected, **anyone can read every email address**. So the file goes in its own folder, `data`, and a file named `.htaccess` tells Apache to refuse requests for it.
+
+## Practice demos
+
+### Demo 1: add against erase
+
+```{.php filename="demos/visit-log.php"}
+{{< include ../code/demos/visit-log.php >}}
+```
+
+Open `data/visits.txt` in your editor and refresh the page a few times. One line appears for each visit.
+
+**Now change it:** remove `FILE_APPEND | `. Each visit now erases the lines before it.
+
+### Demo 2: write a line and read it back
+
+```{.php filename="demos/csv-line.php"}
+{{< include ../code/demos/csv-line.php >}}
+```
+
+The name contains a comma, and comes back correctly.
+
+**Now change it:** use the name `Anu "A" K` and look at the stored line. The quotes are doubled in the file and correct again when read.
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Path | `__DIR__ . "/data/users.txt"` | Correct wherever the page is opened from |
+| Email check | `filter_var($email, FILTER_VALIDATE_EMAIL)` | Gives `false` if the address is badly formed |
+| Open to add | `fopen($path, "a")` | Creates the file if needed; `false` if it cannot |
+| Wait for your turn | `flock($file, LOCK_EX)` | Two people saving together do not mix lines |
+| Write | `fputcsv($file, [$name, $email, $age], escape: "")` | One line, with quotes where needed |
+| Read | `while (($row = fgetcsv(...)) !== false)` | One line at a time, until the end |
+| Close | `fclose($file)` | Also releases the lock |
+
+`foreach ($users as [$name, $email, $age])` splits each row into three variables as it goes.
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| *Permission denied* | On macOS and Linux, Apache runs as another user and may not write in your folder | Ask your instructor to give Apache write permission on `data` only |
+| *No such file or directory* when saving | The folder `data` does not exist | Create it; `fopen` makes files, not folders |
+| Only the last user is in the file | Mode `"w"` was used | Use `"a"` |
+
+## Where this fits in a full application
+
+`users.txt` is a table with three columns and no database. Try to change one person's age, and you must rewrite the whole file. Try to refuse a repeated email, and you must read every line first. Those two problems are why Experiment 17 moves to MySQL.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache.
+2. In `wplab`, create the folder `exp15`, and inside it the folder `data`.
+3. Save the protection file below as `exp15/data/.htaccess`. The name begins with a dot and has no other ending.
+4. Save the two programs in `exp15`. They use `wplab/style.css` from Experiment 1.
+5. Open `http://localhost/wplab/exp15/save_user.php`, add at least five users, and check the table.
+6. Open `data/users.txt` in your editor and compare it with the table.
+7. Open `http://localhost/wplab/exp15/data/users.txt` in the browser. Apache must answer *Forbidden*.
+
+```{.apache filename="exp15/data/.htaccess"}
+{{< include ../code/exp15/data/.htaccess >}}
+```
+
+```{.php filename="exp15/save_user.php"}
+{{< include ../code/exp15/save_user.php >}}
+```
+
+```{.php filename="exp15/view_users.php"}
+{{< include ../code/exp15/view_users.php >}}
+```
+
+| Name | Email | Age | Expected |
+|---|---|---|---|
+| Anu | anu@example.com | 19 | Data Saved Successfully |
+| Anu | anu | 19 | Enter a valid email address. |
+| *(empty)* | anu@example.com | 19 | Enter a name. |
+| Anu | anu@example.com | 0 | Enter an age from 1 to 120. |
+
+### Sample UI
+
+Layout: `save_user.php` shows a form with three boxes and an error box above it. `view_users.php` shows a table with the columns Name, Email and Age.
+
+![A badly formed email is refused](../images/exp15-add.png){.shot}
+
+![The saved users](../images/exp15-view.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+Form data was stored in a text file, and was read back and displayed as a table.
+
+## Legacy manual notes
+
+This is Experiment 18 of the printed manual. The display page is new.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **The aim** in the manual includes four lines about patient records. They belong to another experiment and are left out.
+- **`users.txt` beside the program** can be downloaded by anyone. Here it is in a protected folder.
+- **`Name: ... | Email: ...`** breaks if a name contains `|`. CSV has a rule for this.
+- **No checks in PHP.** The manual relies on `required`, which runs only in the browser.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Show the number of saved users above the table.
+2. Refuse an email that is already in the file.
+3. Add a "Delete all" button that asks for confirmation. Use POST.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. `count($users)`.
+2. Read the file as `view_users.php` does and compare `$row[1]` with the new email, before opening the file to add.
+3. `file_put_contents($path, "")` empties it. Put `onsubmit="return confirm('Delete all users?')"` on the form.
+:::
+
+## Viva questions
+
+1. What is the difference between modes `"w"` and `"a"`?
+2. Why must `users.txt` not be reachable from the browser?
+3. Why is a file a poor choice for a bank's accounts?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. `"w"` erases the file first; `"a"` keeps it and adds at the end.
+2. It holds personal data, and the server would send it to anyone who knows the address.
+3. Changing one record means rewriting the file, nothing checks the data, and many users at once are hard to handle.
+:::
+
+## Next
+
+[Experiment 16: Count characters, words and lines](exp16-file-counter.qmd).

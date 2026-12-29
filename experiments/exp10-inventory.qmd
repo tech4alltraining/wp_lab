@@ -1,0 +1,147 @@
+---
+title: "Experiment 10: Inventory updater"
+description: "Sell products, reduce the stock, and list what has run out. (CO1, M1.02)"
+order: 10
+lab:
+  exp: "10"
+  title: "Inventory updater"
+  aim: "To keep product stock in an associative array, reduce it when a purchase is made, and move products with no stock to an out-of-stock list."
+  project: "exp10"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "inventory.php"
+  scripts: "inventory.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 9](exp09-yearly-sales.qmd).
+:::
+
+## Concept primer
+
+This is the first program that **changes** its data. A purchase must pass three questions, in this order:
+
+```{mermaid}
+flowchart LR
+    A[Purchase] --> B{Product exists?}
+    B -->|no| X[Not in the shop]
+    B -->|yes| C{Whole number, 1 or more?}
+    C -->|no| Y[Ask again]
+    C -->|yes| D{Enough stock?}
+    D -->|no| Z[Insufficient stock]
+    D -->|yes| E[Reduce the stock]
+```
+
+The order matters. The stock of a product that does not exist cannot be compared with anything.
+
+The form uses **POST**, because a purchase changes something.
+
+## Practice demos
+
+### Demo 1: a dropdown built from an array
+
+```{.php filename="demos/dropdown.php"}
+{{< include ../code/demos/dropdown.php >}}
+```
+
+Choose a city, then edit the address to `?city=Paris`. **A dropdown limits what honest users can choose, not what can be sent**, so PHP checks the value against the same array.
+
+**Now change it:** add a fourth city. How many lines did you change?
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Exists? | `array_key_exists($product, $stock)` | Checked even though it is a dropdown |
+| Quantity | `ctype_digit($quantity)` and `$quantity < 1` | Nobody buys 1.5 or -2 packets |
+| Sell | `$stock[$product] -= $quantity` | The same as `$stock[$product] = $stock[$product] - $quantity` |
+| Run out | `unset($stock[$product])` and `$soldOut[] = $product` | Out of one list and into the other |
+| Dropdown | `foreach` around `<option>` | A product that has run out is no longer offered |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| Stock is full again after each purchase | The array is made again for each request | Expected for now; see below |
+| Buying -5 **increases** the stock | Negative numbers were not refused | Check the quantity |
+| The old stock is shown after a purchase | The table is printed before the calculation | Work first, page second |
+
+## Where this fits in a full application
+
+The stock does not remember a purchase. Experiment 11 introduces sessions, which remember for one visitor, and its third task repairs this program. A shop needs one stock for all visitors, and that takes a database.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp10`.
+3. Save the program below in it as `inventory.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp10/inventory.php`.
+5. Test every row of the test table and note the output.
+
+```{.php filename="exp10/inventory.php"}
+{{< include ../code/exp10/inventory.php >}}
+```
+
+| Product | Quantity | Expected |
+|---|---|---|
+| Rice | 4 | Sold 4 of Rice. Stock 6 |
+| Tea | 3 | Sold 3 of Tea. It is now out of stock. |
+| Tea | 4 | Insufficient stock. Only 3 left. |
+| Tea | 1.5 | Enter the quantity as a whole number, 1 or more. |
+
+### Sample UI
+
+Layout: a form with a dropdown, a box and a button; a message; a table with the columns Product and In stock; and a line for products that have run out.
+
+![Buying the last 3 Tea](../images/exp10-inventory.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+Purchases reduced the stock correctly, invalid purchases were refused, and a product with no stock left was moved to the out-of-stock list.
+
+## Legacy manual notes
+
+This is Experiment 10 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **The product was typed by hand**, so "rice" was not found. Here it is a dropdown, and PHP still checks it.
+- **Decimals** such as 1.5 are accepted by the manual.
+- **A product with no stock stays in the main list** in the manual, although the aim says to move it.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Add a price for each product and show the cost of the purchase.
+2. Warn when fewer than 3 are left.
+3. Add a second form that increases the stock.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Use rows: `"Rice" => ["stock" => 10, "price" => 45]`.
+2. Add the warning in the loop that prints the table.
+3. Give the two buttons different names and test them with `isset`.
+:::
+
+## Viva questions
+
+1. Why does the inventory go back to full stock?
+2. The product is a dropdown. Why check it in PHP?
+3. Why is the form POST?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Each request runs the file from the start, which makes the array again.
+2. A request can be sent without the form, with any value in it.
+3. A purchase changes something.
+:::
+
+## Next
+
+[Module 4](../modules/04-cookies-sessions.qmd) shows how a page can remember what happened before. Experiment 11 puts it to use.

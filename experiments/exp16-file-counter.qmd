@@ -1,0 +1,151 @@
+---
+title: "Experiment 16: Count characters, words and lines"
+description: "Read a text file and count what is in it. (CO2, M2.02)"
+order: 16
+lab:
+  exp: "16"
+  title: "Count characters, words and lines"
+  aim: "To read a text file with PHP file functions and display the number of characters, words and lines in it."
+  project: "exp16"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None (data/sample.txt)"
+  entry: "count.php"
+  scripts: "count.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 15](exp15-store-form-data.qmd).
+:::
+
+## Concept primer
+
+Reading a whole file takes one function. What you do next depends on the shape you need:
+
+| You need | Function | Gives |
+|---|---|---|
+| All the text | `file_get_contents($path)` | One long text |
+| Lines | `file($path)` | An array with one line in each value |
+| Rows of a CSV file | `fgetcsv` in a loop | One array for each line |
+
+**Characters are not bytes.** A computer stores text as bytes. An English letter takes one, and a Malayalam letter takes three. `strlen` counts bytes; `mb_strlen` counts characters ("mb" stands for multibyte).
+
+## Practice demos
+
+### Demo 1: bytes and characters
+
+```{.php filename="demos/bytes.php"}
+{{< include ../code/demos/bytes.php >}}
+```
+
+The word has 7 characters and 21 bytes. You may see fewer shapes than 7 on the screen, because signs such as the vowels are drawn together with the letter before them.
+
+**Now change it:** try your own name in English. The two numbers are equal.
+
+### Demo 2: a file that is not there
+
+```{.php filename="demos/missing-file.php"}
+{{< include ../code/demos/missing-file.php >}}
+```
+
+`file_exists` lets the program give a clear message. Without it, PHP prints a warning that shows visitors the folder names on your server.
+
+## Anatomy of the program
+
+| Count | Code | How |
+|---|---|---|
+| Characters | `mb_strlen($text)` | Includes spaces and the invisible character at the end of each line |
+| Words | `count(preg_split("/\s+/u", $text, -1, PREG_SPLIT_NO_EMPTY))` | Cuts the text wherever there is a space or a new line, and counts the pieces |
+| Lines | `count(file($path))` | One value for each line |
+
+In `"/\s+/u"`, `\s` means any space, tab or new line, `+` means one or more, and `u` means the text is UTF-8. `PREG_SPLIT_NO_EMPTY` drops empty pieces.
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| The character count is too high | `strlen` counts bytes | Use `mb_strlen` |
+| The count is higher than you expect by a few | Line endings are characters too | Expected; Windows uses two for each line |
+| *Call to undefined function mb_strlen()* | The mbstring extension is off | Enable it in `php.ini`; XAMPP has it on |
+
+## Where this fits in a full application
+
+Upload pages and import tools begin like this: check that the file is there, read it, and work through its lines. Importing a class list from a CSV file into a database is a common feature in projects.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache.
+2. In `wplab`, create the folder `exp16`, and inside it the folder `data`.
+3. Save the text below as `exp16/data/sample.txt`, with Enter pressed after the last line.
+4. Save the program as `exp16/count.php`. It uses `wplab/style.css` from Experiment 1.
+5. Open `http://localhost/wplab/exp16/count.php` and compare the counts with your own.
+6. Rename `sample.txt`, refresh the page and read the message. Then rename it back.
+
+```{.default filename="exp16/data/sample.txt"}
+{{< include ../code/exp16/data/sample.txt >}}
+```
+
+```{.php filename="exp16/count.php"}
+{{< include ../code/exp16/count.php >}}
+```
+
+| Count | Expected |
+|---|---:|
+| Characters | 61 (64 if your editor ends lines the Windows way) |
+| Words | 12 |
+| Lines | 3 |
+
+### Sample UI
+
+Layout: the text of the file, and a table with three counts.
+
+![The counts for sample.txt](../images/exp16-count.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The characters, words and lines of the file were counted correctly, and a missing file was reported.
+
+## Legacy manual notes
+
+This is Experiment 17 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **`strlen` counts bytes.** For the sample text it gives 75, not 61.
+- **`str_word_count` is made for English.** It skips the number 2 and can split Malayalam words in the wrong places.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Let the visitor type text in a box and count it, instead of reading a file.
+2. Show the five longest words.
+3. Show the text with a number before each line.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Use a `<textarea>`. Count lines with `substr_count($text, "\n") + 1`.
+2. Sort the words with `usort($words, fn($a, $b) => mb_strlen($b) - mb_strlen($a))` and take `array_slice($words, 0, 5)`.
+3. `foreach (file($path) as $i => $line)` and print `$i + 1`.
+:::
+
+## Viva questions
+
+1. What does `file()` return?
+2. Why use `mb_strlen` and not `strlen`?
+3. What does `file_exists` protect you from?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. An array with one line of the file in each value.
+2. `strlen` counts bytes, and many letters take more than one.
+3. A warning on the page when the file is not there.
+:::
+
+## Next
+
+[Module 6](../modules/06-databases.qmd) replaces the text file with a database.

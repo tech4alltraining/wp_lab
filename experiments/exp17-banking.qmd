@@ -1,13 +1,13 @@
 ---
-title: "Experiment 5: Banking system, insert and display"
+title: "Experiment 17: Banking system, insert and display"
 description: "Create a database in phpMyAdmin, then add accounts from a form and list them. (CO2, M2.03 and M2.04)"
-order: 5
+order: 17
 draft: true
 lab:
-  exp: "5"
+  exp: "17"
   title: "Banking system: create a table, insert and display records"
   aim: "To create a database and table with a web-based administration tool, and to insert and display records from PHP."
-  project: "exp05"
+  project: "exp17"
   stack: "XAMPP (Apache, PHP and MySQL/MariaDB)"
   database: "bank"
   tables: "accounts"
@@ -21,7 +21,7 @@ Finish [Module 6](../modules/06-databases.qmd). Its two demos must work, because
 
 ## Concept primer
 
-Experiment 4 had one page that wrote a file and one that read it. This experiment has the same two pages, with a table in place of the file.
+Experiment 15 had one page that wrote a file and one that read it. This experiment has the same two pages, with a table in place of the file.
 
 ```{mermaid}
 flowchart LR
@@ -73,8 +73,8 @@ DELETE FROM bank.accounts WHERE account_no = 1;
 |---|---|
 | `wplab/config.php` | Your user name and password. Never uploaded |
 | `wplab/db.php` | Defines `connect()` |
-| `exp05/create_account.php` | Form, checks, `INSERT`, redirect |
-| `exp05/accounts_list.php` | `SELECT` and the table |
+| `exp17/create_account.php` | Form, checks, `INSERT`, redirect |
+| `exp17/accounts_list.php` | `SELECT` and the table |
 
 The insert follows the steps from Module 6: prepare, bind, execute. The types are `"isss"`: one whole number and three texts. The balance is sent as text so that it reaches `DECIMAL` exactly as typed.
 
@@ -113,13 +113,13 @@ This is the first program with all three tiers: the browser shows, PHP decides, 
 1. Start Apache and MySQL, and open `http://localhost/phpmyadmin`.
 2. Check that `config.php` and `db.php` from Module 6 are in the folder `wplab`.
 3. Open the **SQL** tab, paste `schema.sql` and press **Go**. Then open `bank` and `accounts`, and look at the **Structure** tab.
-4. In `wplab`, create the folder `exp05` and save the two programs in it.
-5. Open `http://localhost/wplab/exp05/accounts_list.php`. It says "No accounts yet."
+4. In `wplab`, create the folder `exp17` and save the two programs in it.
+5. Open `http://localhost/wplab/exp17/accounts_list.php`. It says "No accounts yet."
 6. Create at least five accounts, and test every row of the test table.
 7. Open the `accounts` table in phpMyAdmin and compare it with your page.
 
-```{.sql filename="exp05/schema.sql"}
-{{< include ../code/exp05/schema.sql >}}
+```{.sql filename="exp17/schema.sql"}
+{{< include ../code/exp17/schema.sql >}}
 ```
 
 ```{.php filename="wplab/config.php"}
@@ -130,12 +130,12 @@ This is the first program with all three tiers: the browser shows, PHP decides, 
 {{< include ../code/db.php >}}
 ```
 
-```{.php filename="exp05/create_account.php"}
-{{< include ../code/exp05/create_account.php >}}
+```{.php filename="exp17/create_account.php"}
+{{< include ../code/exp17/create_account.php >}}
 ```
 
-```{.php filename="exp05/accounts_list.php"}
-{{< include ../code/exp05/accounts_list.php >}}
+```{.php filename="exp17/accounts_list.php"}
+{{< include ../code/exp17/accounts_list.php >}}
 ```
 
 | Account no. | Name | Type | Balance | Expected |
@@ -150,9 +150,9 @@ This is the first program with all three tiers: the browser shows, PHP decides, 
 
 Layout: `create_account.php` shows a form with three boxes and a dropdown, with an error box above it. `accounts_list.php` shows a message and a table with four columns.
 
-![The list after creating an account](../images/exp05-list.png){.shot}
+![The list after creating an account](../images/exp17-list.png){.shot}
 
-![A repeated account number is refused](../images/exp05-form.png){.shot}
+![A repeated account number is refused](../images/exp17-form.png){.shot}
 
 ::: {.screenshot-slot}
 Paste your own screenshots here, including the accounts table in phpMyAdmin.
@@ -206,4 +206,4 @@ This is Experiment 19 of the printed manual.
 
 ## Next
 
-[Experiment 6](exp06-crud.qmd) adds editing and deleting.
+[Experiment 18](exp18-student-management.qmd) adds editing and deleting.

@@ -1,0 +1,147 @@
+---
+title: "Experiment 6: Grocery price list"
+description: "Keep items and prices in indexed arrays, with the total and the dearest item. (CO1, M1.02)"
+order: 6
+lab:
+  exp: "6"
+  title: "Grocery price list"
+  aim: "To store item names and prices in indexed arrays, display them in a table, and find the total cost and the most expensive item."
+  project: "exp06"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "grocery.php"
+  scripts: "grocery.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Module 3](../modules/03-arrays.qmd). You should know that the first index is 0.
+:::
+
+## Concept primer
+
+Five items need five names and five prices. With arrays that is two variables and one loop, and it stays so for five hundred items.
+
+The names and prices are in two **parallel arrays**: the item at index 2 has its price at index 2 of the other.
+
+| Index | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| `$items` | Rice | Sugar | Oil | Milk | Tea |
+| `$prices` | 45 | 50 | 120 | 30 | 150 |
+
+To find the highest price, remember **the best place so far** and compare each price with it:
+
+| `$i` | Price | `$top` after the comparison |
+|---:|---:|---|
+| 0 | 45 | 0 (Rice) |
+| 1 | 50 | 1 (Sugar) |
+| 2 | 120 | 2 (Oil) |
+| 3 | 30 | 2 (Oil) |
+| 4 | 150 | 4 (Tea) |
+
+## Practice demos
+
+### Demo 1: a loop and a function for the same job
+
+```{.php filename="demos/total.php"}
+{{< include ../code/demos/total.php >}}
+```
+
+Both totals are 73. Write the loop when learning or when the rule is unusual; use the function otherwise.
+
+**Now change it:** find the highest score with a loop, without `max`.
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Check | `count($items) !== count($prices)` | Parallel arrays must have the same length |
+| Loop | `$i < count($items)` | Continues to the last index, however many there are |
+| Total | `$total += $prices[$i]` | Starts at 0, before the loop |
+| Highest | `$top = $i` | Keeps the **position**, which gives both the name and the price |
+| Table | `<tr>` inside the loop, `<table>` outside | One row for each item |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| *Undefined array key 5* | The loop went to `$i <= count($items)` | Use `<`; the last index is `count - 1` |
+| A new table for each row | `<table>` is inside the loop | Move it outside |
+| The name and price do not match | One array was changed and the other was not | Change both, or use one associative array |
+
+## Where this fits in a full application
+
+A shop page is this table with a picture in each row. The two arrays become one database table with the columns `name` and `price`, so a name and its price can no longer be separated.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp06`.
+3. Save the program below in it as `grocery.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp06/grocery.php`.
+5. Check the total by hand. Then add a sixth item and price, and check that nothing else must change.
+
+```{.php filename="exp06/grocery.php"}
+{{< include ../code/exp06/grocery.php >}}
+```
+
+| Check | Expected |
+|---|---|
+| Rows | 5 |
+| Total | ₹395 |
+| Most expensive | Tea (₹150) |
+
+### Sample UI
+
+Layout: a table with the columns Item and Price, a line with the total, and a coloured box with the most expensive item.
+
+![The price list](../images/exp06-grocery.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The price list was displayed from two indexed arrays, and the total and the most expensive item were found.
+
+## Legacy manual notes
+
+This is Experiment 7 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **`$i < 5`** is a fixed number in the manual. Here `count()` is used, so adding an item does not break the program.
+- **Only empty arrays** are checked in the manual. Here arrays of different length are refused too.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Combine the arrays into one: `["Rice" => 45, ...]`. Which lines become simpler?
+2. Show the list from cheapest to dearest.
+3. Add a quantity box for each item and calculate the bill.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Use `foreach ($prices as $item => $price)`.
+2. `asort($prices)` sorts by value and keeps the names attached. `sort` throws the names away.
+3. Name the boxes `qty[Rice]`, `qty[Sugar]` and so on. PHP then gives you an array, `$_POST["qty"]`.
+:::
+
+## Viva questions
+
+1. What are parallel arrays?
+2. Why store the position of the highest price and not the price?
+3. What does `count` return for an array with the indexes 0 to 4?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Arrays in which the same index refers to the same thing.
+2. The position gives both the name and the price.
+3. 5.
+:::
+
+## Next
+
+[Experiment 7: Student name search](exp07-student-search.qmd).

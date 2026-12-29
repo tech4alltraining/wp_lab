@@ -1,0 +1,143 @@
+---
+title: "Experiment 8: Result lookup (data retrieval form)"
+description: "Enter a roll number and see that student's record. (CO1, M1.03)"
+order: 8
+lab:
+  exp: "8"
+  title: "Result lookup (data retrieval form)"
+  aim: "To build a data retrieval form that accepts a roll number and displays the matching student record."
+  project: "exp08"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "result.php"
+  scripts: "result.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 7](exp07-student-search.qmd). Read "Array of rows" in [Module 3](../modules/03-arrays.qmd) again.
+:::
+
+## Concept primer
+
+A form that asks for a key and shows the matching record is a **data retrieval form**.
+
+```{mermaid}
+flowchart LR
+    F[Form: roll = 101] -->|GET| P[PHP]
+    A[(Array of students)] --> P
+    P -->|the matching row| T[HTML table]
+```
+
+One student has several details, so each value in the array is itself an array: a **row**. The roll number is the row's key.
+
+| Key | name | course | marks |
+|---|---|---|---:|
+| 101 | Anu | Computer Engineering | 82 |
+| 102 | Balaji | Computer Engineering | 67 |
+
+`$students[101]["name"]` reads: row 101, then its name.
+
+In Experiment 7 you had to look at every name. Here **the key leads straight to the row**, and no loop is needed.
+
+## Practice demos
+
+### Demo 1: look up a row by its key
+
+```{.php filename="demos/row-by-key.php"}
+{{< include ../code/demos/row-by-key.php >}}
+```
+
+`isset` asks whether the key exists. Without it, the code `Z99` gives an *Undefined array key* warning.
+
+**Now change it:** print the title as well as the price.
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Data | `101 => ["name" => "Anu", ...]` | One line for each student |
+| Look-up | `isset($students[$roll])` | A roll number from a form is text; PHP matches `"101"` with the key 101 |
+| Nothing found | `$student = null` | `null` means "no value", and is different from an empty row |
+| Show | `<th>` and `<td>` in each row | A table of label and value, for one record |
+| Pass or fail | `$student["marks"] >= 40 ? "Pass" : "Fail"` | A short `if` that gives a value |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| *Undefined array key "Name"* | Keys are case-sensitive | Write `name`, as in the data |
+| "No student" on the first visit | The message does not check whether anything was typed | Test `$roll !== ""` |
+| *Trying to access array offset on null* | The row was used without checking it | Test `$student !== null` first |
+
+## Where this fits in a full application
+
+A row from MySQL has exactly this shape. In a database program, the array is replaced by `SELECT ... WHERE roll_no = ?`, and everything below `<!DOCTYPE html>` can stay as it is.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp08`.
+3. Save the program below in it as `result.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp08/result.php`.
+5. Test every row of the test table and note the output.
+
+```{.php filename="exp08/result.php"}
+{{< include ../code/exp08/result.php >}}
+```
+
+| Input | Expected |
+|---|---|
+| 101 | Anu, Computer Engineering, 82, Pass |
+| 103 | Divya, Cyber Forensics, 35, Fail |
+| 999 | No student has that roll number. |
+
+### Sample UI
+
+Layout: a form with one box and a button, and a table with a label and a value in each row.
+
+![Roll number 101](../images/exp08-result.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The form retrieved and displayed the record for a given roll number, and reported a roll number that does not exist.
+
+## Legacy manual notes
+
+The printed manual has no separate program for the data retrieval form that the syllabus asks for (M1.03). This experiment is new.
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Add a page that lists every student who passed.
+2. Add a dropdown for the course and list the students in it.
+3. Add a grade: A for 80 and above, B for 60, C for 40.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. `foreach ($students as $roll => $student)` with an `if` around the `<tr>`.
+2. Compare `$student["course"]` with the chosen one, and check the choice against the list of courses.
+3. Test the highest limit first, as in Module 1.
+:::
+
+## Viva questions
+
+1. What is a data retrieval form?
+2. Why is no loop needed?
+3. What does `null` mean?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. A form that accepts a key and shows the matching record.
+2. The roll number is the key, so PHP goes straight to the row.
+3. That there is no value.
+:::
+
+## Next
+
+[Experiment 9: Yearly sales analyzer](exp09-yearly-sales.qmd).

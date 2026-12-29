@@ -4,7 +4,7 @@ description: "How a site remembers you, when PHP forgets everything after each p
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 2](../experiments/exp02-arrays.qmd).
+Finish [Experiment 10](../experiments/exp10-inventory.qmd).
 :::
 
 ## The problem
@@ -98,4 +98,4 @@ exit;
 
 ## Next
 
-[Experiment 3](../experiments/exp03-sessions-cookies.qmd) builds a counter, a theme and two saved preferences.
+[Experiment 11](../experiments/exp11-refresh-counter.qmd) counts visits with a session. Experiments 12 to 14 save a theme, a country and a language.

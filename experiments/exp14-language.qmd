@@ -1,0 +1,140 @@
+---
+title: "Experiment 14: Language preference using a cookie"
+description: "Greet the visitor in the language they chose last time. (CO2, M2.01)"
+order: 14
+lab:
+  exp: "14"
+  title: "Language preference using a cookie"
+  aim: "To display a welcome message in the language selected by the user and remember the choice in a cookie."
+  project: "exp14"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None (cookie)"
+  entry: "language.php"
+  scripts: "language.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 13](exp13-tax-preference.qmd).
+:::
+
+## Concept primer
+
+A site in several languages does not have a copy of each page for each language. It has one page, and an array that gives **the text for each language**:
+
+| Key | Text |
+|---|---|
+| English | Welcome! |
+| Malayalam | സ്വാഗതം! |
+| Hindi | स्वागत है! |
+| Tamil | வரவேற்கிறோம்! |
+
+The cookie stores only the key. If it is missing or wrong, the page uses a **default**, English. A visitor must always see something sensible.
+
+`<meta charset="utf-8">` tells the browser that the page is in **UTF-8**, a code that covers the letters of nearly every language. Without it, Malayalam can appear as meaningless symbols.
+
+## Practice demos
+
+### Demo 1: a cookie that expires
+
+```{.php filename="demos/short-cookie.php"}
+{{< include ../code/demos/short-cookie.php >}}
+```
+
+Refresh within ten seconds, then wait and refresh again. After the time in `expires`, the browser deletes the cookie by itself.
+
+**Now change it:** make it last one minute.
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Texts | `$welcome = ["English" => "Welcome!", ...]` | A new language is one new line |
+| Buttons | `foreach ($welcome as $name => $text)` | Made from the same array |
+| Default | `$_COOKIE["language"] ?? "English"` | When there is no cookie |
+| Unknown value | `if (!array_key_exists(...)) { $language = "English"; }` | When the cookie was changed |
+| Save | `setcookie`, then redirect | As in Experiment 13 |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| *Undefined array key "French"* | The cookie was used without checking it | Fall back to the default |
+| Letters appear as `à´¸àµ` | The page or the file is not in UTF-8 | Add `<meta charset="utf-8">` and save the file as UTF-8 |
+| Boxes in place of letters | The computer has no font for the language | Install one; the program is correct |
+
+## Where this fits in a full application
+
+Real sites keep all their texts this way, with one file or one table for each language. A page never contains the text itself, only its key.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp14`.
+3. Save the program below in it as `language.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp14/language.php`.
+5. Choose Malayalam: the welcome changes. Close the browser and open the page again: it is still in Malayalam.
+
+```{.php filename="exp14/language.php"}
+{{< include ../code/exp14/language.php >}}
+```
+
+| Do this | Expected |
+|---|---|
+| Open the page | Welcome! |
+| Press Malayalam | സ്വാഗതം! |
+| Close the browser and open the page again | സ്വാഗതം! |
+| Change the cookie to French in the developer tools | Welcome! |
+
+### Sample UI
+
+Layout: a heading in the chosen language and a row of buttons.
+
+![Malayalam chosen](../images/exp14-language.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The welcome message was displayed in the selected language, and the choice was remembered after the browser was closed.
+
+## Legacy manual notes
+
+This is Experiment 15 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **The cookie is trusted.** Setting it to `French` gives *Undefined array key "French"*. Here unknown values fall back to English.
+- **No `exit` after the redirect**, so the whole page still runs.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Translate a second line, such as "Choose a language".
+2. **Stored preferences** (Experiment 16 of the printed manual). Save a font size as well as a language, and use both on the page.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Use rows: `"English" => ["welcome" => "...", "choose" => "..."]`.
+2. Use two cookies, each checked against its own list. Put the size in `<body style="font-size: ...">`.
+:::
+
+## Viva questions
+
+1. What happens if the cookie holds an unknown language?
+2. Why is a cookie suitable here, and not a session?
+3. What does `<meta charset="utf-8">` do?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. The page falls back to English.
+2. The choice should last after the browser closes, and it does no harm if the visitor changes it.
+3. It tells the browser which code the letters are in.
+:::
+
+## Next
+
+[Module 5](../modules/05-files.qmd) stores data that outlives the visitor's session. Experiment 15 puts it to use.

@@ -1,0 +1,144 @@
+---
+title: "Experiment 3: Electricity bill"
+description: "Calculate a bill where each slab of units has its own rate. (CO1, M1.01)"
+order: 3
+lab:
+  exp: "3"
+  title: "Electricity bill"
+  aim: "To calculate an electricity bill from the number of units used, applying a different rate to each slab."
+  project: "exp03"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "bill.php"
+  scripts: "bill.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 1](exp01-calculator.qmd).
+:::
+
+## Concept primer
+
+| Units | Rate per unit |
+|---|---:|
+| First 50 | ₹3.50 |
+| 51 to 150 | ₹4.00 |
+| 151 to 250 | ₹5.20 |
+| Above 250 | ₹6.50 |
+
+**Each rate applies only to the units inside its slab.** For 300 units: 50 × 3.50 + 100 × 4.00 + 100 × 5.20 + 50 × 6.50 = 175 + 400 + 520 + 325 = **₹1,420**.
+
+Ranges like these are a job for `if` / `elseif`. PHP tests the chain **from the top and stops at the first true condition**. So `elseif ($units <= 150)` already means "more than 50 and up to 150", because 50 and below was caught earlier.
+
+## Practice demos
+
+### Demo 1: find the slab
+
+```{.php filename="demos/slabs.php"}
+{{< include ../code/demos/slabs.php >}}
+```
+
+The program lists its own test values. 50 and 51 fall in different slabs, and so do 250 and 300.
+
+**Now change it:** move the `<= 250` test to the top. Which answers change, and why?
+
+::: {.callout-note collapse="true" title="Answer"}
+50, 51 and 150 now say slab 3. They are all at most 250, so the first condition is true and the others are never tested.
+:::
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Check | `!is_numeric($units) || $units < 0` | A number, but never negative |
+| Full slabs | `50 * 3.50 + 100 * 4.00` | Slabs that are completely used have a fixed cost |
+| Last slab | `($units - 150) * 5.20` | Only the units above the previous limit |
+| Show | `number_format($bill, 2)` | Two decimals and a comma: `1,420.00` |
+
+`$done` remembers that a bill was calculated. Testing `$bill` itself would hide a correct bill of ₹0.
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| 300 units cost ₹1,950 | All units were charged at the last rate | Charge each slab separately |
+| The bill for 51 units is less than for 50 | A wrong number is subtracted | Test on both sides of every limit |
+| `₹1420` without decimals | The number was printed directly | Use `number_format` |
+| *A non-numeric value encountered* and a wrong total | `number_format` was used before the arithmetic | Format only when printing |
+
+## Where this fits in a full application
+
+Rules like this are called **business logic**, and they belong in PHP. In a real billing system the rates would come from a database table, so that a new tariff does not need a new program.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp03`.
+3. Save the program below in it as `bill.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp03/bill.php`.
+5. Test every row of the test table, and check one bill by hand.
+
+```{.php filename="exp03/bill.php"}
+{{< include ../code/exp03/bill.php >}}
+```
+
+| Units | Expected |
+|---:|---|
+| 50 | ₹175.00 |
+| 51 | ₹179.00 |
+| 300 | ₹1,420.00 |
+| -5 | Enter the units as a number, 0 or more. |
+
+### Sample UI
+
+Layout: a form with one box and a button, and a coloured box with the total.
+
+![Bill for 300 units](../images/exp03-bill.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The bill was calculated correctly for values in every slab, and invalid input was refused.
+
+## Legacy manual notes
+
+This is Experiment 3 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **Negative units** are accepted by the manual and give a negative bill.
+- **The amount** is printed as it is, such as `₹1420`. Here it always has two decimals.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Show how much each slab contributed, in a table.
+2. Add a fixed charge of ₹40, and a 5% surcharge when the bill is above ₹1,000.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Calculate the units in each slab with `min` and `max`: the second slab has `max(0, min($units, 150) - 50)` units.
+2. Decide first whether the fixed charge counts towards the ₹1,000. Write your decision in the record.
+:::
+
+## Viva questions
+
+1. Why does the order of the conditions matter?
+2. Which values should you test for a slab that ends at 150?
+3. Why format the number only when printing?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. PHP stops at the first true condition and skips the rest.
+2. 150 and 151, one on each side of the limit.
+3. The formatted value is text with commas and is no longer safe to calculate with.
+:::
+
+## Next
+
+[Experiment 4: Temperature status indicator](exp04-temperature.qmd).

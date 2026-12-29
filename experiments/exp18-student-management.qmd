@@ -1,13 +1,13 @@
 ---
-title: "Experiment 6: Student management system"
+title: "Experiment 18: Student management system"
 description: "Insert, display, edit and delete student records. (CO2, M2.04)"
-order: 6
+order: 18
 draft: true
 lab:
-  exp: "6"
+  exp: "18"
   title: "Student management system: insert, display, update and delete"
   aim: "To develop a PHP application that inserts, displays, edits and deletes student records in a MySQL table."
-  project: "exp06"
+  project: "exp18"
   stack: "XAMPP (Apache, PHP and MySQL/MariaDB)"
   database: "college"
   tables: "students"
@@ -16,7 +16,7 @@ lab:
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 5](exp05-database-insert.qmd). You should be able to insert a row with a prepared statement.
+Finish [Experiment 17](exp17-banking.qmd). You should be able to insert a row with a prepared statement.
 :::
 
 ## Concept primer
@@ -95,7 +95,7 @@ phpMyAdmin reports *1 row affected*. Run it again and it reports 0, because the 
 
 ## Where this fits in a full application
 
-With a login page built from Experiment 3 in front of it, this is a complete small application, and a good starting point for the open-ended project. Two things are still missing: only staff should be able to delete, and the forms need the token described in [Old habits and safe replacements](../reference/safe-php.qmd).
+Add a login page, built on sessions as in Experiment 11, and this is a complete small application, and a good starting point for the open-ended project. Two things are still missing: only staff should be able to delete, and the forms need the token described in [Old habits and safe replacements](../reference/safe-php.qmd).
 
 {{< include /templates/_lab-record-template.qmd >}}
 
@@ -103,37 +103,37 @@ With a login page built from Experiment 3 in front of it, this is a complete sma
 
 1. Start Apache and MySQL.
 2. In phpMyAdmin, open the **SQL** tab and run `schema.sql`. It creates the table with three students.
-3. In `wplab`, create the folder `exp06`. The programs use `config.php`, `db.php` and `style.css` from `wplab`, which you already have.
-4. Save `students_list.php` and open `http://localhost/wplab/exp06/students_list.php`. Three students appear.
+3. In `wplab`, create the folder `exp18`. The programs use `config.php`, `db.php` and `style.css` from `wplab`, which you already have.
+4. Save `students_list.php` and open `http://localhost/wplab/exp18/students_list.php`. Three students appear.
 5. Add `add_student.php`, `edit_student.php` and `delete_student.php`, **testing each one before the next**.
 6. Test every row of the test table.
 
-```{.sql filename="exp06/schema.sql"}
-{{< include ../code/exp06/schema.sql >}}
+```{.sql filename="exp18/schema.sql"}
+{{< include ../code/exp18/schema.sql >}}
 ```
 
 #### Display
 
-```{.php filename="exp06/students_list.php"}
-{{< include ../code/exp06/students_list.php >}}
+```{.php filename="exp18/students_list.php"}
+{{< include ../code/exp18/students_list.php >}}
 ```
 
 #### Insert
 
-```{.php filename="exp06/add_student.php"}
-{{< include ../code/exp06/add_student.php >}}
+```{.php filename="exp18/add_student.php"}
+{{< include ../code/exp18/add_student.php >}}
 ```
 
 #### Update
 
-```{.php filename="exp06/edit_student.php"}
-{{< include ../code/exp06/edit_student.php >}}
+```{.php filename="exp18/edit_student.php"}
+{{< include ../code/exp18/edit_student.php >}}
 ```
 
 #### Delete
 
-```{.php filename="exp06/delete_student.php"}
-{{< include ../code/exp06/delete_student.php >}}
+```{.php filename="exp18/delete_student.php"}
+{{< include ../code/exp18/delete_student.php >}}
 ```
 
 #### Test table
@@ -152,13 +152,13 @@ With a login page built from Experiment 3 in front of it, this is a complete sma
 
 Layout: `students_list.php` shows a message and a table with five columns; the Action column holds an Edit link and a Delete button. The add and edit pages show a form, and the edit form opens already filled.
 
-![The list after an update](../images/exp06-list.png){.shot}
+![The list after an update](../images/exp18-list.png){.shot}
 
-![The edit form, filled from the table](../images/exp06-edit.png){.shot}
+![The edit form, filled from the table](../images/exp18-edit.png){.shot}
 
-![Marks above 100 are refused](../images/exp06-add.png){.shot}
+![Marks above 100 are refused](../images/exp18-add.png){.shot}
 
-![The list after deleting 102](../images/exp06-deleted.png){.shot}
+![The list after deleting 102](../images/exp18-deleted.png){.shot}
 
 ::: {.screenshot-slot}
 Paste your own screenshots here: the list, the edit form, and the list after a delete.

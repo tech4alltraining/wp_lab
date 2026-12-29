@@ -1,0 +1,159 @@
+---
+title: "Experiment 2: Armstrong number"
+description: "Take a number apart digit by digit and compare the sum of cubes with the number. (CO1, M1.01)"
+order: 2
+lab:
+  exp: "2"
+  title: "Armstrong number"
+  aim: "To check whether a given three-digit number is an Armstrong number, displaying each digit and its cube."
+  project: "exp02"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "armstrong.php"
+  scripts: "armstrong.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 1](exp01-calculator.qmd). You should know the four steps: read, check, work, show.
+:::
+
+## Concept primer
+
+A **loop** repeats lines.
+
+| Loop | Use it when |
+|---|---|
+| `for` | You know how many times to repeat |
+| `while` | You repeat until something becomes true |
+
+A three-digit number is an **Armstrong number** if the cubes of its digits add up to the number itself: 153 = 1 + 125 + 27.
+
+To get the digits, take the last one off again and again until nothing is left. Nobody has to say in advance how many digits there are, so this is a job for `while`.
+
+| Round | `$rest` | `$digit` | `$cube` | `$sum` |
+|---|---:|---:|---:|---:|
+| 1 | 153 | 3 | 27 | 27 |
+| 2 | 15 | 5 | 125 | 152 |
+| 3 | 1 | 1 | 1 | 153 |
+
+## Practice demos
+
+### Demo 1: repeat with for
+
+```{.php filename="demos/table.php"}
+{{< include ../code/demos/table.php >}}
+```
+
+The three parts of `for` are: start at 1, continue while `$i` is at most 10, add 1 after each round.
+
+**Now change it:** print only the even multiples (`$i` = 2, 4, 6, ...).
+
+### Demo 2: take off the last digit
+
+```{.php filename="demos/digits.php"}
+{{< include ../code/demos/digits.php >}}
+```
+
+`%` gives the remainder after dividing: 247 % 10 is 7, the last digit. `intdiv` divides and drops the remainder, which leaves 24.
+
+**Now change it:** set `$number` to 24 and run it again, then to 2. What is left after the last digit?
+
+## Anatomy of the program
+
+| Step | Code | Note |
+|---|---|---|
+| Read | `$_POST["num"]` | The form uses POST |
+| Which visit? | `$_SERVER["REQUEST_METHOD"] === "POST"` | True only when the form was sent |
+| Check | `ctype_digit($num)`, then 100 to 999 | Digits only, so no sign and no decimal point |
+| Work | `while ($rest > 0)` | Works on `$rest`, a copy, so that `$num` is still there to compare |
+| Show | `$steps` | Collects one `<li>` for each digit, printed inside `<ol>` |
+
+`(int)` turns the text from the form into a whole number.
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| The page never finishes loading | `$rest` does not get smaller inside the loop | Check the `intdiv` line |
+| Always "not an Armstrong number" | The loop changed `$num` itself, so it is 0 at the end | Work on a copy |
+| The digits come out backwards | The last digit is taken first | Expected; the sum is the same |
+| `12.5` is accepted | `is_numeric` allows decimals | Use `ctype_digit` |
+
+## Where this fits in a full application
+
+Loops that go through data one piece at a time are everywhere in an application: each digit here, each item of an order later, each row of a table from the database after that.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp02`.
+3. Save the program below in it as `armstrong.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp02/armstrong.php`.
+5. Test every row of the test table and note the output.
+
+```{.php filename="exp02/armstrong.php"}
+{{< include ../code/exp02/armstrong.php >}}
+```
+
+| Input | Expected |
+|---|---|
+| 153 | Armstrong number |
+| 371 | Armstrong number |
+| 123 | Sum of cubes is 36, not an Armstrong number |
+| 12.5 | Enter a three-digit whole number. |
+
+### Sample UI
+
+Layout: a form with one box and a button, a numbered list of digits and cubes, and a coloured box with the answer.
+
+![Checking 153](../images/exp02-armstrong.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The program found the digits and their cubes, and correctly reported whether the number is an Armstrong number.
+
+## Legacy manual notes
+
+This is Experiment 2 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **`is_numeric` lets `12.5` through**, and PHP reports *Implicit conversion from float-string*. Here `ctype_digit` accepts only digits.
+- **1634.** The manual accepts it and says it is not an Armstrong number. For four digits the rule uses fourth powers, and by that rule 1634 is one. The aim asks for cubes, so this program accepts three digits only.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Accept a number with any number of digits, using the right power for each length.
+2. List every three-digit Armstrong number.
+3. Check whether a number is a palindrome, such as 121.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Set `$power = strlen($num);` before the loop and use `$digit ** $power`. Test with 1634 and 9474.
+2. Put the program's loop inside `for ($n = 100; $n <= 999; $n++)`. There are four.
+3. Build the reverse with `$reverse = $reverse * 10 + $digit`.
+:::
+
+## Viva questions
+
+1. What does `%` give?
+2. Why is `while` used here and not `for`?
+3. What happens if the loop condition never becomes false?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. The remainder of a division.
+2. The loop ends when no digits are left, not after a fixed count.
+3. The page keeps running until PHP stops it at its time limit.
+:::
+
+## Next
+
+[Experiment 3: Electricity bill](exp03-electricity-bill.qmd).

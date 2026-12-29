@@ -1,0 +1,149 @@
+---
+title: "Experiment 4: Temperature status indicator"
+description: "Classify a temperature, give advice, and refuse impossible values. (CO1, M1.01)"
+order: 4
+lab:
+  exp: "4"
+  title: "Temperature status indicator"
+  aim: "To classify a temperature as Cold, Normal or Hot, display suitable advice, and refuse unrealistic input."
+  project: "exp04"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "temperature.php"
+  scripts: "temperature.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 3](exp03-electricity-bill.qmd). You should know why the order of `elseif` conditions matters.
+:::
+
+## Concept primer
+
+Two kinds of wrong input need two different checks:
+
+- **Not a number**, such as `warm`. PHP cannot use it at all.
+- **A number that cannot be right**, such as 200 °C. PHP would happily call it "Hot".
+
+The second is a **range check**, and it comes before the classification.
+
+| Temperature | Status | Advice |
+|---|---|---|
+| Below -100 or above 60 | Refused | Check input |
+| Below 10 | Cold | Wear warm clothes |
+| 10 to 25 | Normal | Enjoy your day |
+| Above 25 | Hot | Stay hydrated |
+| Above 40 | Hot | The same, and a heatwave alert |
+
+41 °C is both Hot and a heatwave. So the heatwave test goes **inside** the Hot block. An `if` inside another is called a **nested** `if`.
+
+## Practice demos
+
+### Demo 1: test the limits
+
+```{.php filename="demos/boundary.php"}
+{{< include ../code/demos/boundary.php >}}
+```
+
+Mistakes hide at the limits, so test the values on and beside them. Here 10 is Normal and 9.9 is Cold.
+
+**Now change it:** write `<` in place of `<=`. Only one of the four answers changes. Which?
+
+::: {.callout-note collapse="true" title="Answer"}
+25 becomes Hot. A test with 20 and 30 would never have found this.
+:::
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Not a number | `!is_numeric($temp)` | Also true for an empty box |
+| Impossible | `$temp < -100 || $temp > 60` | `||` means "or" |
+| Classify | `elseif ($temp < 10)` and so on | One chain, so exactly one branch runs |
+| Extra alert | `if ($temp > 40)` inside the last branch | `.=` adds text to the end of `$advice` |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| No heatwave message at 41 | The test is an `elseif` after `$temp > 25` | Nest it inside the Hot block |
+| 25.5 gives no answer | One test ends at 25 and the next starts at 26 | Use `else` for the last case |
+| `-5` is refused | `ctype_digit` was used | It allows no minus sign; use `is_numeric` |
+| The empty box counts as 0, "Cold" | The check for a number is missing | Check before comparing |
+
+## Where this fits in a full application
+
+Range checks protect every form in a full application: marks from 0 to 100, an age from 1 to 120, a balance that is not negative. The database can hold the same rules as a second defence.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp04`.
+3. Save the program below in it as `temperature.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp04/temperature.php`.
+5. Test every row of the test table and note the output.
+
+```{.php filename="exp04/temperature.php"}
+{{< include ../code/exp04/temperature.php >}}
+```
+
+| Input | Expected |
+|---:|---|
+| 9 | Cold |
+| 25 | Normal |
+| 41 | Hot, with the heatwave alert |
+| 61 | Check input. |
+| warm | Enter the temperature as a number. |
+
+### Sample UI
+
+Layout: a form with one box and a button, and a coloured box with the status and advice.
+
+![41 degrees](../images/exp04-temperature.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The program classified temperatures correctly on both sides of every limit and refused unrealistic input.
+
+## Legacy manual notes
+
+This is Experiment 4 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **`if ($_POST)`** is replaced by a test of the request method, which says clearly what is meant.
+- **`$t >= 10 && $t <= 25`** repeats what the chain already knows. After "below 10", testing `<= 25` is enough.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Accept Fahrenheit too, with a dropdown for the unit.
+2. Give each status its own background colour.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Convert first, with `($f - 32) * 5 / 9`, and then use the same checks.
+2. Set a `$colour` beside each `$status` and print it in a `style` attribute.
+:::
+
+## Viva questions
+
+1. What is a nested `if`?
+2. Why check the range before classifying?
+3. Which test values are most useful?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. An `if` inside the block of another `if`.
+2. Otherwise an impossible value gets a sensible-looking answer.
+3. The limits themselves and the values just beside them.
+:::
+
+## Next
+
+[Experiment 5: Movie ticket price](exp05-movie-ticket.qmd).

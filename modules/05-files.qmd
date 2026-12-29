@@ -4,7 +4,7 @@ description: "Keep data after the browser closes, by writing it to a file and re
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 3](../experiments/exp03-sessions-cookies.qmd).
+Finish [Experiment 14](../experiments/exp14-language.qmd).
 :::
 
 ## Why files
@@ -74,4 +74,4 @@ The stored line is `"Anu, K",anu@example.com,19`. `fputcsv` added the quotes, an
 
 ## Next
 
-[Experiment 4](../experiments/exp04-files.qmd) stores a form in `users.txt` and shows it as a table.
+[Experiment 15](../experiments/exp15-store-form-data.qmd) stores a form in `users.txt` and shows it as a table.

@@ -19,33 +19,45 @@ description: "Which experiment covers which outcome of syllabus 4137."
 
 | Experiment | CO1 | CO2 | CO3 | CO4 | Hours |
 |------------|:---:|:---:|:---:|:---:|------:|
-| 1. Control structures and forms | ● | | | | 8 |
-| 2. Arrays and data processing | ● | | | | 9 |
-| 3. Sessions and cookies | ○ | ● | | | 4 |
-| 4. File handling | ○ | ● | | | 4 |
-| 5. Banking system: insert and display | ○ | ● | | ○ | 5 |
-| 6. Student management system | ○ | ● | | ○ | 5 |
-| *Lab Exam I* | | | | | 2 |
-| 7. Web application with a framework | | ○ | ● | | 11 |
-| 8. Open-ended project | ○ | ○ | | ● | 10 |
-| *Lab Exam II* | | | | | 2 |
+| 1. Simple calculator | ● |  |  |  | 2 |
+| 2. Armstrong number | ● |  |  |  | 2 |
+| 3. Electricity bill | ● |  |  |  | 1 |
+| 4. Temperature status | ● |  |  |  | 1 |
+| 5. Movie ticket price | ● |  |  |  | 2 |
+| 6. Grocery price list | ● |  |  |  | 1 |
+| 7. Student name search | ● |  |  |  | 2 |
+| 8. Result lookup | ● |  |  |  | 3 |
+| 9. Yearly sales analyzer | ● |  |  |  | 1 |
+| 10. Inventory updater | ● |  |  |  | 2 |
+| 11. Refresh counter | ○ | ● |  |  | 1 |
+| 12. Theme selector | ○ | ● |  |  | 1 |
+| 13. Tax preference | ○ | ● |  |  | 1 |
+| 14. Language preference | ○ | ● |  |  | 1 |
+| 15. Store form data in a file | ○ | ● |  |  | 3 |
+| 16. Count characters, words, lines | ○ | ● |  |  | 1 |
+| 17. Banking system | ○ | ● |  | ○ | 5 |
+| 18. Student management system | ○ | ● |  | ○ | 5 |
+| *Lab Exam I* |  |  |  |  | 2 |
+| 19. Web application with a framework |  | ○ | ● |  | 11 |
+| 20. Open-ended project | ○ | ○ |  | ● | 10 |
+| *Lab Exam II* |  |  |  |  | 2 |
 | **Total** | | | | | **60** |
 
 ## Syllabus item to page
 
-The last column gives the experiment number in the printed manual.
+The hours for each experiment are a suggested split of the syllabus hours.
 
-| Syllabus item | Hours | Concept module | Experiment | Printed manual |
-|---------------|------:|---|------------|----------------|
-| M1.01 Control structures | 8 | [1](../modules/01-how-php-works.qmd), [2](../modules/02-forms-validation.qmd) | [1](../experiments/exp01-control-structures.qmd) | 1 to 6 |
-| M1.02 Arrays | 4 | [3](../modules/03-arrays.qmd) | [2, Programs A, B, D, E](../experiments/exp02-arrays.qmd) | 7 to 10 |
-| M1.03 Data retrieval form | 5 | [2](../modules/02-forms-validation.qmd), [3](../modules/03-arrays.qmd) | [2, Programs B, C](../experiments/exp02-arrays.qmd) | 8 |
-| M2.01 Session and cookie | 4 | [4](../modules/04-cookies-sessions.qmd) | [3](../experiments/exp03-sessions-cookies.qmd) | 11 to 16 |
-| M2.02 File handling | 4 | [5](../modules/05-files.qmd) | [4](../experiments/exp04-files.qmd) | 17, 18 |
-| M2.03 Web-based database administration | 2 | [6](../modules/06-databases.qmd) | [5](../experiments/exp05-database-insert.qmd) | 19 (SQL script only) |
-| M2.04 Insert, delete and update | 8 | [6](../modules/06-databases.qmd) | [5](../experiments/exp05-database-insert.qmd), [6](../experiments/exp06-crud.qmd) | 19, 20 |
-| M3.01 Framework | 11 | [7](../modules/07-mvc-frameworks.qmd) | [7](../experiments/exp07-frameworks.qmd) | none |
-| M4.01 Open-ended | 10 | [Project briefs](project-briefs.qmd) | [8](../experiments/exp08-open-ended.qmd) | none |
+| Syllabus item | Hours | Concept module | Experiments |
+|---|---:|---|---|
+| M1.01 Control structures | 8 | [1](../modules/01-how-php-works.qmd), [2](../modules/02-forms-validation.qmd) | [1](../experiments/exp01-calculator.qmd), [2](../experiments/exp02-armstrong.qmd), [3](../experiments/exp03-electricity-bill.qmd), [4](../experiments/exp04-temperature.qmd), [5](../experiments/exp05-movie-ticket.qmd) |
+| M1.02 Arrays | 4 | [3](../modules/03-arrays.qmd) | [6](../experiments/exp06-grocery.qmd), [7](../experiments/exp07-student-search.qmd), [9](../experiments/exp09-yearly-sales.qmd), [10](../experiments/exp10-inventory.qmd) |
+| M1.03 Data retrieval form | 5 | [2](../modules/02-forms-validation.qmd), [3](../modules/03-arrays.qmd) | [7](../experiments/exp07-student-search.qmd), [8](../experiments/exp08-result-lookup.qmd) |
+| M2.01 Session and cookie | 4 | [4](../modules/04-cookies-sessions.qmd) | [11](../experiments/exp11-refresh-counter.qmd), [12](../experiments/exp12-theme.qmd), [13](../experiments/exp13-tax-preference.qmd), [14](../experiments/exp14-language.qmd) |
+| M2.02 File handling | 4 | [5](../modules/05-files.qmd) | [15](../experiments/exp15-store-form-data.qmd), [16](../experiments/exp16-file-counter.qmd) |
+| M2.03 Web-based database administration | 2 | [6](../modules/06-databases.qmd) | [17](../experiments/exp17-banking.qmd) |
+| M2.04 Insert, delete and update | 8 | [6](../modules/06-databases.qmd) | [17](../experiments/exp17-banking.qmd), [18](../experiments/exp18-student-management.qmd) |
+| M3.01 Framework | 11 | [7](../modules/07-mvc-frameworks.qmd) | [19](../experiments/exp19-frameworks.qmd) |
+| M4.01 Open-ended | 10 | [Project briefs](project-briefs.qmd) | [20](../experiments/exp20-open-ended.qmd) |
 
 Pages without a link are not released yet.
 
@@ -60,9 +72,33 @@ Pages without a link are not released yet.
 | CO3 | 3 | | | 3 | | | |
 | CO4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 
-## What was changed from the printed manual
+## Printed manual to portal
 
-- **Merged:** the manual's 20 programs are grouped into six experiments, each built around one idea. The table above shows where each one went.
-- **Moved to practice:** ATM withdrawal (5) and stored preferences (16) are tasks. Displaying user information with a session (11) is a demo in Module 4.
-- **Added:** a data retrieval form, a page that shows the saved users, an insert page for students, and all work for CO3 and CO4.
-- **Corrected:** the aims of manual Experiments 9 and 18, which repeat text from other experiments.
+Most numbers differ from the printed manual. Check this table before writing the experiment number in your record.
+
+| Printed manual | Program | This portal |
+|--:|---|---|
+| 1 | Simple calculator | [1](../experiments/exp01-calculator.qmd) |
+| 2 | Armstrong number | [2](../experiments/exp02-armstrong.qmd) |
+| 3 | Electricity bill | [3](../experiments/exp03-electricity-bill.qmd) |
+| 4 | Temperature status | [4](../experiments/exp04-temperature.qmd) |
+| 5 | ATM withdrawal | Task in [1](../experiments/exp01-calculator.qmd) |
+| 6 | Movie ticket price | [5](../experiments/exp05-movie-ticket.qmd) |
+| 7 | Grocery price list | [6](../experiments/exp06-grocery.qmd) |
+| 8 | Student name search | [7](../experiments/exp07-student-search.qmd) |
+| 9 | Yearly sales analyzer | [9](../experiments/exp09-yearly-sales.qmd) |
+| 10 | Inventory updater | [10](../experiments/exp10-inventory.qmd) |
+| 11 | Display and store user information | Demo 3 in [Module 4](../modules/04-cookies-sessions.qmd) |
+| 12 | Refresh counter | [11](../experiments/exp11-refresh-counter.qmd) |
+| 13 | Colour theme | [12](../experiments/exp12-theme.qmd) |
+| 14 | Tax preference | [13](../experiments/exp13-tax-preference.qmd) |
+| 15 | Language | [14](../experiments/exp14-language.qmd) |
+| 16 | Stored preferences | Task in [14](../experiments/exp14-language.qmd) |
+| 17 | Characters, words and lines | [16](../experiments/exp16-file-counter.qmd) |
+| 18 | Store form data to file | [15](../experiments/exp15-store-form-data.qmd) |
+| 19 | Banking system | [17](../experiments/exp17-banking.qmd) |
+| 20 | Student management system | [18](../experiments/exp18-student-management.qmd) |
+
+**Added:** the result lookup form (8), the framework experiment (19) and the open-ended project (20), which the syllabus asks for and the manual leaves out. The student management system also has a new insert page, and the file experiment a page that shows the saved users.
+
+**Corrected:** the aims of manual Experiments 9 and 18, which repeat text from other experiments.

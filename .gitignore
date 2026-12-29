@@ -10,6 +10,6 @@
 /*.docx
 
 # Written by the sample programs, or private to one machine
-/code/exp04/data/users.txt
+/code/exp15/data/users.txt
 /code/demos/data/
 config.php

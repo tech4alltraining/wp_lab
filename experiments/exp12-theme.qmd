@@ -1,0 +1,150 @@
+---
+title: "Experiment 12: Theme selector using a session"
+description: "Let the visitor choose a background colour and keep it. (CO2, M2.01)"
+order: 12
+lab:
+  exp: "12"
+  title: "Theme selector using a session"
+  aim: "To let the user select a background colour, store it in a session, and apply it each time the page is loaded."
+  project: "exp12"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None (session)"
+  entry: "theme.php"
+  scripts: "theme.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 11](exp11-refresh-counter.qmd).
+:::
+
+## Concept primer
+
+### Post, redirect, get
+
+After a POST, pressing Refresh makes the browser send the form **again**. In a shop that could mean paying twice. The cure is to answer a POST with a redirect:
+
+```{mermaid}
+sequenceDiagram
+    participant B as Browser
+    participant P as theme.php
+    B->>P: POST theme=blue
+    P->>P: Check it, store it in the session
+    P-->>B: Redirect to theme.php
+    B->>P: GET theme.php
+    P-->>B: The blue page
+    Note over B: Refresh now repeats only the GET
+```
+
+This is called **Post/Redirect/Get** (PRG). Use it for every form that changes something.
+
+### Accept only what you know
+
+The colour goes into the page's HTML. If any text were accepted, a visitor could add their own HTML there. So the program keeps a list of allowed names, a **whitelist**, and ignores everything else.
+
+## Practice demos
+
+### Demo 1: buy twice by accident
+
+```{.php filename="demos/no-redirect.php"}
+{{< include ../code/demos/no-redirect.php >}}
+```
+
+Press **Buy** once, then press Refresh in the browser. The browser asks whether to send the form again; agree. The number of orders goes up without pressing Buy.
+
+**Now change it:** after the line that counts, add `header("Location: no-redirect.php"); exit;`. Refresh is now harmless.
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Whitelist | `$themes = ["red" => "#f8d7da", ...]` | Names on the left, soft colours on the right |
+| Check | `array_key_exists($choice, $themes)` | An unknown name changes nothing |
+| Store | `$_SESSION["theme"] = $choice` | The name, not the colour code |
+| Redirect | `header("Location: theme.php"); exit;` | The PRG step |
+| Apply | `$themes[$theme] ?? "white"` | White when nothing is chosen |
+| Buttons | `foreach` over `$themes` | A new colour in the list gets its own button |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| The colour changes one click late | The page read the session before saving the new choice | Save first, or redirect |
+| Refresh asks to send the form again | There is no redirect after the POST | Add the PRG step |
+| The rest of the page still runs after a redirect | There is no `exit` | Write `exit;` after every `header("Location: ...")` |
+
+## Where this fits in a full application
+
+In a full application the theme would be a column in the `users` table, so that it follows the user to another computer. It is copied into the session at login.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp12`.
+3. Save the program below in it as `theme.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp12/theme.php`.
+5. Choose Blue and refresh: the page stays blue. Close the browser completely and open the page again: it is usually white. A browser set to restore its last windows may keep the session.
+
+```{.php filename="exp12/theme.php"}
+{{< include ../code/exp12/theme.php >}}
+```
+
+| Do this | Expected |
+|---|---|
+| Open the page | White, "Current theme: none" |
+| Press Blue, then refresh | Stays blue, and the browser does not ask to resend |
+| Press Reset | White |
+
+### Sample UI
+
+Layout: a line with the current theme and a row of buttons. The background colour is the output.
+
+![Blue chosen](../images/exp12-theme.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The selected colour was stored in the session and applied each time the page was loaded.
+
+## Legacy manual notes
+
+This is Experiment 13 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **The colour goes straight into the page** in the manual, so a visitor can add their own HTML. Here only names from the list are accepted.
+- **No redirect** after choosing a colour, so Refresh sends the form again.
+- **A separate `reset.php`** is not needed. Reset is one more button.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Add two more themes, one of them dark with light text.
+2. Use the same theme on a second page.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Store a pair for each name: `"dark" => ["#222", "#eee"]`.
+2. Put the list and the session lines in `theme_setup.php`, and `require` it on both pages.
+:::
+
+## Viva questions
+
+1. What is Post/Redirect/Get, and what does it prevent?
+2. What is a whitelist?
+3. Why write `exit` after a redirect?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. A POST is answered with a redirect, so Refresh repeats a harmless GET and does not send the form again.
+2. A list of allowed values; everything else is refused.
+3. PHP otherwise runs the rest of the file.
+:::
+
+## Next
+
+[Experiment 13: Tax preference using a cookie](exp13-tax-preference.qmd).

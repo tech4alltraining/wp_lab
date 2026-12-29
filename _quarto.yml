@@ -60,18 +60,40 @@ website:
           - modules/05-files.qmd
           - modules/06-databases.qmd
           - modules/07-mvc-frameworks.qmd
-      - section: "Experiments"
+      - href: experiments/index.qmd
+        text: "All experiments"
+      - section: "Experiments 1 to 5: Control structures"
         contents:
-          - href: experiments/index.qmd
-            text: All experiments
-          - experiments/exp01-control-structures.qmd
-          - experiments/exp02-arrays.qmd
-          - experiments/exp03-sessions-cookies.qmd
-          - experiments/exp04-files.qmd
-          - experiments/exp05-database-insert.qmd
-          - experiments/exp06-crud.qmd
-          - experiments/exp07-frameworks.qmd
-          - experiments/exp08-open-ended.qmd
+          - experiments/exp01-calculator.qmd
+          - experiments/exp02-armstrong.qmd
+          - experiments/exp03-electricity-bill.qmd
+          - experiments/exp04-temperature.qmd
+          - experiments/exp05-movie-ticket.qmd
+      - section: "Experiments 6 to 10: Arrays"
+        contents:
+          - experiments/exp06-grocery.qmd
+          - experiments/exp07-student-search.qmd
+          - experiments/exp08-result-lookup.qmd
+          - experiments/exp09-yearly-sales.qmd
+          - experiments/exp10-inventory.qmd
+      - section: "Experiments 11 to 14: Sessions and cookies"
+        contents:
+          - experiments/exp11-refresh-counter.qmd
+          - experiments/exp12-theme.qmd
+          - experiments/exp13-tax-preference.qmd
+          - experiments/exp14-language.qmd
+      - section: "Experiments 15 and 16: Files"
+        contents:
+          - experiments/exp15-store-form-data.qmd
+          - experiments/exp16-file-counter.qmd
+      - section: "Experiments 17 and 18: Databases"
+        contents:
+          - experiments/exp17-banking.qmd
+          - experiments/exp18-student-management.qmd
+      - section: "Experiments 19 and 20: Full applications"
+        contents:
+          - experiments/exp19-frameworks.qmd
+          - experiments/exp20-open-ended.qmd
       - section: "Reference"
         contents:
           - reference/cheatsheet.qmd

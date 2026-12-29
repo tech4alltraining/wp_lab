@@ -1,0 +1,156 @@
+---
+title: "Experiment 5: Movie ticket price"
+description: "Work out a ticket price from age and show time. (CO1, M1.01)"
+order: 5
+lab:
+  exp: "5"
+  title: "Movie ticket price"
+  aim: "To calculate the price of a movie ticket from the age of the viewer and the time of the show, with the discounts that apply."
+  project: "exp05"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "ticket.php"
+  scripts: "ticket.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 4](exp04-temperature.qmd).
+:::
+
+## Concept primer
+
+The base price is ₹200. Two rules can change it:
+
+| Rule | Condition | Effect |
+|---|---|---|
+| Child | Age 12 or below | Pays 50% |
+| Senior | Age 60 or above | 30% off |
+| Matinee | Show before 17:00 | A further 10% off |
+
+Nobody is both a child and a senior, so those two are **alternatives**: one `if` / `elseif` / `else`. The matinee discount **does not depend on age**, so it needs a separate `if`.
+
+```{mermaid}
+flowchart LR
+    A[₹200] --> B{Age?}
+    B -->|12 or below| C[× 0.5]
+    B -->|60 or above| D[× 0.7]
+    B -->|otherwise| E[no change]
+    C --> F{Before 17:00?}
+    D --> F
+    E --> F
+    F -->|yes| G[× 0.9]
+    F -->|no| H[Price]
+    G --> H
+```
+
+## Practice demos
+
+### Demo 1: two discounts are not one sum
+
+```{.php filename="demos/discount.php"}
+{{< include ../code/demos/discount.php >}}
+```
+
+50% off and then 10% off gives ₹90, not ₹80. The second discount is taken from the price that is left, not from the full price. "A further 10% off" means this.
+
+**Now change it:** put `0.9` before `0.5`. Does the order matter?
+
+::: {.callout-note collapse="true" title="Answer"}
+No. 200 × 0.9 × 0.5 is also 90, because multiplication gives the same result in any order.
+:::
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Check the type | `ctype_digit($age)` | Digits only, so negative ages fail too |
+| Check the range | `$age > 120 || $hour > 23` | Hours go from 0 to 23 |
+| Age rule | `if` / `elseif` / `else` | Exactly one of three |
+| Time rule | A separate `if` | Applies to anybody |
+| Message | `$message .= " Matinee..."` | Adds to what the age rule wrote |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| A child gets no matinee discount | The time rule is an `elseif` after the age rule | Make it a separate `if` |
+| The message shows only the last rule | `=` was used and replaced the text | Use `.=` |
+| 17:00 counts as matinee | `<=` in place of `<` | "Before 17:00" is `< 17` |
+| Hour 24 is accepted | There is only a check for digits | Check the range as well |
+
+## Where this fits in a full application
+
+An online booking system does the same calculation on the server, never in the browser. A visitor can change anything the browser sends, including a price.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp05`.
+3. Save the program below in it as `ticket.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp05/ticket.php`.
+5. Test every row of the test table and note the output.
+
+```{.php filename="exp05/ticket.php"}
+{{< include ../code/exp05/ticket.php >}}
+```
+
+| Age | Hour | Expected |
+|---:|---:|---|
+| 10 | 14 | ₹90.00, child fare, matinee |
+| 65 | 18 | ₹140.00, senior fare |
+| 30 | 17 | ₹200.00, full fare |
+| 30 | 24 | Age must be 0 to 120 and hour 0 to 23. |
+
+### Sample UI
+
+Layout: a form with two boxes and a button, and a coloured box with the price and the reasons.
+
+![Age 10, 14:00 show](../images/exp05-ticket.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The ticket price was calculated correctly for each combination of age and show time, and invalid input was refused.
+
+## Legacy manual notes
+
+This is Experiment 6 of the printed manual. Its Experiment 5, the ATM withdrawal, is a task in [Experiment 1](exp01-calculator.qmd).
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **Decimals** such as an age of 12.5 or an hour of 16.9 are accepted by the manual. Here only whole numbers are.
+- **No upper limit for age** in the manual, so 500 is a senior.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Add the number of tickets and show the total.
+2. Add a weekend charge of ₹30, chosen with a checkbox. Should it come before or after the discounts?
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Check it with `ctype_digit` and a sensible maximum, such as 10.
+2. An unticked checkbox is not sent at all, so test it with `isset($_POST["weekend"])`. Either order is possible, but the prices differ; write your choice in the record.
+:::
+
+## Viva questions
+
+1. Why is the matinee test a separate `if`?
+2. What does `.=` do?
+3. Why must the price be calculated on the server?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. It does not depend on age, so it can apply together with any fare.
+2. It adds text to the end of a variable.
+3. Whatever the browser sends can be changed by the visitor.
+:::
+
+## Next
+
+[Module 3](../modules/03-arrays.qmd) introduces arrays, which keep many values in one variable. Experiment 6 uses them.

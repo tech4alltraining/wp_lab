@@ -13,15 +13,15 @@ You need HTML forms from Semester 3 and basic SQL. You do not need any PHP.
 
 ## The path
 
-| Read | Then build | You can now |
+| Read | Then do experiments | You can now |
 |---|---|---|
-| [1. How PHP works](modules/01-how-php-works.qmd) and [2. Forms](modules/02-forms-validation.qmd) | [Experiment 1](experiments/exp01-control-structures.qmd) | Answer a form |
-| [3. Arrays](modules/03-arrays.qmd) | [Experiment 2](experiments/exp02-arrays.qmd) | Search and show a list |
-| [4. Cookies and sessions](modules/04-cookies-sessions.qmd) | [Experiment 3](experiments/exp03-sessions-cookies.qmd) | Remember a visitor |
-| [5. Files](modules/05-files.qmd) | [Experiment 4](experiments/exp04-files.qmd) | Keep data permanently |
-| [6. Databases](modules/06-databases.qmd) | [Experiment 5](experiments/exp05-database-insert.qmd) and [6](experiments/exp06-crud.qmd) | Manage records in MySQL |
-| [7. Frameworks](modules/07-mvc-frameworks.qmd) | [Experiment 7](experiments/exp07-frameworks.qmd) | Use a professional structure |
-| [Project briefs](reference/project-briefs.qmd) | [Experiment 8](experiments/exp08-open-ended.qmd) | Build a complete application |
+| [1. How PHP works](modules/01-how-php-works.qmd) and [2. Forms](modules/02-forms-validation.qmd) | [1](experiments/exp01-calculator.qmd), [2](experiments/exp02-armstrong.qmd), [3](experiments/exp03-electricity-bill.qmd), [4](experiments/exp04-temperature.qmd), [5](experiments/exp05-movie-ticket.qmd) | Answer a form |
+| [3. Arrays](modules/03-arrays.qmd) | [6](experiments/exp06-grocery.qmd), [7](experiments/exp07-student-search.qmd), [8](experiments/exp08-result-lookup.qmd), [9](experiments/exp09-yearly-sales.qmd), [10](experiments/exp10-inventory.qmd) | Search and show a list |
+| [4. Cookies and sessions](modules/04-cookies-sessions.qmd) | [11](experiments/exp11-refresh-counter.qmd), [12](experiments/exp12-theme.qmd), [13](experiments/exp13-tax-preference.qmd), [14](experiments/exp14-language.qmd) | Remember a visitor |
+| [5. Files](modules/05-files.qmd) | [15](experiments/exp15-store-form-data.qmd), [16](experiments/exp16-file-counter.qmd) | Keep data permanently |
+| [6. Databases](modules/06-databases.qmd) | [17](experiments/exp17-banking.qmd), [18](experiments/exp18-student-management.qmd) | Manage records in MySQL |
+| [7. Frameworks](modules/07-mvc-frameworks.qmd) | [19](experiments/exp19-frameworks.qmd) | Use a professional structure |
+| [Project briefs](reference/project-briefs.qmd) | [20](experiments/exp20-open-ended.qmd) | Build a complete application |
 
 Items without a link are released later in the semester.
 

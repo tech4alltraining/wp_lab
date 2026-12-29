@@ -96,4 +96,4 @@ if (isset($_GET["full_name"]) && $name === "") {
 
 ## Next
 
-You can now read, check and print input. [Experiment 1](../experiments/exp01-control-structures.qmd) uses this to build five small applications.
+You can now read, check and print input. [Experiment 1](../experiments/exp01-calculator.qmd) uses this to build a calculator, and Experiments 2 to 5 build on it.

@@ -1,0 +1,147 @@
+---
+title: "Experiment 11: Refresh counter using a session"
+description: "Count how many times a visitor has opened the page. (CO2, M2.01)"
+order: 11
+lab:
+  exp: "11"
+  title: "Refresh counter using a session"
+  aim: "To count the visits of a user to a page using a PHP session, with a button that resets the count."
+  project: "exp11"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None (session)"
+  entry: "counter.php"
+  scripts: "counter.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Module 4](../modules/04-cookies-sessions.qmd). You should be able to say where a session's data is kept.
+:::
+
+## Concept primer
+
+HTTP is **stateless**: each request stands alone. A normal variable starts again each time, so a counter would always show 1.
+
+A **session** keeps data on the server between requests. The browser carries only a cookie named `PHPSESSID` with a long random number, the **session ID**, which says which data is theirs.
+
+```{mermaid}
+sequenceDiagram
+    participant B as Browser
+    participant S as Server
+    B->>S: First visit
+    S-->>B: Count 1, and the cookie PHPSESSID
+    B->>S: Refresh, with PHPSESSID
+    Note over S: Finds count = 1, makes it 2
+    S-->>B: Count 2
+```
+
+Two visitors have two IDs, and so two separate counts.
+
+## Practice demos
+
+### Demo 1: lose your session
+
+```{.php filename="demos/session-start.php"}
+{{< include ../code/demos/session-start.php >}}
+```
+
+Refresh: the arrival time stays. Now open the developer tools (F12), then *Application* (Chrome) or *Storage* (Firefox), then *Cookies*. Delete `PHPSESSID` and refresh.
+
+You have a new arrival time. The old data is still on the server, but nothing points to it any more.
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Open the session | `session_start();` | Before any output, on every page that uses `$_SESSION` |
+| First visit | `$_SESSION["count"] ?? 0` | 0 when nothing is stored yet |
+| Count | `... + 1` | Stored back in `$_SESSION`, so it is there next time |
+| Reset | `unset($_SESSION["count"])` | Removes one value and keeps the session |
+| Go back | `header("Location: counter.php"); exit;` | A fresh request, so Refresh does not reset again |
+
+**The reset is handled at the top**, before the counting and before any HTML.
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| *Headers already sent* | HTML or a blank line came before `session_start` or `header` | Move all PHP work to the top of the file |
+| The count is always 1 | `session_start()` is missing | Add it as the first statement |
+| Refresh after a reset resets again | There is no redirect after the POST | Redirect, then `exit` |
+
+## Where this fits in a full application
+
+Login is a session. When the password is right, the program stores the user's ID in `$_SESSION`, and every private page begins by checking for it.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp11`.
+3. Save the program below in it as `counter.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp11/counter.php`.
+5. Refresh four times: the counter shows 5. Press **Reset counter**: it shows 1. Open the page in a private window: it has its own count.
+
+```{.php filename="exp11/counter.php"}
+{{< include ../code/exp11/counter.php >}}
+```
+
+| Do this | Expected |
+|---|---|
+| Open the page | 1 time(s) |
+| Refresh four times | 5 time(s) |
+| Press Reset counter | 1 time(s) |
+| Open it in a private window | 1 time(s) |
+
+### Sample UI
+
+Layout: a coloured box with the count, and one button.
+
+![After five visits](../images/exp11-counter.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The session kept the count between requests, separately for each visitor, and the button reset it.
+
+## Legacy manual notes
+
+This is Experiment 12 of the printed manual. Its Experiment 11, which carries user information to another page, is Demo 3 in [Module 4](../modules/04-cookies-sessions.qmd).
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **The Reset button is broken on many servers.** The manual calls `header()` below the HTML. With PHP's default settings that gives *Cannot modify header information - headers already sent*. It appears to work in XAMPP, which holds back the first 4096 bytes. Here the reset is handled before any output.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Show the time of the previous visit as well.
+2. Write "Welcome" on the first visit and "Welcome back" afterwards.
+3. **Repair the inventory.** Change Experiment 10 so that the stock is kept in `$_SESSION`. Add a "Restock" button.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Read the old time into a variable before storing the new one.
+2. Test `$_SESSION["count"] === 1`.
+3. `$_SESSION["stock"] ??= ["Rice" => 10, ...];` fills the stock on the first visit only.
+:::
+
+## Viva questions
+
+1. What does "HTTP is stateless" mean?
+2. Where is `$_SESSION` data kept, and what does the browser hold?
+3. What is the difference between `unset($_SESSION["count"])` and `session_destroy()`?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Each request is independent; the server does not connect it with earlier ones.
+2. On the server. The browser holds only the session ID, in a cookie.
+3. The first removes one value. The second deletes all of the session's data.
+:::
+
+## Next
+
+[Experiment 12: Theme selector using a session](exp12-theme.qmd).

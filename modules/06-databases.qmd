@@ -5,7 +5,7 @@ draft: true
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 4](../experiments/exp04-files.qmd). You also need basic SQL from Semester 3.
+Finish [Experiment 16](../experiments/exp16-file-counter.qmd). You also need basic SQL from Semester 3.
 :::
 
 ## Why not keep using files
@@ -125,7 +125,7 @@ A prepared statement is a printed form with a blank box. Whatever is written in 
 :::
 
 ::: {.callout-warning title="⚠️ Only values can be ?"}
-Table and column names cannot. If a visitor chooses a column to sort by, compare the choice with a fixed list, as Experiment 3 does with themes.
+Table and column names cannot. If a visitor chooses a column to sort by, compare the choice with a fixed list, as Experiment 12 does with themes.
 :::
 
 ::: {.callout-note title="✏️ Tasks"}
@@ -149,4 +149,4 @@ $books = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 
 ## Next
 
-[Experiment 5](../experiments/exp05-database-insert.qmd) creates a bank database and adds accounts to it.
+[Experiment 17](../experiments/exp17-banking.qmd) creates a bank database and adds accounts to it.

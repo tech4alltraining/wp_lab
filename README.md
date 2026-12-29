@@ -20,8 +20,8 @@ To withdraw a page, put the line back. Release an experiment together with its m
 
 Unreleased now:
 
-- Module 6, Experiments 5 and 6: finished. Release them when the class gets there.
-- Module 7, Experiments 7 and 8: outlines. Each lists what is still missing.
+- Module 6, Experiments 17 and 18: finished. Release them when the class gets there.
+- Module 7, Experiments 19 and 20: outlines. Each lists what is still missing.
 
 ## How publishing works
 
@@ -43,7 +43,7 @@ In the repository, **Settings, Pages** must be set to **Deploy from a branch**, 
 | `experiments/` | Experiment pages |
 | `templates/` | Blank record, plus `_experiment-template.qmd` to copy for a new experiment |
 | `reference/` | Cheat sheet, safe patterns, CO mapping, project briefs |
-| `code/` | Every PHP program. Pages include these files, so edit the program here, not in the page |
+| `code/` | Every PHP program, in a folder numbered like its experiment. Pages include these files, so edit the program here, not in the page |
 | `assets/` | Styles, and the script for the fill-in record card |
 
 Files starting with `_` are never published as pages.

@@ -1,13 +1,13 @@
 ---
-title: "Experiment 7: A web application with a framework"
+title: "Experiment 19: A web application with a framework"
 description: "Build a site with WordPress, Joomla or Laravel. (CO3, M3.01)"
-order: 7
+order: 19
 draft: true
 lab:
-  exp: "7"
+  exp: "19"
   title: "Web application using a PHP framework"
   aim: "To design and develop a web application using a PHP framework or content management system."
-  project: "exp07"
+  project: "exp19"
   stack: "XAMPP, with WordPress, Joomla or Laravel"
   database: "Created during installation"
   tables: "Created by the framework"
@@ -38,7 +38,7 @@ A framework has already solved the parts you wrote by hand: input checks, sessio
 |---|---|---|
 | **WordPress** | A department site: home, staff, news, contact form | Pages, posts, menu, child theme, one plugin |
 | **Joomla** | A college site with a members-only page | Articles, menus, modules, user groups |
-| **Laravel** | Experiment 6 again, as a Laravel project | Route, controller, Eloquent model, Blade view, migration |
+| **Laravel** | Experiment 18 again, as a Laravel project | Route, controller, Eloquent model, Blade view, migration |
 
 ## Anatomy: your code and Laravel's
 
@@ -80,4 +80,4 @@ The printed manual has no experiment for CO3. This one is new.
 
 ## Next
 
-[Experiment 8](exp08-open-ended.qmd) is your own project.
+[Experiment 20](exp20-open-ended.qmd) is your own project.

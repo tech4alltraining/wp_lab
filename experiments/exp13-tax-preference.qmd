@@ -1,0 +1,154 @@
+---
+title: "Experiment 13: Tax preference using a cookie"
+description: "Remember the visitor's country and show its tax rate. (CO2, M2.01)"
+order: 13
+lab:
+  exp: "13"
+  title: "Tax preference using a cookie"
+  aim: "To remember the country selected by the user in a cookie and display its tax rate on later visits."
+  project: "exp13"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None (cookie)"
+  entry: "tax.php"
+  scripts: "tax.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 12](exp12-theme.qmd). Read the comparison of cookies and sessions in [Module 4](../modules/04-cookies-sessions.qmd) again.
+:::
+
+## Concept primer
+
+The theme was lost when the browser closed, because a session usually ends then. A **cookie** can last as long as you choose. It is a small piece of text that the browser keeps and sends back with every request.
+
+| | Session | Cookie |
+|---|---|---|
+| The data is kept | On the server | In the browser |
+| The visitor can change it | No | **Yes** |
+| Lasts | Usually until the browser closes | Until the time you set |
+
+Choose by asking: **would it matter if the visitor changed this value?** If yes, use a session. A preferred country can be a cookie. "Is an administrator" never can.
+
+`$_COOKIE` holds what the browser sent **with this request**. A cookie set now arrives with the next one, and the redirect after the POST brings that next request at once.
+
+## Practice demos
+
+### Demo 1: the cookie arrives next time
+
+```{.php filename="demos/first-cookie.php"}
+{{< include ../code/demos/first-cookie.php >}}
+```
+
+The first visit says "First visit", although `setcookie` ran one line earlier. Refresh, and the browser sends the cookie back.
+
+### Demo 2: change a cookie yourself
+
+Run the program from the Procedure below and choose UK. In the developer tools (F12), find the cookie `country`, change its value to `Mars`, and refresh.
+
+The page says no country is chosen, because the program checks the cookie against its list. **A cookie is input from the visitor, just like a form.**
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Save | `setcookie("country", $choice, [...])` | Before any HTML |
+| Read | `$_COOKIE["country"] ?? ""` | Empty on the first visit |
+| Check again | `array_key_exists($country, $rates)` | Both the form **and** the cookie are checked |
+| Keep the choice visible | `if ($name === $country) { echo "selected"; }` | The dropdown opens at the saved country |
+
+The options in `setcookie`:
+
+| Option | Meaning |
+|---|---|
+| `"expires" => time() + 86400` | Delete it after one day. 86400 is the seconds in a day |
+| `"httponly" => true` | JavaScript cannot read it, so an XSS attack cannot steal it |
+| `"samesite" => "Lax"` | Not sent when another site submits a form to yours |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| The cookie appears one refresh late | `$_COOKIE` holds what came with this request | Redirect after `setcookie` |
+| *Headers already sent* | HTML came before `setcookie` | Move it to the top |
+| The cookie is gone after closing the browser | No `expires` was given | Set a time |
+
+## Where this fits in a full application
+
+Shops remember a country or currency like this before anyone logs in. The tax rate itself never goes in the cookie: the visitor could change it, so only the country is stored and the rate is looked up on the server.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp13`.
+3. Save the program below in it as `tax.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp13/tax.php`.
+5. Choose UK: the page shows 20%. Close the browser and open the page again: UK is still chosen.
+
+```{.php filename="exp13/tax.php"}
+{{< include ../code/exp13/tax.php >}}
+```
+
+The rates are sample values.
+
+| Do this | Expected |
+|---|---|
+| Open the page | No country chosen yet. |
+| Choose UK and press Remember | Tax rate for UK: 20% |
+| Close the browser and open the page again | Tax rate for UK: 20% |
+| Open it in a private window | No country chosen yet. |
+
+### Sample UI
+
+Layout: a form with a dropdown and a button, and a coloured box with the rate.
+
+![UK chosen](../images/exp13-tax.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The selected country was stored in a cookie, and its tax rate was displayed again after the browser was closed.
+
+## Legacy manual notes
+
+This is Experiment 14 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **No `exit` after the redirect**, so the whole page still runs.
+- **The cookie is printed without `htmlspecialchars`.** Here only countries from the list are ever printed.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Accept a price and show the tax and the total for the saved country.
+2. **Forget me.** Add a button that deletes the cookie.
+3. Show "You were last here on ..." with a cookie that lasts 30 days.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Calculate on the server: `$price * $rates[$country] / 100`.
+2. Delete a cookie by setting it again with a time in the past: `"expires" => time() - 3600`.
+3. Read the old value into a variable before calling `setcookie` with the new one. Escape it when printing.
+:::
+
+## Viva questions
+
+1. Why must `setcookie` come before the HTML?
+2. Why is the tax rate not stored in the cookie?
+3. What does `httponly` do?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Cookies travel in the headers, which are sent before the body.
+2. The visitor can change a cookie.
+3. It stops JavaScript from reading the cookie.
+:::
+
+## Next
+
+[Experiment 14: Language preference using a cookie](exp14-language.qmd).

@@ -4,7 +4,7 @@ description: "Keep many values in one variable, walk through them, and turn them
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 1](../experiments/exp01-control-structures.qmd). You need `if` and `for`.
+Finish Experiments 1 to 5, ending with [Experiment 5](../experiments/exp05-movie-ticket.qmd). You need `if` and `for`.
 :::
 
 ## Why arrays
@@ -39,7 +39,7 @@ An indexed array is a row of numbered lockers starting at 0. An associative arra
 {{< include ../code/demos/rows.php >}}
 ```
 
-The loop opens in one PHP block and closes in another, so the HTML between them repeats once per book. **A database gives you rows in exactly this shape**, so this pattern returns in Experiment 5.
+The loop opens in one PHP block and closes in another, so the HTML between them repeats once per book. **A database gives you rows in exactly this shape**, so this pattern returns in Experiment 17.
 
 ## Useful functions
 
@@ -69,4 +69,4 @@ The loop opens in one PHP block and closes in another, so the HTML between them 
 
 ## Next
 
-[Experiment 2](../experiments/exp02-arrays.qmd) uses all three kinds of array.
+[Experiment 6](../experiments/exp06-grocery.qmd) starts with indexed arrays. Experiments 7 to 10 use all three kinds.

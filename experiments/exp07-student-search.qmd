@@ -1,0 +1,138 @@
+---
+title: "Experiment 7: Student name search"
+description: "Search a list of names from a form, ignoring capitals. (CO1, M1.02 and M1.03)"
+order: 7
+lab:
+  exp: "7"
+  title: "Student name search"
+  aim: "To search for a student name in an array without regard to capitals, display its index, and offer to add a name that is not found."
+  project: "exp07"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "search.php"
+  scripts: "search.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 6](exp06-grocery.qmd).
+:::
+
+## Concept primer
+
+Searching an array by **value** means looking at each one in turn. A `foreach` loop with `$index => $student` gives both the position and the name.
+
+To PHP, `"Divya"` and `"DIVYA"` are different texts. Changing **both sides** to small letters before comparing makes capitals irrelevant.
+
+The search form uses **GET**, because it only asks. The search is then part of the address, so `search.php?name=Divya` can be bookmarked or shared.
+
+**The array is made again for every request.** The program can show how the list would look with a new name, but the next request starts with the original six. Experiment 11 begins to solve this.
+
+## Practice demos
+
+### Demo 1: found at place 0
+
+```{.php filename="demos/first-item.php"}
+{{< include ../code/demos/first-item.php >}}
+```
+
+"red" is in the array, yet the first test says "not found". `array_search` gives the position, 0, and `if (0)` is false.
+
+The second test is right: **only `false` means "not found"**, so compare with `!== false`.
+
+**Now change it:** search for "pink". What does each test say?
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Read | `trim($_GET["name"] ?? "")` | "Anu " with a space still matches |
+| Compare | `strtolower($student) === strtolower($search)` | Small letters on both sides |
+| Collect | `$places[] = $index` | A list, in case two students share a name |
+| Not found | `count($places) === 0` | An empty list, so 0 causes no confusion |
+| Append | `$students[] = $search` | Adds at the end |
+| Print | `htmlspecialchars($student)` | The new name came from the visitor |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| "divya" is not found | `===` sees capitals as different | `strtolower` on both sides |
+| The first student is "not found" | The position 0 was treated as false | Collect positions in a list, or compare with `!== false` |
+| "Not found" once for each student | The message is inside the loop | Print it after the loop |
+| The new name disappears | The array is made again each time | Expected for now |
+
+## Where this fits in a full application
+
+Every application has a search box. With a database the loop disappears: `SELECT ... WHERE name = ?` does the comparing, and ignores capitals by default in MySQL. The form and the messages stay the same.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp07`.
+3. Save the program below in it as `search.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp07/search.php`.
+5. Test every row of the test table and note the output.
+
+```{.php filename="exp07/search.php"}
+{{< include ../code/exp07/search.php >}}
+```
+
+| Input | Expected |
+|---|---|
+| DIVYA | Found at index 3. |
+| Anu | Found at index 0. |
+| Hari | Not found, and a list ending with Hari |
+
+### Sample UI
+
+Layout: a form with one box and a button, then either a coloured box with the index or a numbered list.
+
+![Searching for DIVYA](../images/exp07-search.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+Names were found regardless of capitals, and a missing name was shown added to the end of the list.
+
+## Legacy manual notes
+
+This is Experiment 8 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **XSS.** The manual prints the searched name without `htmlspecialchars`, so a visitor can put HTML into the page.
+- **POST for a search.** Here it is GET, so that a search can be bookmarked.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Find part of a name, so that "di" finds Divya.
+2. Show the matching names in bold within the full list.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. `str_contains(strtolower($student), strtolower($search))`.
+2. Print the whole list, with `in_array($index, $places, true)` deciding whether to add `<strong>`.
+:::
+
+## Viva questions
+
+1. Why convert both names to small letters?
+2. Why is `if (array_search(...))` a mistake?
+3. What does `$students[] = "Hari"` do?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. So that names that differ only in capitals are equal.
+2. The position 0 counts as false.
+3. It adds Hari at the end, with the next free index.
+:::
+
+## Next
+
+[Experiment 8: Result lookup (data retrieval form)](exp08-result-lookup.qmd).

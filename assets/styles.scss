@@ -100,3 +100,8 @@ main.content img.shot {
   body.print-lab-record main.content > *:not(#lab-record) { display: none !important; }
   body.print-lab-record #lab-record > h2 { margin-top: 0; }
 }
+
+// A sidebar section whose pages are all still hidden would show as a bare heading.
+li.sidebar-item-section:not(:has(> ul > li)) {
+  display: none;
+}

@@ -1,0 +1,143 @@
+---
+title: "Experiment 9: Yearly sales analyzer"
+description: "Total, average, best and worst month from twelve sales figures. (CO1, M1.02)"
+order: 9
+lab:
+  exp: "9"
+  title: "Yearly sales analyzer"
+  aim: "To store the sales of twelve months in an array and display the total, the average, and the months with the highest and lowest sales."
+  project: "exp09"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "sales.php"
+  scripts: "sales.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 6](exp06-grocery.qmd).
+:::
+
+## Concept primer
+
+A report turns many numbers into a few. PHP has a function for each:
+
+| Question | Function |
+|---|---|
+| How much in all? | `array_sum($sales)` |
+| How much in a typical month? | `array_sum($sales) / count($sales)` |
+| What was the best amount? | `max($sales)` |
+| **Which month** was that? | `array_keys($sales, max($sales))` |
+
+`max` gives the amount and not the month. The month is the **key**, because the array is associative: `"Jan" => 12000`.
+
+`array_keys` with a second value gives **every** key that has it. If two months share the highest amount, both are reported.
+
+## Practice demos
+
+### Demo 1: two winners
+
+```{.php filename="demos/ties.php"}
+{{< include ../code/demos/ties.php >}}
+```
+
+Tuesday and Thursday both had 75 visitors. `array_search` stops at the first, and `array_keys` finds both.
+
+**Now change it:** set Thursday to 76. Do the two functions agree now?
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Check | `!is_numeric($amount) || $amount < 0` | One wrong value would spoil every result |
+| Calculate | Only if `$error === ""` | No report from bad data |
+| Several months | `implode(", ", $best)` | Joins an array into text, with a comma between |
+| Large numbers | `number_format($total)` | `202,300` is easier to read than `202300` |
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| The best month is shown as "Array" | `array_keys` gives an array | Join it with `implode` |
+| The average is wrong after adding a month | It divides by 12 | Divide by `count($sales)` |
+| *DivisionByZeroError* | The array is empty | Check `count($sales)` first |
+
+## Where this fits in a full application
+
+This is the dashboard page of a shop. A database can do the same with `SUM`, `AVG` and `MAX`, which is faster when there are thousands of sales, and PHP only prints the answers.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache in the XAMPP control panel.
+2. In `wplab`, create the folder `exp09`.
+3. Save the program below in it as `sales.php`. It uses `wplab/style.css` from Experiment 1.
+4. Open `http://localhost/wplab/exp09/sales.php`.
+5. Check the total and the average with a calculator. Then give two months the same highest amount and run it again.
+
+```{.php filename="exp09/sales.php"}
+{{< include ../code/exp09/sales.php >}}
+```
+
+| Check | Expected |
+|---|---|
+| Total | ₹202,300 |
+| Average | ₹16,858.33 |
+| Highest | ₹25,000 in Jul |
+| Lowest | ₹9,800 in Mar |
+
+### Sample UI
+
+Layout: a table with the columns Month and Sales, and a coloured box with four lines.
+
+![The report](../images/exp09-sales.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The yearly report showed the correct total, average, highest and lowest month.
+
+## Legacy manual notes
+
+This is Experiment 9 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **The aim is wrong in the manual.** It repeats the grocery list of Experiment 7. The aim used here matches the program.
+- **Months are numbered** 1 to 12 in the manual, by adding 1 to the index. Here the month's name is the key.
+- **Only the first best month** is found, with `array_search`. `array_keys` finds all of them.
+- **`/ 12`** is replaced by `count()`.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Mark every month below the average with a different background colour.
+2. Show the total for each quarter.
+3. Let the visitor type the twelve amounts in a form.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. Print a class: `<tr class="<?php if ($amount < $average) { echo "error"; } ?>">`.
+2. `array_chunk($sales, 3, true)` cuts the array into four parts of three.
+3. Name the boxes `sales[Jan]`, `sales[Feb]` and so on, and build them with a loop.
+:::
+
+## Viva questions
+
+1. What does `array_keys($sales, 25000)` return?
+2. Why check the data before calculating?
+3. What does `implode` do?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. An array of the months whose sales are 25000.
+2. One wrong value would make the total, the average and the comparison wrong.
+3. It joins the values of an array into one text.
+:::
+
+## Next
+
+[Experiment 10: Inventory updater](exp10-inventory.qmd).
