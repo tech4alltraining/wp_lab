@@ -1,0 +1,1133 @@
+[
+  {
+    "objectID": "templates/worksheet.html",
+    "href": "templates/worksheet.html",
+    "title": "Blank lab record",
+    "section": "",
+    "text": "Use this page for a program that has no experiment page of its own, such as a practice task or your open-ended project. To write by hand, press Print or save as PDF while the boxes are empty.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Blank lab record"
+    ]
+  },
+  {
+    "objectID": "templates/worksheet.html#lab-record",
+    "href": "templates/worksheet.html#lab-record",
+    "title": "Blank lab record",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nWhat you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\nDetail\nSuggested value\n\n\n\n\nExp No\n\n\n\nTitle\n\n\n\nProject / app name\n\n\n\nLocal server / stack\n\n\n\nPHP and MySQL version\n\n\n\nDatabase name\n\n\n\nPrimary table(s)\n\n\n\nEntry point\n\n\n\nScript names\n\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\nAim\n\n\n\nProcedure\n\n\n\nSample UI notes\n\n\n\nResult\n\n\n\n\n\n\n\n\n\nExp No\n\n\n\nDate\n\n\n\nTitle\n\n\n\n\n\n\nAim\n\n\n\nProcedure\n\n\n\nSample UI\n\n\nPaste your screenshot here, or sketch the form and the output table.\n\n\n\nResult",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Blank lab record"
+    ]
+  },
+  {
+    "objectID": "reference/project-briefs.html",
+    "href": "reference/project-briefs.html",
+    "title": "Open-ended project briefs",
+    "section": "",
+    "text": "The open-ended project counts for internal evaluation, not for the end-semester examination. Work in a group of two or three. No two groups may have the same project. It must use HTML, CSS, JavaScript, PHP and MySQL.\nProjects marked * are suggested in the syllabus.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Open-ended project briefs"
+    ]
+  },
+  {
+    "objectID": "reference/project-briefs.html#every-project-needs",
+    "href": "reference/project-briefs.html#every-project-needs",
+    "title": "Open-ended project briefs",
+    "section": "Every project needs",
+    "text": "Every project needs\n\na login with at least two kinds of user, such as staff and student;\nat least two related tables;\nadd, list, edit and delete for the main records;\none page that calculates something, such as a total or a percentage;\na JavaScript check on at least one form, repeated in PHP.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Open-ended project briefs"
+    ]
+  },
+  {
+    "objectID": "reference/project-briefs.html#write-this-down-before-any-code",
+    "href": "reference/project-briefs.html#write-this-down-before-any-code",
+    "title": "Open-ended project briefs",
+    "section": "Write this down before any code",
+    "text": "Write this down before any code\n\nWho uses the application, and what may each kind of user do?\nWhich tables are needed, and which column joins them?\nWhich pages are needed, and what does each one read or change?",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Open-ended project briefs"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html",
+    "href": "reference/cheatsheet.html",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "",
+    "text": "Task\nWrite\n\n\n\n\nVariable\n$name = \"Anu\";\n\n\nPrint\necho \"Hello, $name\";\n\n\nJoin text\n\"Total: \" . $total\n\n\nValue or default\n$_GET[\"page\"] ?? \"\"\n\n\nCondition in one line\n$marks &gt;= 40 ? \"Pass\" : \"Fail\"\n\n\nRemainder\n$n % 10\n\n\nDivide, no remainder\nintdiv($n, 10)\n\n\nTwo decimals\nnumber_format($bill, 2)\n\n\nLook inside a variable\nprint_r($data); or var_dump($data);\n\n\n\nif ($a &gt; 0) { } elseif ($a &lt; 0) { } else { }\n\nswitch ($op) {\n    case \"add\": $r = $x + $y; break;\n    default:    $r = 0;\n}\n\nfor ($i = 0; $i &lt; 5; $i++) { }\nwhile ($n &gt; 0) { $n--; }\nforeach ($list as $key =&gt; $value) { }\n\nfunction area(float $w, float $h): float\n{\n    return $w * $h;\n}",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#php-basics",
+    "href": "reference/cheatsheet.html#php-basics",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "",
+    "text": "Task\nWrite\n\n\n\n\nVariable\n$name = \"Anu\";\n\n\nPrint\necho \"Hello, $name\";\n\n\nJoin text\n\"Total: \" . $total\n\n\nValue or default\n$_GET[\"page\"] ?? \"\"\n\n\nCondition in one line\n$marks &gt;= 40 ? \"Pass\" : \"Fail\"\n\n\nRemainder\n$n % 10\n\n\nDivide, no remainder\nintdiv($n, 10)\n\n\nTwo decimals\nnumber_format($bill, 2)\n\n\nLook inside a variable\nprint_r($data); or var_dump($data);\n\n\n\nif ($a &gt; 0) { } elseif ($a &lt; 0) { } else { }\n\nswitch ($op) {\n    case \"add\": $r = $x + $y; break;\n    default:    $r = 0;\n}\n\nfor ($i = 0; $i &lt; 5; $i++) { }\nwhile ($n &gt; 0) { $n--; }\nforeach ($list as $key =&gt; $value) { }\n\nfunction area(float $w, float $h): float\n{\n    return $w * $h;\n}",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#superglobals",
+    "href": "reference/cheatsheet.html#superglobals",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "Superglobals",
+    "text": "Superglobals\n\n\n\nVariable\nHolds\n\n\n\n\n$_GET\nValues from the address\n\n\n$_POST\nValues from a POST form\n\n\n$_SESSION\nData kept on the server for this visitor\n\n\n$_COOKIE\nCookies sent with this request\n\n\n$_SERVER[\"REQUEST_METHOD\"]\n\"GET\" or \"POST\"\n\n\n$_FILES\nUploaded files",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#checking-and-escaping",
+    "href": "reference/cheatsheet.html#checking-and-escaping",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "Checking and escaping",
+    "text": "Checking and escaping\n\n\n\n\n\n\n\nNeed\nWrite\n\n\n\n\nNothing typed\ntrim($x) === \"\"\n\n\nAny number\nis_numeric($x)\n\n\nWhole number, 0 or more\nctype_digit($x), where $x is text from a form\n\n\nEmail\nfilter_var($x, FILTER_VALIDATE_EMAIL)\n\n\nOne of a list\nin_array($x, $list, true)\n\n\nPrint safely\nhtmlspecialchars($x)",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#arrays",
+    "href": "reference/cheatsheet.html#arrays",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "Arrays",
+    "text": "Arrays\n\n\n\nTask\nWrite\n\n\n\n\nAdd at the end\n$a[] = $x;\n\n\nAdd with a key\n$a[\"Rice\"] = 10;\n\n\nRemove\nunset($a[\"Rice\"]);\n\n\nSize, total\ncount($a), array_sum($a)\n\n\nLargest, smallest\nmax($a), min($a)\n\n\nKey exists\narray_key_exists($k, $a)\n\n\nSort by value, keep keys\nasort($a);\n\n\nSort by key\nksort($a);\n\n\nTo text\nimplode(\", \", $a)",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#sessions-cookies-redirects",
+    "href": "reference/cheatsheet.html#sessions-cookies-redirects",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "Sessions, cookies, redirects",
+    "text": "Sessions, cookies, redirects\nAll of these come before any HTML.\nsession_start();\n$_SESSION[\"user\"] = \"Anu\";\nunset($_SESSION[\"user\"]);\nsession_destroy();\n\nsetcookie(\"lang\", \"ml\", [\"expires\" =&gt; time() + 86400, \"httponly\" =&gt; true, \"samesite\" =&gt; \"Lax\"]);\nsetcookie(\"lang\", \"\", [\"expires\" =&gt; time() - 3600]);   // delete\n\nheader(\"Location: list.php\");\nexit;",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#files",
+    "href": "reference/cheatsheet.html#files",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "Files",
+    "text": "Files\n\n\n\n\n\n\n\nTask\nWrite\n\n\n\n\nPath beside this script\n__DIR__ . \"/data/users.txt\"\n\n\nRead all\nfile_get_contents($path)\n\n\nRead lines\nfile($path, FILE_IGNORE_NEW_LINES)\n\n\nAdd a line\nfile_put_contents($path, \"text\\n\", FILE_APPEND \\| LOCK_EX)\n\n\nAdd a CSV row\nfputcsv($file, $row, escape: \"\")",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#sql",
+    "href": "reference/cheatsheet.html#sql",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "SQL",
+    "text": "SQL\nCREATE TABLE students (roll_no INT PRIMARY KEY, name VARCHAR(50) NOT NULL, marks INT);\nINSERT INTO students (roll_no, name, marks) VALUES (101, 'Anu', 82);\nSELECT roll_no, name FROM students WHERE marks &gt;= 40 ORDER BY name;\nUPDATE students SET marks = 85 WHERE roll_no = 101;\nDELETE FROM students WHERE roll_no = 101;",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#mysql-from-php",
+    "href": "reference/cheatsheet.html#mysql-from-php",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "MySQL from PHP",
+    "text": "MySQL from PHP\n$conn = mysqli_connect($host, $user, $password, $database);\n\n// A query with values\n$stmt = mysqli_prepare($conn, \"SELECT name, marks FROM students WHERE roll_no = ?\");\nmysqli_stmt_bind_param($stmt, \"i\", $roll_no);          // i whole, d decimal, s text\nmysqli_stmt_execute($stmt);\n$result = mysqli_stmt_get_result($stmt);\n$row = mysqli_fetch_assoc($result);                    // null if nothing was found\n\n// Many rows\nwhile ($row = mysqli_fetch_assoc($result)) { }",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheatsheet.html#error-messages",
+    "href": "reference/cheatsheet.html#error-messages",
+    "title": "PHP and MySQL cheat sheet",
+    "section": "Error messages",
+    "text": "Error messages\n\n\n\n\n\n\n\nMessage\nUsual cause\n\n\n\n\nParse error: unexpected …\nMissing ;, quote or bracket, often on the line before\n\n\nUndefined array key\nThe form was not sent, or the name is spelt differently\n\n\nUndefined variable\nSpelling, or set inside an if that did not run\n\n\nCannot modify header information\nSomething was printed before header, setcookie or session_start\n\n\nCall to undefined function mysqli_connect()\nThe mysqli extension is off in php.ini\n\n\n404 Not Found\nWrong folder or file name in the address\n\n\nThe browser shows or downloads the code\nThe page was not opened through http://localhost",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "PHP and MySQL cheat sheet"
+    ]
+  },
+  {
+    "objectID": "modules/04-cookies-sessions.html",
+    "href": "modules/04-cookies-sessions.html",
+    "title": "Module 4: Cookies and sessions",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Experiment 2.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Cookies and sessions"
+    ]
+  },
+  {
+    "objectID": "modules/04-cookies-sessions.html#the-problem",
+    "href": "modules/04-cookies-sessions.html#the-problem",
+    "title": "Module 4: Cookies and sessions",
+    "section": "The problem",
+    "text": "The problem\nHTTP, the language browsers and servers speak, is stateless: each request stands alone, and the server does not know that two requests came from the same person. A shopping cart would be empty on every page.\nBoth solutions give the browser something to bring back next time.\n\nA cookie is a small piece of text that the server asks the browser to keep. The browser sends it back with every request to that site.\nA session keeps the data in a file on the server. The browser holds only a cookie with a long random number, the session ID, that says which file is theirs.\n\n\n\n\n\n\nsequenceDiagram\n    participant B as Browser\n    participant S as Server\n    B-&gt;&gt;S: First request (no cookie)\n    S--&gt;&gt;B: Page + \"keep PHPSESSID=k3v9...\"\n    Note over S: Stores count = 1 under k3v9...\n    B-&gt;&gt;S: Next request + PHPSESSID=k3v9...\n    Note over S: Finds count = 1, makes it 2\n    S--&gt;&gt;B: Page showing 2\n\n\n\n\n\n\n\n\n\n\n\n\nTip🧠 Analogy: a note and a token\n\n\n\nA cookie is a note you carry yourself; you can read it and change it. A session is a cloakroom: you carry a numbered token and the coat stays behind the counter. The token is still valuable, because whoever holds it gets the coat.\n\n\n\n\n\n\nCookie\nSession\n\n\n\n\nData is kept\nIn the browser\nOn the server\n\n\nThe visitor can change it\nYes\nNo\n\n\nLasts until\nThe time you set\nUsually until the browser closes\n\n\nGood for\nLanguage, theme\nLogin, cart, anything private\n\n\nStart with\nsetcookie(...)\nsession_start()\n\n\nRead with\n$_COOKIE[\"name\"]\n$_SESSION[\"name\"]",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Cookies and sessions"
+    ]
+  },
+  {
+    "objectID": "modules/04-cookies-sessions.html#practice-demos",
+    "href": "modules/04-cookies-sessions.html#practice-demos",
+    "title": "Module 4: Cookies and sessions",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: your first cookie\n\n\nfirst-cookie.php\n\n&lt;?php\nsetcookie(\"seen\", \"yes\", [\"expires\" =&gt; time() + 3600]);\n\nif (isset($_COOKIE[\"seen\"])) {\n    echo \"Welcome back.\";\n} else {\n    echo \"First visit. Refresh the page.\";\n}\n\nThe first visit says “First visit”, even though setcookie ran one line earlier. $_COOKIE holds what the browser sent with this request, and the browser received the new cookie only in the response.\nTo see it: open the developer tools (F12), then Application (Chrome) or Storage (Firefox), then Cookies.\n\n\nDemo 2: a session\n\n\nsession-start.php\n\n&lt;?php\nsession_start();\n\nif (!isset($_SESSION[\"arrived\"])) {\n    $_SESSION[\"arrived\"] = date(\"H:i:s\");\n}\n\necho \"You arrived at \" . $_SESSION[\"arrived\"] . \". It is now \" . date(\"H:i:s\") . \".\";\n\nRefresh: the arrival time stays and the current time moves. Open the page in a private window and you are a new visitor with a new session.\n\n\nDemo 3: carry data to another page\n\n\nprofile-form.php\n\n&lt;?php\nsession_start();\n\n$error = \"\";\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    $name = trim($_POST[\"name\"] ?? \"\");\n    $city = trim($_POST[\"city\"] ?? \"\");\n\n    if ($name === \"\" || $city === \"\") {\n        $error = \"Fill in both boxes.\";\n    } else {\n        $_SESSION[\"name\"] = $name;\n        $_SESSION[\"city\"] = $city;\n        header(\"Location: profile-show.php\");\n        exit;\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Your details&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;Name &lt;input type=\"text\" name=\"name\"&gt;&lt;/label&gt;\n    &lt;label&gt;City &lt;input type=\"text\" name=\"city\"&gt;&lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Save&lt;/button&gt;\n  &lt;/form&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\nprofile-show.php\n\n&lt;?php\nsession_start();\n\nif (!isset($_SESSION[\"name\"])) {\n    header(\"Location: profile-form.php\");\n    exit;\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Stored details&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Name: &lt;?php echo htmlspecialchars($_SESSION[\"name\"]); ?&gt;&lt;/p&gt;\n  &lt;p&gt;City: &lt;?php echo htmlspecialchars($_SESSION[\"city\"]); ?&gt;&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nheader(\"Location: ...\") tells the browser to open another page. This is a redirect. Always write exit after it, because PHP otherwise runs the rest of the file.\n\n\n\n\n\n\nWarning⚠️ Headers already sent\n\n\n\nA response has two parts: headers (information about the page, including cookies and redirects) and then the body (the HTML). Once any body text has gone out, headers cannot be added. So session_start(), setcookie() and header() must come before any HTML, echo, blank line or space, even one before &lt;?php.\n\n\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nPut &lt;p&gt;Hello&lt;/p&gt; above &lt;?php in Demo 1. Does the cookie still work?\nWrite profile-clear.php, which forgets the details and returns to the form.\n\n\n\n\n\n\n\n\n\nNoteSolutions\n\n\n\n\n\n\nWith PHP’s own server you get Cannot modify header information - headers already sent. XAMPP usually hides the mistake, because it is set to collect the first 4096 bytes before sending them. The page then fails on another server.\n\n\n&lt;?php\nsession_start();\n$_SESSION = [];\nsession_destroy();\nheader(\"Location: profile-form.php\");\nexit;",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Cookies and sessions"
+    ]
+  },
+  {
+    "objectID": "modules/04-cookies-sessions.html#next",
+    "href": "modules/04-cookies-sessions.html#next",
+    "title": "Module 4: Cookies and sessions",
+    "section": "Next",
+    "text": "Next\nExperiment 3 builds a counter, a theme and two saved preferences.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Cookies and sessions"
+    ]
+  },
+  {
+    "objectID": "modules/02-forms-validation.html",
+    "href": "modules/02-forms-validation.html",
+    "title": "Module 2: Forms and input checking",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Module 1, so that you can run a PHP page.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Forms and input checking"
+    ]
+  },
+  {
+    "objectID": "modules/02-forms-validation.html#from-form-to-variable",
+    "href": "modules/02-forms-validation.html#from-form-to-variable",
+    "title": "Module 2: Forms and input checking",
+    "section": "From form to variable",
+    "text": "From form to variable\nWhen someone presses the button, the browser sends each input as a pair: the name attribute, and what was typed. PHP puts the pairs in a ready-made variable.\n\n\n\nIn the HTML form\nIn PHP\n\n\n\n\n&lt;form method=\"get\"&gt; and &lt;input name=\"city\"&gt;\n$_GET[\"city\"]\n\n\n&lt;form method=\"post\"&gt; and &lt;input name=\"city\"&gt;\n$_POST[\"city\"]\n\n\n\n$_GET and $_POST are called superglobals: variables that PHP fills in for you and that work everywhere in the file. An input without a name is never sent.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Forms and input checking"
+    ]
+  },
+  {
+    "objectID": "modules/02-forms-validation.html#get-or-post",
+    "href": "modules/02-forms-validation.html#get-or-post",
+    "title": "Module 2: Forms and input checking",
+    "section": "GET or POST",
+    "text": "GET or POST\n\n\n\n\n\n\n\n\n\nGET\nPOST\n\n\n\n\nWhere the data travels\nIn the address: page.php?city=Kannur\nIn the body of the request\n\n\nCan be bookmarked\nYes\nNo\n\n\nUse it to\nAsk for something: search, look up, calculate\nChange something: save, buy, delete, log in\n\n\n\nPOST hides the data from the address bar, but does not encrypt it. Only HTTPS does that.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Forms and input checking"
+    ]
+  },
+  {
+    "objectID": "modules/02-forms-validation.html#practice-demos",
+    "href": "modules/02-forms-validation.html#practice-demos",
+    "title": "Module 2: Forms and input checking",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: a greeting\n\n\ngreeting.php\n\n&lt;?php\n$name = trim($_GET[\"full_name\"] ?? \"\");\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Greeting&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;form method=\"get\"&gt;\n    &lt;label&gt;Your name &lt;input type=\"text\" name=\"full_name\"&gt;&lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Greet me&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($name !== \"\") { ?&gt;\n    &lt;p&gt;Hello, &lt;?php echo htmlspecialchars($name); ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n$_GET[\"full_name\"] ?? \"\" means “the value if it was sent, otherwise empty text”. Without it, the first visit gives an Undefined array key warning, because nobody has submitted the form yet. trim() removes spaces from both ends.\n\n\nDemo 2: see both methods\n\n\nget-post.php\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;GET and POST&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;form method=\"get\"&gt;\n    &lt;label&gt;City &lt;input type=\"text\" name=\"city\"&gt;&lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Send with GET&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;City &lt;input type=\"text\" name=\"city\"&gt;&lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Send with POST&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;p&gt;Method: &lt;?php echo $_SERVER[\"REQUEST_METHOD\"]; ?&gt;&lt;/p&gt;\n  &lt;pre&gt;$_GET:  &lt;?php echo htmlspecialchars(print_r($_GET, true)); ?&gt;&lt;/pre&gt;\n  &lt;pre&gt;$_POST: &lt;?php echo htmlspecialchars(print_r($_POST, true)); ?&gt;&lt;/pre&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nSend a city with each form and watch the address bar. print_r prints everything inside a variable, which makes it the first tool to reach for when a value is missing.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Forms and input checking"
+    ]
+  },
+  {
+    "objectID": "modules/02-forms-validation.html#never-trust-the-input",
+    "href": "modules/02-forms-validation.html#never-trust-the-input",
+    "title": "Module 2: Forms and input checking",
+    "section": "Never trust the input",
+    "text": "Never trust the input\nAnyone can type anything, and anyone can edit the address. So there are two separate jobs.\nOn the way in, check it. Which check depends on what you need:\n\n\ncheck-number.php\n\n&lt;?php\n$tests = [\"\", \"0\", \"12\", \"-3\", \"4.5\", \"1e3\", \"12abc\"];\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Number checks&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;table border=\"1\"&gt;\n    &lt;tr&gt;&lt;th&gt;Input&lt;/th&gt;&lt;th&gt;empty()&lt;/th&gt;&lt;th&gt;is_numeric()&lt;/th&gt;&lt;th&gt;ctype_digit()&lt;/th&gt;&lt;/tr&gt;\n    &lt;?php foreach ($tests as $text) { ?&gt;\n      &lt;tr&gt;\n        &lt;td&gt;\"&lt;?php echo $text; ?&gt;\"&lt;/td&gt;\n        &lt;td&gt;&lt;?php echo empty($text) ? \"yes\" : \"no\"; ?&gt;&lt;/td&gt;\n        &lt;td&gt;&lt;?php echo is_numeric($text) ? \"yes\" : \"no\"; ?&gt;&lt;/td&gt;\n        &lt;td&gt;&lt;?php echo ctype_digit($text) ? \"yes\" : \"no\"; ?&gt;&lt;/td&gt;\n      &lt;/tr&gt;\n    &lt;?php } ?&gt;\n  &lt;/table&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nThis prints:\n\n\n\nInput\nempty()\nis_numeric()\nctype_digit()\n\n\n\n\n(nothing)\nyes\nno\nno\n\n\n0\nyes\nyes\nyes\n\n\n12\nno\nyes\nyes\n\n\n-3\nno\nyes\nno\n\n\n4.5\nno\nyes\nno\n\n\n1e3\nno\nyes\nno\n\n\n12abc\nno\nno\nno\n\n\n\n\nempty(\"0\") is true, so it rejects a real zero. Compare with === \"\" instead.\nis_numeric accepts any number, including negative, decimal and 1e3 (1000).\nctype_digit accepts digits only, which suits ages, quantities and roll numbers.\n\nOn the way out, escape it. If someone types &lt;b&gt;Anu, a plain echo sends a real &lt;b&gt; tag. A &lt;script&gt; tag would run in the reader’s browser. This attack is called cross-site scripting (XSS). htmlspecialchars() turns &lt; into &lt;, so the browser shows the character instead of obeying it.\n\n\n\n\n\n\nWarning⚠️ required is not a check\n\n\n\n&lt;input required&gt; runs in the browser. Anyone can remove it or skip the form. It helps honest users notice a mistake; the check in PHP is the one that counts.\n\n\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nIn greeting.php, remove htmlspecialchars( and its closing ). Submit &lt;h1&gt;Anu&lt;/h1&gt;. What happens? Put it back and submit again.\nShow “Please enter your name” when the form is sent empty, but not on the first visit.\n\n\n\n\n\n\n\n\n\nNoteSolutions\n\n\n\n\n\n\nWithout it, the name appears as a large heading: the page obeyed the visitor. With it, the tags appear as plain text.\nisset tells you whether the box was sent at all:\n\nif (isset($_GET[\"full_name\"]) && $name === \"\") {\n    echo \"&lt;p&gt;Please enter your name.&lt;/p&gt;\";\n}",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Forms and input checking"
+    ]
+  },
+  {
+    "objectID": "modules/02-forms-validation.html#next",
+    "href": "modules/02-forms-validation.html#next",
+    "title": "Module 2: Forms and input checking",
+    "section": "Next",
+    "text": "Next\nYou can now read, check and print input. Experiment 1 uses this to build five small applications.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Forms and input checking"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Web Programming Lab",
+    "section": "",
+    "text": "In Web Technology Lab you made pages that look the same to everyone. In this lab the server builds each page when it is asked for, so a page can answer a form, remember a visitor and show records from a database. By the end you will have built a complete application with a login and its own database.\nYou need HTML forms from Semester 3 and basic SQL. You do not need any PHP.\nNew here? Set up your computer with Module 1, then go to Module 2.",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#the-path",
+    "href": "index.html#the-path",
+    "title": "Web Programming Lab",
+    "section": "The path",
+    "text": "The path\n\n\n\nRead\nThen build\nYou can now\n\n\n\n\n1. How PHP works and 2. Forms\nExperiment 1\nAnswer a form\n\n\n3. Arrays\nExperiment 2\nSearch and show a list\n\n\n4. Cookies and sessions\nExperiment 3\nRemember a visitor\n\n\n5. Files\nExperiment 4\nKeep data permanently\n\n\n6. Databases\nExperiment 5 and 6\nManage records in MySQL\n\n\n7. Frameworks\nExperiment 7\nUse a professional structure\n\n\nProject briefs\nExperiment 8\nBuild a complete application\n\n\n\nItems without a link are released later in the semester.",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#in-each-lab-session",
+    "href": "index.html#in-each-lab-session",
+    "title": "Web Programming Lab",
+    "section": "In each lab session",
+    "text": "In each lab session\n\nBefore the lab, read the module and run its demos.\nIn the lab, read the experiment’s primer, then follow the Procedure in its Lab Record section.\nFill in the record card on that page: project name, server, file names, your name and the date.\nPrint the record or download it. Printing leaves out the menus and the rest of the page.\n\nType the programs yourself, at least the first time. The mistakes you make and fix are most of what you learn.",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#keep-these-open",
+    "href": "index.html#keep-these-open",
+    "title": "Web Programming Lab",
+    "section": "Keep these open",
+    "text": "Keep these open\n\nCheat sheet: syntax and error messages\nOld habits and safe replacements: why this portal’s code differs from the printed manual\nBlank lab record: for practice tasks and projects\nCourse outcomes: what each experiment covers",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html",
+    "href": "experiments/exp04-files.html",
+    "title": "Experiment 4: File handling",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Module 5. You should know why mode \"w\" is dangerous for a list that must grow.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#concept-primer",
+    "href": "experiments/exp04-files.html#concept-primer",
+    "title": "Experiment 4: File handling",
+    "section": "Concept primer",
+    "text": "Concept primer\nThis is the first experiment where data outlives the visitor. Close the browser, restart the computer, and the users are still there.\n\n\n\n\n\nflowchart LR\n    F[Form] --&gt;|POST| S[save_user.php]\n    S --&gt;|adds one line| T[(users.txt)]\n    S --&gt;|redirect| V[view_users.php]\n    T --&gt;|all lines| V\n    V --&gt; H[HTML table]\n\n\n\n\n\n\nOne page writes and another reads. They share nothing except the file. An application with a database has the same shape.\nTwo decisions come before the code:\n\nThe format. One line per user, with commas between the values (CSV). fputcsv and fgetcsv handle names that contain commas or quotes.\nThe place. Everything in htdocs can be opened from a browser. If users.txt sits there unprotected, anyone can read every email address at http://localhost/wplab/exp04/data/users.txt. So the file goes in its own folder, data, and a file named .htaccess tells Apache to refuse requests for it.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#practice-demos",
+    "href": "experiments/exp04-files.html#practice-demos",
+    "title": "Experiment 4: File handling",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: add against erase\nRun visit-log.php from Module 5 and open data/visits.txt in your editor while you refresh. One line appears for each visit. Then do the first task on that page to see the file being erased instead.\n\n\nDemo 2: write a line and read it back\nRun csv-line.php from Module 5. Change the name to Anu \"A\" K and look at the stored line. The quotes are doubled in the file and correct again when read.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#anatomy-of-the-program",
+    "href": "experiments/exp04-files.html#anatomy-of-the-program",
+    "title": "Experiment 4: File handling",
+    "section": "Anatomy of the program",
+    "text": "Anatomy of the program\n\n\n\n\n\n\n\n\nPart\nCode\nNote\n\n\n\n\nPath\n__DIR__ . \"/data/users.txt\"\nCorrect wherever the page is opened from\n\n\nEmail check\nfilter_var($email, FILTER_VALIDATE_EMAIL)\nGives false if the address is badly formed\n\n\nOpen to add\nfopen($path, \"a\")\nCreates the file if needed; false if it cannot\n\n\nWait for your turn\nflock($file, LOCK_EX)\nTwo people saving together do not mix lines\n\n\nWrite\nfputcsv($file, [$name, $email, $age], escape: \"\")\nOne line, with quotes where needed\n\n\nRead\nwhile (($row = fgetcsv(...)) !== false)\nOne line at a time, until the end\n\n\nClose\nfclose($file)\nAlso releases the lock\n\n\n\nforeach ($users as [$name, $email, $age]) splits each row into three variables as it goes.\n\nCommon mistakes\n\n\n\n\n\n\n\n\nYou see\nCause\nDo this\n\n\n\n\nPermission denied\nOn macOS and Linux, Apache runs as another user and may not write in your folder\nAsk your instructor to give Apache write permission on data only\n\n\nNo such file or directory when saving\nThe folder data does not exist\nCreate it; fopen makes files, not folders\n\n\nOnly the last user is in the file\nMode \"w\" was used\nUse \"a\"\n\n\nEverything on one line\nNo \"\\n\" after fwrite\nUse fputcsv, which adds it",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#where-this-fits-in-a-full-application",
+    "href": "experiments/exp04-files.html#where-this-fits-in-a-full-application",
+    "title": "Experiment 4: File handling",
+    "section": "Where this fits in a full application",
+    "text": "Where this fits in a full application\nusers.txt is a table with three columns and no database. Try to change one person’s age, and you must rewrite the whole file. Try to refuse a repeated email, and you must read every line first. Those two problems are why Experiment 5 moves to MySQL.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#lab-record",
+    "href": "experiments/exp04-files.html#lab-record",
+    "title": "Experiment 4: File handling",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nFill this in as you work. What you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\n\n\n\n\nDetail\nSuggested value\n\n\n\n\nProject / app name\nexp04\n\n\nLocal server / stack\nXAMPP (Apache and PHP)\n\n\nPHP and MySQL version\n\n\n\nDatabase name\nNone\n\n\nPrimary table(s)\nNone (data/users.txt)\n\n\nEntry point\nsave_user.php\n\n\nScript names\nsave_user.php, view_users.php, count.php\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\n\n\n\n\n\n\n\n\n\n\nExp No\n4\n\n\nDate\n\n\n\nTitle\nFile handling in PHP\n\n\n\n\n\nAim\nTo store form data permanently in a text file, read it back and display it, and to count the characters, words and lines of a file.\n\n\nProcedure\n\nStart Apache.\nIn wplab, create the folder exp04, and inside it the folder data.\nSave the protection file below as exp04/data/.htaccess. The name begins with a dot and has no other ending.\nSave each program below with the file name shown.\nOpen http://localhost/wplab/exp04/save_user.php, add at least five users, and check the table.\nOpen data/users.txt in your editor and compare it with the table.\nOpen http://localhost/wplab/exp04/data/users.txt in the browser. Apache must answer Forbidden.\n\n\n\nexp04/data/.htaccess\n\n# Apache: refuse every direct request for files in this folder.\nRequire all denied\n\n\nProgram A: Store form data in users.txt\n\n\nexp04/save_user.php\n\n&lt;?php\n$path = __DIR__ . \"/data/users.txt\";\n\n$name = trim($_POST[\"name\"] ?? \"\");\n$email = trim($_POST[\"email\"] ?? \"\");\n$age = trim($_POST[\"age\"] ?? \"\");\n$error = \"\";\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    if ($name === \"\") {\n        $error = \"Enter a name.\";\n    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {\n        $error = \"Enter a valid email address.\";\n    } elseif (!ctype_digit($age) || $age &lt; 1 || $age &gt; 120) {\n        $error = \"Enter an age from 1 to 120.\";\n    } else {\n        $file = fopen($path, \"a\");\n\n        if ($file === false) {\n            $error = \"Could not open the data file.\";\n        } else {\n            flock($file, LOCK_EX);\n            fputcsv($file, [$name, $email, $age], escape: \"\");\n            fclose($file);\n            header(\"Location: view_users.php?saved=1\");\n            exit;\n        }\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Add User&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Add User&lt;/h1&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;Name\n      &lt;input type=\"text\" name=\"name\" value=\"&lt;?php echo htmlspecialchars($name); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;label&gt;Email\n      &lt;input type=\"text\" name=\"email\" value=\"&lt;?php echo htmlspecialchars($email); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;label&gt;Age\n      &lt;input type=\"text\" name=\"age\" value=\"&lt;?php echo htmlspecialchars($age); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Save&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;p&gt;&lt;a href=\"view_users.php\"&gt;View saved users&lt;/a&gt;&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\nexp04/view_users.php\n\n&lt;?php\n$path = __DIR__ . \"/data/users.txt\";\n$users = [];\n\nif (file_exists($path)) {\n    $file = fopen($path, \"r\");\n    while (($row = fgetcsv($file, escape: \"\")) !== false) {\n        $users[] = $row;\n    }\n    fclose($file);\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Saved Users&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Saved Users&lt;/h1&gt;\n\n  &lt;?php if (isset($_GET[\"saved\"])) { ?&gt;\n    &lt;p class=\"result\"&gt;Data Saved Successfully&lt;/p&gt;\n  &lt;?php } ?&gt;\n\n  &lt;?php if (count($users) === 0) { ?&gt;\n    &lt;p&gt;No users saved yet.&lt;/p&gt;\n  &lt;?php } else { ?&gt;\n    &lt;table&gt;\n      &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;/tr&gt;\n      &lt;?php foreach ($users as [$name, $email, $age]) { ?&gt;\n        &lt;tr&gt;\n          &lt;td&gt;&lt;?php echo htmlspecialchars($name); ?&gt;&lt;/td&gt;\n          &lt;td&gt;&lt;?php echo htmlspecialchars($email); ?&gt;&lt;/td&gt;\n          &lt;td&gt;&lt;?php echo htmlspecialchars($age); ?&gt;&lt;/td&gt;\n        &lt;/tr&gt;\n      &lt;?php } ?&gt;\n    &lt;/table&gt;\n  &lt;?php } ?&gt;\n\n  &lt;p&gt;&lt;a href=\"save_user.php\"&gt;Add another user&lt;/a&gt;&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nName\nEmail\nAge\nExpected\n\n\n\n\nAnu\nanu@example.com\n19\nData Saved Successfully\n\n\nAnu\nanu\n19\nEnter a valid email address.\n\n\n(empty)\nanu@example.com\n19\nEnter a name.\n\n\nAnu\nanu@example.com\n0\nEnter an age from 1 to 120.\n\n\n\n\n\nProgram B: Count characters, words and lines\nSave this text as exp04/data/sample.txt, with Enter pressed after the last line:\n\n\nexp04/data/sample.txt\n\nWeb programming lab\nPHP runs on the server\nസ്വാഗതം to 2 labs\n\n\n\nexp04/count.php\n\n&lt;?php\n$path = __DIR__ . \"/data/sample.txt\";\n$error = \"\";\n\nif (!file_exists($path)) {\n    $error = \"sample.txt was not found.\";\n} else {\n    $text = file_get_contents($path);\n\n    $characters = mb_strlen($text);\n    $words = count(preg_split(\"/\\s+/u\", $text, -1, PREG_SPLIT_NO_EMPTY));\n    $lines = count(file($path));\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;File Counter&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;File Counter&lt;/h1&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } else { ?&gt;\n    &lt;pre&gt;&lt;?php echo htmlspecialchars($text); ?&gt;&lt;/pre&gt;\n    &lt;table&gt;\n      &lt;tr&gt;&lt;th&gt;Characters&lt;/th&gt;&lt;td&gt;&lt;?php echo $characters; ?&gt;&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;th&gt;Words&lt;/th&gt;&lt;td&gt;&lt;?php echo $words; ?&gt;&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;th&gt;Lines&lt;/th&gt;&lt;td&gt;&lt;?php echo $lines; ?&gt;&lt;/td&gt;&lt;/tr&gt;\n    &lt;/table&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nmb_strlen counts characters, including the invisible one at the end of each line. preg_split(\"/\\s+/u\", ...) cuts the text wherever there is a space or a new line, and count counts the pieces.\nExpected: 61 characters, 12 words, 3 lines. If your editor ends lines the Windows way, the character count is 64.\n\n\n\nSample UI\nLayout: save_user.php shows a form with three boxes and an error box above it. view_users.php shows a table with the columns Name, Email and Age. count.php shows the text and a table of three counts.\n\n\n\nA badly formed email is refused\n\n\n\n\n\nThe saved users\n\n\n\n\n\nProgram B\n\n\n\nPaste your own screenshots here, including users.txt in your editor.\n\n\n\nResult\nForm data was stored in a text file and displayed as a table, and the characters, words and lines of a file were counted correctly.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#legacy-manual-notes",
+    "href": "experiments/exp04-files.html#legacy-manual-notes",
+    "title": "Experiment 4: File handling",
+    "section": "Legacy manual notes",
+    "text": "Legacy manual notes\nThese programs are Experiments 17 and 18 of the printed manual. The display page is new.\n\n\n\n\n\n\nWarning⚠️ What differs from the printed manual\n\n\n\n\nThe aim of Experiment 18 in the manual includes four lines about patient records. They belong to another experiment and are left out.\nusers.txt beside the program can be downloaded by anyone. Here it is in a protected folder.\nName: ... | Email: ... breaks if a name contains |. CSV has a rule for this.\nstrlen counts bytes, and a Malayalam letter takes three. For the sample text it gives 75, not 61.\nstr_word_count is made for English. It skips the number 2 and can split Malayalam words in the wrong places.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#practice-tasks",
+    "href": "experiments/exp04-files.html#practice-tasks",
+    "title": "Experiment 4: File handling",
+    "section": "Practice tasks",
+    "text": "Practice tasks\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nShow the number of saved users above the table.\nRefuse an email that is already in the file.\nAdd a “Delete all” button that asks for confirmation. Use POST.\nLet the visitor type text in a box and count it, instead of reading a file.\n\n\n\n\n\n\n\n\n\nNoteHints\n\n\n\n\n\n\ncount($users).\nRead the file as view_users.php does and compare $row[1] with the new email, before opening the file to add.\nfile_put_contents($path, \"\") empties it. Put onsubmit=\"return confirm('Delete all users?')\" on the form.\nUse a &lt;textarea&gt; and the same three counting lines, but count lines with substr_count($text, \"\\n\") + 1.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#viva-questions",
+    "href": "experiments/exp04-files.html#viva-questions",
+    "title": "Experiment 4: File handling",
+    "section": "Viva questions",
+    "text": "Viva questions\n\nWhat is the difference between modes \"w\" and \"a\"?\nWhat does file_exists protect you from?\nWhy must users.txt not be reachable from the browser?\nWhy is a file a poor choice for a bank’s accounts?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\n\"w\" erases the file first; \"a\" keeps it and adds at the end.\nA warning on the page when the file has not been created yet.\nIt holds personal data, and the server would send it to anyone who knows the address.\nChanging one record means rewriting the file, nothing checks the data, and many users at once are hard to handle.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-files.html#next",
+    "href": "experiments/exp04-files.html#next",
+    "title": "Experiment 4: File handling",
+    "section": "Next",
+    "text": "Next\nModule 6 replaces the text file with a database.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: File handling"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html",
+    "href": "experiments/exp02-arrays.html",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Module 3. You should be able to loop with foreach and tell a key from a value.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#concept-primer",
+    "href": "experiments/exp02-arrays.html#concept-primer",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Concept primer",
+    "text": "Concept primer\nMost web pages do the same thing: take a collection of data, pick or calculate something from it, and print it as a table. Here the collection is an array typed into the program. Later it comes from MySQL, and the rest of the page hardly changes.\n\n\n\n\n\nflowchart LR\n    F[Form: roll = 101] --&gt;|GET| P[PHP]\n    A[(Array of students)] --&gt; P\n    P --&gt;|the matching row| T[HTML table]\n\n\n\n\n\n\nA form that asks for a key and shows the matching record is a data retrieval form. It uses GET, because it only asks.\nChoose the array by how you will look things up:\n\n\n\nYou will look up by\nUse\nProgram\n\n\n\n\nPosition\nIndexed\nA, B\n\n\nName\nAssociative\nD, E\n\n\nNumber, and then several details\nRows with a key\nC\n\n\n\nThe array is made again for every request. Changes last only until the page is sent.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#practice-demos",
+    "href": "experiments/exp02-arrays.html#practice-demos",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: a loop and a function for the same job\n\n\ntotal.php\n\n&lt;?php\n$scores = [18, 25, 9, 21];\n\n$total = 0;\nforeach ($scores as $score) {\n    $total += $score;\n}\n\necho \"&lt;p&gt;Total with a loop: $total&lt;/p&gt;\";\necho \"&lt;p&gt;Total with array_sum: \" . array_sum($scores) . \"&lt;/p&gt;\";\necho \"&lt;p&gt;Highest: \" . max($scores) . \"&lt;/p&gt;\";\n\nBoth totals are 73. Write the loop when learning or when the rule is unusual; use the function otherwise.\nNow change it: find the highest score with a loop.\n\n\nDemo 2: a dropdown built from an array\n\n\ndropdown.php\n\n&lt;?php\n$cities = [\"Kannur\", \"Mananthavady\", \"Kozhikode\"];\n$city = $_GET[\"city\"] ?? \"\";\n?&gt;\n&lt;form method=\"get\"&gt;\n  &lt;select name=\"city\"&gt;\n    &lt;?php foreach ($cities as $c) { ?&gt;\n      &lt;option&gt;&lt;?php echo htmlspecialchars($c); ?&gt;&lt;/option&gt;\n    &lt;?php } ?&gt;\n  &lt;/select&gt;\n  &lt;button type=\"submit\"&gt;Choose&lt;/button&gt;\n&lt;/form&gt;\n&lt;?php\nif ($city !== \"\") {\n    if (in_array($city, $cities, true)) {\n        echo \"&lt;p&gt;You chose \" . htmlspecialchars($city) . \"&lt;/p&gt;\";\n    } else {\n        echo \"&lt;p&gt;That city is not in the list.&lt;/p&gt;\";\n    }\n}\n\nChoose a city, then edit the address to ?city=Paris. A dropdown limits what honest users can choose, not what can be sent, so PHP checks the value against the same array.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#anatomy-of-the-program",
+    "href": "experiments/exp02-arrays.html#anatomy-of-the-program",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Anatomy of the program",
+    "text": "Anatomy of the program\n\n\n\n\n\n\n\n\nPart\nExample\nNote\n\n\n\n\nData\n$stock = [\"Rice\" =&gt; 10, ...]\nOne place to change the data\n\n\nLook-up\nisset($students[$roll])\nGoes straight to the key, with no loop\n\n\nSearch\nforeach with strtolower on both sides\nNeeded when matching a value, not a key\n\n\nTable\n&lt;tr&gt; inside the loop, &lt;table&gt; outside\nOne row per value\n\n\nOutput\nhtmlspecialchars($student[\"name\"])\nA habit to keep, since this data will later come from users\n\n\n\n\nCommon mistakes\n\n\n\n\n\n\n\n\nYou see\nCause\nDo this\n\n\n\n\nUndefined array key 5\nThe loop went to $i &lt;= count($items)\nUse &lt;; the last index is count - 1\n\n\nA new table for each row\n&lt;table&gt; is inside the loop\nMove it outside\n\n\nThe first item is “not found”\narray_search returned 0\nCompare with !== false\n\n\n“divya” is not found\n=== sees capitals as different\nstrtolower on both sides\n\n\nStock is full again after each purchase\nThe array is made again each time\nExpected for now; see below",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#where-this-fits-in-a-full-application",
+    "href": "experiments/exp02-arrays.html#where-this-fits-in-a-full-application",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Where this fits in a full application",
+    "text": "Where this fits in a full application\nThe rows in Program C have the same shape as rows from a database. In Experiment 5 the array is replaced by a query, and the table code stays. Program E shows what is still missing: the stock does not remember a purchase. Experiment 3 remembers for one visitor, and a database remembers for everyone.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#lab-record",
+    "href": "experiments/exp02-arrays.html#lab-record",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nFill this in as you work. What you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\n\n\n\n\nDetail\nSuggested value\n\n\n\n\nProject / app name\nexp02\n\n\nLocal server / stack\nXAMPP (Apache and PHP)\n\n\nPHP and MySQL version\n\n\n\nDatabase name\nNone\n\n\nPrimary table(s)\nNone (data is held in arrays)\n\n\nEntry point\ngrocery.php\n\n\nScript names\ngrocery.php, search.php, result.php, sales.php, inventory.php\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\n\n\n\n\n\n\n\n\n\n\nExp No\n2\n\n\nDate\n\n\n\nTitle\nWeb applications using arrays, and a data retrieval form\n\n\n\n\n\nAim\nTo store related values in PHP arrays, process them with loops and array functions, and build a form that retrieves and displays a stored record.\n\n\nProcedure\n\nStart Apache.\nIn wplab, create the folder exp02. The programs use the same style.css as Experiment 1.\nSave each program below with the file name shown.\nOpen each program at http://localhost/wplab/exp02/, followed by its file name.\nTest Programs B, C and E with every row of their test tables and note the output.\n\n\nProgram A: Grocery price list\nKeep five items and their prices in two arrays. Show them with the total and the most expensive item.\n$top holds the position of the highest price found so far, so the same number gives both the name and the price.\n\n\nexp02/grocery.php\n\n&lt;?php\n$items = [\"Rice\", \"Sugar\", \"Oil\", \"Milk\", \"Tea\"];\n$prices = [45, 50, 120, 30, 150];\n\n$error = \"\";\n$total = 0;\n$top = 0;\n\nif (count($items) === 0 || count($items) !== count($prices)) {\n    $error = \"The two lists must be filled and equally long.\";\n} else {\n    for ($i = 0; $i &lt; count($items); $i++) {\n        $total += $prices[$i];\n        if ($prices[$i] &gt; $prices[$top]) {\n            $top = $i;\n        }\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Grocery Price List&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Grocery Price List&lt;/h1&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } else { ?&gt;\n    &lt;table&gt;\n      &lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Price (₹)&lt;/th&gt;&lt;/tr&gt;\n      &lt;?php for ($i = 0; $i &lt; count($items); $i++) { ?&gt;\n        &lt;tr&gt;\n          &lt;td&gt;&lt;?php echo $items[$i]; ?&gt;&lt;/td&gt;\n          &lt;td&gt;&lt;?php echo $prices[$i]; ?&gt;&lt;/td&gt;\n        &lt;/tr&gt;\n      &lt;?php } ?&gt;\n    &lt;/table&gt;\n    &lt;p&gt;One of each costs ₹&lt;?php echo $total; ?&gt;.&lt;/p&gt;\n    &lt;p class=\"result\"&gt;Most expensive: &lt;?php echo \"$items[$top] (₹$prices[$top])\"; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\nProgram B: Student name search\nSearch six names, ignoring capitals, and show the index. If the name is missing, offer to add it.\n\n\nexp02/search.php\n\n&lt;?php\n$students = [\"Anu\", \"Balaji\", \"Chetan\", \"Divya\", \"Fathima\", \"Gokul\"];\n$search = trim($_GET[\"name\"] ?? \"\");\n$places = [];\n\nif ($search !== \"\") {\n    foreach ($students as $index =&gt; $student) {\n        if (strtolower($student) === strtolower($search)) {\n            $places[] = $index;\n        }\n    }\n\n    if (count($places) === 0) {\n        $students[] = $search;\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Student Name Search&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Student Name Search&lt;/h1&gt;\n\n  &lt;form method=\"get\"&gt;\n    &lt;label&gt;Name\n      &lt;input type=\"text\" name=\"name\" value=\"&lt;?php echo htmlspecialchars($search); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Search&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($search !== \"\" && count($places) &gt; 0) { ?&gt;\n    &lt;p class=\"result\"&gt;Found at index &lt;?php echo implode(\", \", $places); ?&gt;.&lt;/p&gt;\n  &lt;?php } elseif ($search !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;Not found. Add to list? The list would become:&lt;/p&gt;\n    &lt;ol start=\"0\"&gt;\n      &lt;?php foreach ($students as $student) { ?&gt;\n        &lt;li&gt;&lt;?php echo htmlspecialchars($student); ?&gt;&lt;/li&gt;\n      &lt;?php } ?&gt;\n    &lt;/ol&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nInput\nExpected\n\n\n\n\nDIVYA\nFound at index 3.\n\n\nHari\nNot found, and a list ending with Hari\n\n\n\n\n\nProgram C: Result lookup (data retrieval form)\nAccept a roll number and show that student’s record.\n\n\nexp02/result.php\n\n&lt;?php\n$students = [\n    101 =&gt; [\"name\" =&gt; \"Anu\", \"course\" =&gt; \"Computer Engineering\", \"marks\" =&gt; 82],\n    102 =&gt; [\"name\" =&gt; \"Balaji\", \"course\" =&gt; \"Computer Engineering\", \"marks\" =&gt; 67],\n    103 =&gt; [\"name\" =&gt; \"Divya\", \"course\" =&gt; \"Cyber Forensics\", \"marks\" =&gt; 35],\n];\n\n$roll = trim($_GET[\"roll\"] ?? \"\");\n$student = null;\n\nif ($roll !== \"\" && isset($students[$roll])) {\n    $student = $students[$roll];\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Result Lookup&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Result Lookup&lt;/h1&gt;\n\n  &lt;form method=\"get\"&gt;\n    &lt;label&gt;Roll number\n      &lt;input type=\"text\" name=\"roll\" value=\"&lt;?php echo htmlspecialchars($roll); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Show result&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($student !== null) { ?&gt;\n    &lt;table&gt;\n      &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;td&gt;&lt;?php echo htmlspecialchars($student[\"name\"]); ?&gt;&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;th&gt;Course&lt;/th&gt;&lt;td&gt;&lt;?php echo htmlspecialchars($student[\"course\"]); ?&gt;&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;td&gt;&lt;?php echo $student[\"marks\"]; ?&gt;&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;th&gt;Result&lt;/th&gt;&lt;td&gt;&lt;?php echo $student[\"marks\"] &gt;= 40 ? \"Pass\" : \"Fail\"; ?&gt;&lt;/td&gt;&lt;/tr&gt;\n    &lt;/table&gt;\n  &lt;?php } elseif ($roll !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;No student has that roll number.&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nInput\nExpected\n\n\n\n\n101\nAnu, Computer Engineering, 82, Pass\n\n\n103\nDivya, Cyber Forensics, 35, Fail\n\n\n999\nNo student has that roll number.\n\n\n\n\n\nProgram D: Yearly sales analyzer\nShow the total, average, highest and lowest month. array_keys($sales, max($sales)) lists every month that has the highest amount, in case two are equal.\n\n\nexp02/sales.php\n\n&lt;?php\n$sales = [\n    \"Jan\" =&gt; 12000, \"Feb\" =&gt; 15000, \"Mar\" =&gt; 9800, \"Apr\" =&gt; 22000,\n    \"May\" =&gt; 17500, \"Jun\" =&gt; 16000, \"Jul\" =&gt; 25000, \"Aug\" =&gt; 24000,\n    \"Sep\" =&gt; 18000, \"Oct\" =&gt; 14000, \"Nov\" =&gt; 10000, \"Dec\" =&gt; 19000,\n];\n\n$error = \"\";\nforeach ($sales as $month =&gt; $amount) {\n    if (!is_numeric($amount) || $amount &lt; 0) {\n        $error = \"The amount for $month is not valid.\";\n    }\n}\n\nif ($error === \"\") {\n    $total = array_sum($sales);\n    $average = $total / count($sales);\n    $best = array_keys($sales, max($sales));\n    $worst = array_keys($sales, min($sales));\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Yearly Sales&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Yearly Sales&lt;/h1&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } else { ?&gt;\n    &lt;table&gt;\n      &lt;tr&gt;&lt;th&gt;Month&lt;/th&gt;&lt;th&gt;Sales (₹)&lt;/th&gt;&lt;/tr&gt;\n      &lt;?php foreach ($sales as $month =&gt; $amount) { ?&gt;\n        &lt;tr&gt;&lt;td&gt;&lt;?php echo $month; ?&gt;&lt;/td&gt;&lt;td&gt;&lt;?php echo number_format($amount); ?&gt;&lt;/td&gt;&lt;/tr&gt;\n      &lt;?php } ?&gt;\n    &lt;/table&gt;\n    &lt;div class=\"result\"&gt;\n      &lt;p&gt;Total: ₹&lt;?php echo number_format($total); ?&gt;&lt;/p&gt;\n      &lt;p&gt;Average: ₹&lt;?php echo number_format($average, 2); ?&gt;&lt;/p&gt;\n      &lt;p&gt;Highest: ₹&lt;?php echo number_format(max($sales)) . \" in \" . implode(\", \", $best); ?&gt;&lt;/p&gt;\n      &lt;p&gt;Lowest: ₹&lt;?php echo number_format(min($sales)) . \" in \" . implode(\", \", $worst); ?&gt;&lt;/p&gt;\n    &lt;/div&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\nProgram E: Inventory updater\nSell a quantity of a product. Refuse more than the stock. Move a product to the out-of-stock list when none is left.\n\n\nexp02/inventory.php\n\n&lt;?php\n$stock = [\"Rice\" =&gt; 10, \"Sugar\" =&gt; 5, \"Oil\" =&gt; 8, \"Milk\" =&gt; 12, \"Tea\" =&gt; 3];\n$soldOut = [];\n\n$product = $_POST[\"product\"] ?? \"\";\n$quantity = trim($_POST[\"quantity\"] ?? \"\");\n$error = \"\";\n$message = \"\";\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    if (!array_key_exists($product, $stock)) {\n        $error = \"That product is not in the shop.\";\n    } elseif (!ctype_digit($quantity) || $quantity &lt; 1) {\n        $error = \"Enter the quantity as a whole number, 1 or more.\";\n    } elseif ($quantity &gt; $stock[$product]) {\n        $error = \"Insufficient stock. Only $stock[$product] left.\";\n    } else {\n        $stock[$product] -= $quantity;\n        $message = \"Sold $quantity of $product.\";\n\n        if ($stock[$product] === 0) {\n            unset($stock[$product]);\n            $soldOut[] = $product;\n            $message .= \" It is now out of stock.\";\n        }\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Inventory&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Inventory&lt;/h1&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;Product\n      &lt;select name=\"product\"&gt;\n        &lt;?php foreach ($stock as $name =&gt; $left) { ?&gt;\n          &lt;option&gt;&lt;?php echo $name; ?&gt;&lt;/option&gt;\n        &lt;?php } ?&gt;\n      &lt;/select&gt;\n    &lt;/label&gt;\n    &lt;label&gt;Quantity &lt;input type=\"text\" name=\"quantity\"&gt;&lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Buy&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } elseif ($message !== \"\") { ?&gt;\n    &lt;p class=\"result\"&gt;&lt;?php echo $message; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n\n  &lt;table&gt;\n    &lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;In stock&lt;/th&gt;&lt;/tr&gt;\n    &lt;?php foreach ($stock as $name =&gt; $left) { ?&gt;\n      &lt;tr&gt;&lt;td&gt;&lt;?php echo $name; ?&gt;&lt;/td&gt;&lt;td&gt;&lt;?php echo $left; ?&gt;&lt;/td&gt;&lt;/tr&gt;\n    &lt;?php } ?&gt;\n  &lt;/table&gt;\n\n  &lt;?php if (count($soldOut) &gt; 0) { ?&gt;\n    &lt;p&gt;Out of stock: &lt;?php echo implode(\", \", $soldOut); ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nProduct\nQuantity\nExpected\n\n\n\n\nRice\n4\nSold 4 of Rice. Stock 6\n\n\nTea\n3\nSold 3 of Tea. It is now out of stock.\n\n\nTea\n4\nInsufficient stock. Only 3 left.\n\n\nTea\n1.5\nEnter the quantity as a whole number, 1 or more.\n\n\n\n\n\n\nSample UI\nLayout: Programs A and D show a table and a result box. Program B shows a form with a message or list. Program C shows a form with a table of label and value. Program E shows a form, a message and the stock table.\n\n\n\nProgram A\n\n\n\n\n\nProgram B: searching for DIVYA\n\n\n\n\n\nProgram C: roll number 101\n\n\n\n\n\nProgram D\n\n\n\n\n\nProgram E: buying the last 3 Tea\n\n\n\nPaste your own screenshots here.\n\n\n\nResult\nWeb applications using indexed and associative arrays, and a form that retrieves a stored record, were developed and tested, and the expected output was obtained.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#legacy-manual-notes",
+    "href": "experiments/exp02-arrays.html#legacy-manual-notes",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Legacy manual notes",
+    "text": "Legacy manual notes\nThese programs are Experiments 7 to 10 of the printed manual. Program C is new: the syllabus asks for a data retrieval form (M1.03).\n\n\n\n\n\n\nWarning⚠️ What differs from the printed manual\n\n\n\n\nExperiment 9 has the wrong aim. The manual repeats the grocery aim above the sales program. The aim used here matches the program.\n$i &lt; 5 and / 12 are fixed numbers in the manual. Here count() is used, so adding an item does not break the program.\narray_search(max(...)) finds only the first best month. array_keys finds all of them.\nThe searched name was printed without htmlspecialchars, which allows XSS.\nThe product was typed by hand, so “rice” was not found. Here it is a dropdown, and PHP still checks it.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#practice-tasks",
+    "href": "experiments/exp02-arrays.html#practice-tasks",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Practice tasks",
+    "text": "Practice tasks\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nShow the price list from cheapest to dearest. Combine the arrays into [\"Rice\" =&gt; 45, ...] and use asort.\nMake the name search find part of a name, so that “di” finds Divya. Look up str_contains.\nAdd a page that lists every student in Program C who passed.\nMark every month below the average in Program D with a different background colour.\n\n\n\n\n\n\n\n\n\nNoteHints\n\n\n\n\n\n\nasort($prices) sorts by value and keeps the names attached. sort throws the names away.\nstr_contains(strtolower($student), strtolower($search)).\nforeach ($students as $roll =&gt; $student) with an if around the &lt;tr&gt;.\nPrint a class: &lt;tr class=\"&lt;?php if ($amount &lt; $average) { echo \"error\"; } ?&gt;\"&gt;.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#viva-questions",
+    "href": "experiments/exp02-arrays.html#viva-questions",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Viva questions",
+    "text": "Viva questions\n\nWhat is the difference between an indexed and an associative array?\nWhy is isset($students[$roll]) faster than a loop?\nWhy does the inventory go back to full stock?\nThe product is a dropdown. Why check it in PHP?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nAn indexed array has the keys 0, 1, 2 and so on. An associative array has keys you choose.\nPHP goes straight to the key, instead of comparing every value.\nEach request runs the file from the start, which makes the array again.\nA request can be sent without the form, with any value in it.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-arrays.html#next",
+    "href": "experiments/exp02-arrays.html#next",
+    "title": "Experiment 2: Arrays and data processing",
+    "section": "Next",
+    "text": "Next\nModule 4 shows how a page can remember what happened before.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: Arrays and data processing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html",
+    "href": "experiments/exp01-control-structures.html",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Module 1 and Module 2. You should be able to run a page, read a form with $_GET or $_POST, and print it with htmlspecialchars.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#concept-primer",
+    "href": "experiments/exp01-control-structures.html#concept-primer",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Concept primer",
+    "text": "Concept primer\nA control structure decides which lines run, and how many times.\n\n\n\n\n\n\n\n\nStructure\nUse it when\nExample here\n\n\n\n\nif / elseif / else\nThe choice depends on a range or a condition\nBill slabs, temperature\n\n\nswitch\nOne value is compared with a list of fixed values\nThe calculator’s four operations\n\n\nfor\nYou know how many times to repeat\nA multiplication table\n\n\nwhile\nYou repeat until something becomes true\nTaking digits off a number\n\n\n\nPHP tests an if / elseif chain from the top and stops at the first true condition. So elseif ($units &lt;= 150) already means “more than 50 and up to 150”, because 50 and below was caught earlier.\n\nOne page, two visits\nEach program here is a single file that both shows the form and answers it. The same file runs twice:\n\n\n\n\n\nsequenceDiagram\n    participant B as Browser\n    participant P as calculator.php\n    B-&gt;&gt;P: 1. Open the page (nothing sent)\n    P--&gt;&gt;B: The form only\n    B-&gt;&gt;P: 2. Press Divide (num1=7, num2=2, op=div)\n    P-&gt;&gt;P: Read, check, calculate\n    P--&gt;&gt;B: The form and \"Result: 3.5\"\n\n\n\n\n\n\nThe program must know which visit it is. The calculator looks at whether an operation was sent. The POST programs look at $_SERVER[\"REQUEST_METHOD\"].",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#practice-demos",
+    "href": "experiments/exp01-control-structures.html#practice-demos",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: repeat with for\n\n\ntable.php\n\n&lt;?php\n$number = 7;\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Multiplication table&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;?php for ($i = 1; $i &lt;= 10; $i++) { ?&gt;\n    &lt;p&gt;&lt;?php echo \"$number x $i = \" . $number * $i; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nThe three parts of for are: start at 1, continue while $i is at most 10, add 1 after each round.\nNow change it: print only the even multiples ($i = 2, 4, 6, …).\n\n\nDemo 2: choose with switch\n\n\nswitch.php\n\n&lt;?php\n$day = $_GET[\"day\"] ?? \"\";\n\nswitch ($day) {\n    case \"sat\":\n    case \"sun\":\n        $message = \"Holiday\";\n        break;\n    case \"\":\n        $message = \"Add ?day=mon to the address\";\n        break;\n    default:\n        $message = \"Working day\";\n}\n\necho $message;\n\nOpen switch.php?day=sat, then ?day=mon. sat has no break, so it falls through to the sun lines on purpose. Now change it: delete the break after “Holiday” and open ?day=sun. The answer is now wrong. Why?\n\n\n\n\n\n\nNoteAnswer\n\n\n\n\n\nWithout break, PHP carries on into the next case, so $message is replaced by “Add ?day=mon to the address”. A missing break gives no error message.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#anatomy-of-the-program",
+    "href": "experiments/exp01-control-structures.html#anatomy-of-the-program",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Anatomy of the program",
+    "text": "Anatomy of the program\nEvery program in this experiment has the same four steps. In calculator.php they are numbered in the comments.\n\n\n\n\n\n\n\n\nStep\nCode\nWhy\n\n\n\n\n1. Read\ntrim($_GET[\"num1\"] ?? \"\")\nNo warning on the first visit; stray spaces removed\n\n\n2. Check\n=== \"\", then is_numeric()\nCatch bad input before using it\n\n\n3. Work\nswitch, if, while\nThe actual task\n\n\n4. Show\nhtmlspecialchars() in the form, then the message\nNever print raw input\n\n\n\nSteps 1 to 3 are above &lt;!DOCTYPE html&gt;. The page below only prints finished values.\nThe form. The calculator has four buttons with the same name, op, and different values. Only the pressed button is sent, so $_GET[\"op\"] says which one it was. Each &lt;input&gt; prints its old value back, so a mistake does not mean typing everything again.\nThe styling. All programs share one file, style.css. The class result gives a green box and error a red one, so the PHP only has to choose a class.\n\nCommon mistakes\n\n\n\n\n\n\n\n\nYou see\nCause\nDo this\n\n\n\n\nUndefined array key “num1”\nThe form was not sent yet\nRead with ?? \"\"\n\n\nDivisionByZeroError and a stopped page\n/ 0 is a fatal error in PHP 8\nTest $num2 == 0 first\n\n\n0 is refused as “empty”\nempty(\"0\") is true\nCompare with === \"\"\n\n\nA result of 0 is not shown\nif ($result) is false for 0\nTest $result !== \"\"\n\n\nThe page ends halfway\nreturn in the middle of the HTML\nSet $error and let the page finish",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#where-this-fits-in-a-full-application",
+    "href": "experiments/exp01-control-structures.html#where-this-fits-in-a-full-application",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Where this fits in a full application",
+    "text": "Where this fits in a full application\nA complete application has three layers, called tiers: the browser shows the page, PHP makes the decisions, and MySQL keeps the data. This experiment is the middle tier. In a student management system, the same steps decide whether a mark is between 0 and 100 before it is saved.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#lab-record",
+    "href": "experiments/exp01-control-structures.html#lab-record",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nFill this in as you work. What you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\n\n\n\n\nDetail\nSuggested value\n\n\n\n\nProject / app name\nexp01\n\n\nLocal server / stack\nXAMPP (Apache and PHP)\n\n\nPHP and MySQL version\n\n\n\nDatabase name\nNone\n\n\nPrimary table(s)\nNone\n\n\nEntry point\ncalculator.php\n\n\nScript names\ncalculator.php, armstrong.php, bill.php, temperature.php, ticket.php\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\n\n\n\n\n\n\n\n\n\n\nExp No\n1\n\n\nDate\n\n\n\nTitle\nWeb applications using control structures in PHP\n\n\n\n\n\nAim\nTo develop simple web applications that read values from a form, check them, and use PHP control structures to work out and display the result.\n\n\nProcedure\n\nStart Apache in the XAMPP control panel.\nIn htdocs, create the folder wplab, and inside it the folder exp01.\nSave the style sheet below as wplab/style.css. All experiments use it.\nSave each program below in wplab/exp01, with the file name shown.\nOpen each program at http://localhost/wplab/exp01/, followed by its file name.\nTest it with every row of its test table and note the output.\n\n\n\nwplab/style.css\n\nbody { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }\nlabel { display: block; margin-top: 0.8rem; }\ninput, select, button { font: inherit; padding: 0.4rem; margin-top: 0.3rem; }\ntable { border-collapse: collapse; margin: 1rem 0; }\nth, td { border: 1px solid #999; padding: 0.35rem 0.8rem; text-align: left; }\n.result { padding: 0.8rem; background: #e6f4ea; color: #12401f; }\n.error { padding: 0.8rem; background: #fdecea; color: #7a1712; }\n\n\nProgram A: Simple calculator\nAccept two numbers and an operation. Refuse empty and non-numeric input and division by zero.\n\n\nexp01/calculator.php\n\n&lt;?php\n// 1. Read the input\n$num1 = trim($_GET[\"num1\"] ?? \"\");\n$num2 = trim($_GET[\"num2\"] ?? \"\");\n$op = $_GET[\"op\"] ?? \"\";\n\n$error = \"\";\n$result = \"\";\n\n// 2. Check it, then 3. work out the answer\nif ($op !== \"\") {\n    if ($num1 === \"\" || $num2 === \"\") {\n        $error = \"Enter both numbers.\";\n    } elseif (!is_numeric($num1) || !is_numeric($num2)) {\n        $error = \"Only numbers are allowed.\";\n    } else {\n        switch ($op) {\n            case \"add\":\n                $result = $num1 + $num2;\n                break;\n            case \"sub\":\n                $result = $num1 - $num2;\n                break;\n            case \"mul\":\n                $result = $num1 * $num2;\n                break;\n            case \"div\":\n                if ($num2 == 0) {\n                    $error = \"Cannot divide by zero.\";\n                } else {\n                    $result = $num1 / $num2;\n                }\n                break;\n            default:\n                $error = \"Unknown operation.\";\n        }\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Simple Calculator&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Simple Calculator&lt;/h1&gt;\n\n  &lt;form method=\"get\"&gt;\n    &lt;label&gt;First number\n      &lt;input type=\"text\" name=\"num1\" value=\"&lt;?php echo htmlspecialchars($num1); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;label&gt;Second number\n      &lt;input type=\"text\" name=\"num2\" value=\"&lt;?php echo htmlspecialchars($num2); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;button name=\"op\" value=\"add\"&gt;Add&lt;/button&gt;\n    &lt;button name=\"op\" value=\"sub\"&gt;Subtract&lt;/button&gt;\n    &lt;button name=\"op\" value=\"mul\"&gt;Multiply&lt;/button&gt;\n    &lt;button name=\"op\" value=\"div\"&gt;Divide&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;!-- 4. Show the answer --&gt;\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } elseif ($result !== \"\") { ?&gt;\n    &lt;p class=\"result\"&gt;Result: &lt;?php echo $result; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nFirst\nSecond\nButton\nExpected\n\n\n\n\n7\n2\nDivide\nResult: 3.5\n\n\n7\n0\nDivide\nCannot divide by zero.\n\n\nabc\n2\nAdd\nOnly numbers are allowed.\n\n\n(empty)\n2\nAdd\nEnter both numbers.\n\n\n\n\n\nProgram B: Armstrong number\nA three-digit number is an Armstrong number if the cubes of its digits add up to the number itself: 153 = 1 + 125 + 27.\n$rest % 10 is the remainder after dividing by 10, which is the last digit. intdiv($rest, 10) divides and drops the remainder, which removes that digit. The loop repeats until nothing is left.\n\n\n\nRound\n$rest\n$digit\n$cube\n$sum\n\n\n\n\n1\n153\n3\n27\n27\n\n\n2\n15\n5\n125\n152\n\n\n3\n1\n1\n1\n153\n\n\n\n\n\nexp01/armstrong.php\n\n&lt;?php\n$num = trim($_POST[\"num\"] ?? \"\");\n$error = \"\";\n$steps = \"\";\n$answer = \"\";\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    if (!ctype_digit($num) || $num &lt; 100 || $num &gt; 999) {\n        $error = \"Enter a three-digit whole number.\";\n    } else {\n        $sum = 0;\n        $rest = (int) $num;\n\n        while ($rest &gt; 0) {\n            $digit = $rest % 10;\n            $cube = $digit * $digit * $digit;\n            $sum += $cube;\n            $steps .= \"&lt;li&gt;Digit $digit, cube $cube&lt;/li&gt;\";\n            $rest = intdiv($rest, 10);\n        }\n\n        if ($sum === (int) $num) {\n            $answer = \"Sum of cubes is $sum. $num is an Armstrong number.\";\n        } else {\n            $answer = \"Sum of cubes is $sum. $num is not an Armstrong number.\";\n        }\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Armstrong Number&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Armstrong Number&lt;/h1&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;Three-digit number\n      &lt;input type=\"text\" name=\"num\" value=\"&lt;?php echo htmlspecialchars($num); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Check&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } elseif ($answer !== \"\") { ?&gt;\n    &lt;ol&gt;&lt;?php echo $steps; ?&gt;&lt;/ol&gt;\n    &lt;p class=\"result\"&gt;&lt;?php echo $answer; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nInput\nExpected\n\n\n\n\n153\nArmstrong number\n\n\n371\nArmstrong number\n\n\n123\nSum of cubes is 36, not an Armstrong number\n\n\n12.5\nEnter a three-digit whole number.\n\n\n\n\n\nProgram C: Electricity bill\n\n\n\nUnits\nRate per unit\n\n\n\n\nFirst 50\n₹3.50\n\n\n51 to 150\n₹4.00\n\n\n151 to 250\n₹5.20\n\n\nAbove 250\n₹6.50\n\n\n\nEach rate applies only to the units inside its slab. For 300 units: 50 × 3.50 + 100 × 4.00 + 100 × 5.20 + 50 × 6.50 = 175 + 400 + 520 + 325 = ₹1,420.\n\n\nexp01/bill.php\n\n&lt;?php\n$units = trim($_POST[\"units\"] ?? \"\");\n$error = \"\";\n$bill = 0;\n$done = false;\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    if (!is_numeric($units) || $units &lt; 0) {\n        $error = \"Enter the units as a number, 0 or more.\";\n    } else {\n        if ($units &lt;= 50) {\n            $bill = $units * 3.50;\n        } elseif ($units &lt;= 150) {\n            $bill = 50 * 3.50 + ($units - 50) * 4.00;\n        } elseif ($units &lt;= 250) {\n            $bill = 50 * 3.50 + 100 * 4.00 + ($units - 150) * 5.20;\n        } else {\n            $bill = 50 * 3.50 + 100 * 4.00 + 100 * 5.20 + ($units - 250) * 6.50;\n        }\n        $done = true;\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Electricity Bill&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Electricity Bill&lt;/h1&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;Units used\n      &lt;input type=\"text\" name=\"units\" value=\"&lt;?php echo htmlspecialchars($units); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Calculate&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } elseif ($done) { ?&gt;\n    &lt;p class=\"result\"&gt;Total bill: ₹&lt;?php echo number_format($bill, 2); ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nUnits\nExpected\n\n\n\n\n50\n₹175.00\n\n\n51\n₹179.00\n\n\n300\n₹1,420.00\n\n\n-5\nEnter the units as a number, 0 or more.\n\n\n\n\n\nProgram D: Temperature status\nBelow 10 °C is Cold, 10 to 25 is Normal, above 25 is Hot, and above 40 adds a heatwave alert. Below -100 or above 60 is refused.\n\n\nexp01/temperature.php\n\n&lt;?php\n$temp = trim($_POST[\"temp\"] ?? \"\");\n$error = \"\";\n$status = \"\";\n$advice = \"\";\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    if (!is_numeric($temp)) {\n        $error = \"Enter the temperature as a number.\";\n    } elseif ($temp &lt; -100 || $temp &gt; 60) {\n        $error = \"Check input.\";\n    } elseif ($temp &lt; 10) {\n        $status = \"Cold\";\n        $advice = \"Wear warm clothes.\";\n    } elseif ($temp &lt;= 25) {\n        $status = \"Normal\";\n        $advice = \"Enjoy your day.\";\n    } else {\n        $status = \"Hot\";\n        $advice = \"Stay hydrated.\";\n        if ($temp &gt; 40) {\n            $advice .= \" Heatwave: avoid going out.\";\n        }\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Temperature Status&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Temperature Status&lt;/h1&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;Temperature (°C)\n      &lt;input type=\"text\" name=\"temp\" value=\"&lt;?php echo htmlspecialchars($temp); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Check&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } elseif ($status !== \"\") { ?&gt;\n    &lt;p class=\"result\"&gt;&lt;?php echo \"$status. $advice\"; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nInput\nExpected\n\n\n\n\n9\nCold\n\n\n25\nNormal\n\n\n41\nHot, with the heatwave alert\n\n\n61\nCheck input.\n\n\n\n\n\nProgram E: Movie ticket price\nThe base price is ₹200. Age 12 or below pays 50%. Age 60 or above gets 30% off. Shows before 17:00 (matinee) get a further 10% off.\n\n\nexp01/ticket.php\n\n&lt;?php\n$age = trim($_POST[\"age\"] ?? \"\");\n$hour = trim($_POST[\"hour\"] ?? \"\");\n$error = \"\";\n$message = \"\";\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    if (!ctype_digit($age) || !ctype_digit($hour)) {\n        $error = \"Enter age and hour as whole numbers.\";\n    } elseif ($age &gt; 120 || $hour &gt; 23) {\n        $error = \"Age must be 0 to 120 and hour 0 to 23.\";\n    } else {\n        $price = 200;\n\n        if ($age &lt;= 12) {\n            $price = $price * 0.5;\n            $message = \"Child fare.\";\n        } elseif ($age &gt;= 60) {\n            $price = $price * 0.7;\n            $message = \"Senior fare.\";\n        } else {\n            $message = \"Full fare.\";\n        }\n\n        if ($hour &lt; 17) {\n            $price = $price * 0.9;\n            $message .= \" Matinee discount applied.\";\n        }\n\n        $message = \"Ticket price: ₹\" . number_format($price, 2) . \". \" . $message;\n    }\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Movie Ticket Price&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Movie Ticket Price&lt;/h1&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;Age\n      &lt;input type=\"text\" name=\"age\" value=\"&lt;?php echo htmlspecialchars($age); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;label&gt;Show hour (0 to 23)\n      &lt;input type=\"text\" name=\"hour\" value=\"&lt;?php echo htmlspecialchars($hour); ?&gt;\"&gt;\n    &lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Check price&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($error !== \"\") { ?&gt;\n    &lt;p class=\"error\"&gt;&lt;?php echo $error; ?&gt;&lt;/p&gt;\n  &lt;?php } elseif ($message !== \"\") { ?&gt;\n    &lt;p class=\"result\"&gt;&lt;?php echo $message; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\nAge\nHour\nExpected\n\n\n\n\n10\n14\n₹90.00, child fare, matinee\n\n\n65\n18\n₹140.00, senior fare\n\n\n30\n17\n₹200.00, full fare\n\n\n30\n24\nAge must be 0 to 120 and hour 0 to 23.\n\n\n\n\n\n\nSample UI\nLayout of every page: a heading, a form with one labelled box per value, the button or buttons, and a coloured box with the answer.\n\n\n\nProgram A: 7 divided by 2\n\n\n\n\n\nProgram B: checking 153\n\n\n\n\n\nProgram C: bill for 300 units\n\n\n\n\n\nProgram D: 41 degrees\n\n\n\n\n\nProgram E: age 10, 14:00 show\n\n\n\nPaste your own screenshots here.\n\n\n\nResult\nFive web applications using PHP control structures were developed and tested with valid and invalid input, and the expected output was obtained.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#legacy-manual-notes",
+    "href": "experiments/exp01-control-structures.html#legacy-manual-notes",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Legacy manual notes",
+    "text": "Legacy manual notes\nThese programs are Experiments 1 to 4 and 6 of the printed manual. Experiment 5 (ATM withdrawal) is a task below.\n\n\n\n\n\n\nWarning⚠️ What differs from the printed manual\n\n\n\n\nreturn inside the page. The manual stops with return after an error. PHP then never sends &lt;/body&gt;&lt;/html&gt;. Here $error is set and the page finishes normally.\nis_numeric for the Armstrong number. It lets 12.5 through, and PHP reports Implicit conversion from float-string. Here ctype_digit accepts only digits.\n1634. The manual accepts it and says it is not an Armstrong number. For four digits the rule uses fourth powers, and by that rule 1634 is one. The aim asks for cubes, so this program accepts three digits only.\nOld values stay in the form, printed through htmlspecialchars.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#practice-tasks",
+    "href": "experiments/exp01-control-structures.html#practice-tasks",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Practice tasks",
+    "text": "Practice tasks\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nATM withdrawal. Accept a balance and an amount. The amount must be above 0, a multiple of 100, and not more than the balance. Show the new balance, and “Low balance” if it is below 500.\nAny Armstrong number. Change Program B to accept any number of digits. Use strlen($num) for the power and ** for “to the power of”.\nAdd a % button to the calculator that gives the remainder. What must you check first?\n\n\n\n\n\n\n\n\n\nNoteHints\n\n\n\n\n\n\nCheck in this order: numeric, above 0, multiple of 100 ($amount % 100 !== 0), then balance. The order decides which message appears first.\nSet $power = strlen($num); before the loop and use $digit ** $power. Test with 1634 and 9474.\nThe second number must not be 0. % also drops decimals, so accept whole numbers only.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#viva-questions",
+    "href": "experiments/exp01-control-structures.html#viva-questions",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Viva questions",
+    "text": "Viva questions\n\nWhy does a PHP page not run when you double-click the file?\nWhen is switch a better choice than if?\nWhy is empty() a poor check for a number box?\nWhy does the calculator use GET?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nThe browser opens the file directly, so no web server runs the PHP.\nWhen one value is compared with a list of fixed values. It cannot express ranges neatly.\nempty(\"0\") is true, so a real zero is refused.\nIt only asks for an answer and changes nothing on the server.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-control-structures.html#next",
+    "href": "experiments/exp01-control-structures.html#next",
+    "title": "Experiment 1: Control structures and forms",
+    "section": "Next",
+    "text": "Next\nModule 3 introduces arrays, which keep many values in one variable.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Control structures and forms"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html",
+    "href": "experiments/exp03-sessions-cookies.html",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Module 4. You should be able to say where a session’s data is kept, and where a cookie’s is.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#concept-primer",
+    "href": "experiments/exp03-sessions-cookies.html#concept-primer",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Concept primer",
+    "text": "Concept primer\nHTTP is stateless, so a page that must remember something has to store it and find it again.\n\nSession: the data stays on the server. The browser carries only the session ID.\nCookie: the data itself stays in the browser, for as long as you choose.\n\nChoose by asking: would it matter if the visitor changed this value? If yes, use a session. A preferred language can be a cookie. “Is an administrator” never can.\n\nPost, redirect, get\nAfter a POST, pressing Refresh makes the browser send the form again. In a bank that could mean paying twice. The cure is to answer a POST with a redirect:\n\n\n\n\n\nsequenceDiagram\n    participant B as Browser\n    participant P as theme.php\n    B-&gt;&gt;P: POST theme=blue\n    P-&gt;&gt;P: Check it, store it in the session\n    P--&gt;&gt;B: Redirect to theme.php\n    B-&gt;&gt;P: GET theme.php\n    P--&gt;&gt;B: The blue page\n    Note over B: Refresh now repeats only the GET\n\n\n\n\n\n\nThis is called Post/Redirect/Get (PRG). All four programs use it. It also solves the cookie delay from Module 4: the new request brings the new cookie with it.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#practice-demos",
+    "href": "experiments/exp03-sessions-cookies.html#practice-demos",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: follow the session\nRun session-start.php from Module 4. Open the developer tools, find the cookie PHPSESSID, and delete it. Refresh.\nYou have a new arrival time. The old data is still on the server, but nothing points to it any more.\n\n\nDemo 2: change a cookie yourself\nRun Program C below, choose UK, and find the cookie country in the developer tools. Change its value to Mars and refresh.\nThe page says no country is chosen, because the program checks the cookie against its list. A cookie is input from the visitor, just like a form.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#anatomy-of-the-program",
+    "href": "experiments/exp03-sessions-cookies.html#anatomy-of-the-program",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Anatomy of the program",
+    "text": "Anatomy of the program\n\n\n\n\n\n\n\n\nPart\nCode\nNote\n\n\n\n\nOpen the session\nsession_start();\nFirst line of every page that uses $_SESSION\n\n\nFirst visit or not\n$_SESSION[\"count\"] ?? 0\n0 when nothing is stored yet\n\n\nAccept known values only\narray_key_exists($choice, $themes)\nA list of allowed values, called a whitelist\n\n\nSave a cookie\nsetcookie(\"country\", $choice, [...])\nMust come before any HTML\n\n\nGo back to the page\nheader(\"Location: ...\"); exit;\nThe PRG step\n\n\n\nThe options in setcookie:\n\n\n\n\n\n\n\nOption\nMeaning\n\n\n\n\n\"expires\" =&gt; time() + 86400\nDelete it after one day. 86400 is the seconds in a day\n\n\n\"httponly\" =&gt; true\nJavaScript cannot read it, so an XSS attack cannot steal it\n\n\n\"samesite\" =&gt; \"Lax\"\nNot sent when another site submits a form to yours\n\n\n\n\nCommon mistakes\n\n\n\n\n\n\n\n\nYou see\nCause\nDo this\n\n\n\n\nHeaders already sent\nHTML or a blank line came before session_start, setcookie or header\nMove all PHP work to the top of the file\n\n\n$_SESSION is empty on the second page\nThat page has no session_start()\nAdd it to every page\n\n\nThe cookie appears one refresh late\n$_COOKIE holds what came with this request\nRedirect after setcookie\n\n\nThe rest of the page still runs after a redirect\nNo exit\nWrite exit; after every header(\"Location: ...\")",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#where-this-fits-in-a-full-application",
+    "href": "experiments/exp03-sessions-cookies.html#where-this-fits-in-a-full-application",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Where this fits in a full application",
+    "text": "Where this fits in a full application\nLogin is a session. When the password is right, the program stores the user’s ID in $_SESSION, and every private page begins by checking for it. If your open-ended project has a login page, it uses what you build here.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#lab-record",
+    "href": "experiments/exp03-sessions-cookies.html#lab-record",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nFill this in as you work. What you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\n\n\n\n\nDetail\nSuggested value\n\n\n\n\nProject / app name\nexp03\n\n\nLocal server / stack\nXAMPP (Apache and PHP)\n\n\nPHP and MySQL version\n\n\n\nDatabase name\nNone\n\n\nPrimary table(s)\nNone (sessions and cookies)\n\n\nEntry point\ncounter.php\n\n\nScript names\ncounter.php, theme.php, tax.php, language.php\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\n\n\n\n\n\n\n\n\n\n\nExp No\n3\n\n\nDate\n\n\n\nTitle\nSession and cookie management using PHP\n\n\n\n\n\nAim\nTo remember a visitor between requests, by storing data in PHP sessions on the server and in cookies in the browser.\n\n\nProcedure\n\nStart Apache.\nIn wplab, create the folder exp03. The programs use the same style.css as before.\nSave each program below with the file name shown.\nOpen each program at http://localhost/wplab/exp03/, followed by its file name.\nFollow the steps under each program, and look at the cookies in the developer tools (F12).\n\n\nProgram A: Refresh counter (session)\n\n\nexp03/counter.php\n\n&lt;?php\nsession_start();\n\nif (isset($_POST[\"reset\"])) {\n    unset($_SESSION[\"count\"]);\n    header(\"Location: counter.php\");\n    exit;\n}\n\n$_SESSION[\"count\"] = ($_SESSION[\"count\"] ?? 0) + 1;\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Refresh Counter&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Refresh Counter&lt;/h1&gt;\n  &lt;p class=\"result\"&gt;You have visited this page &lt;?php echo $_SESSION[\"count\"]; ?&gt; time(s).&lt;/p&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;button name=\"reset\" value=\"1\"&gt;Reset counter&lt;/button&gt;\n  &lt;/form&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nRefresh four times: the counter shows 5. Press Reset counter: it shows 1.\n\n\nProgram B: Theme selector (session)\n\n\nexp03/theme.php\n\n&lt;?php\nsession_start();\n\n$themes = [\"red\" =&gt; \"#f8d7da\", \"blue\" =&gt; \"#cfe2ff\", \"green\" =&gt; \"#d1e7dd\"];\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    $choice = $_POST[\"theme\"] ?? \"\";\n\n    if ($choice === \"reset\") {\n        unset($_SESSION[\"theme\"]);\n    } elseif (array_key_exists($choice, $themes)) {\n        $_SESSION[\"theme\"] = $choice;\n    }\n\n    header(\"Location: theme.php\");\n    exit;\n}\n\n$theme = $_SESSION[\"theme\"] ?? \"none\";\n$background = $themes[$theme] ?? \"white\";\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Theme Selector&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body style=\"background-color: &lt;?php echo $background; ?&gt;\"&gt;\n  &lt;h1&gt;Theme Selector&lt;/h1&gt;\n  &lt;p&gt;Current theme: &lt;?php echo $theme; ?&gt;&lt;/p&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;?php foreach ($themes as $name =&gt; $colour) { ?&gt;\n      &lt;button name=\"theme\" value=\"&lt;?php echo $name; ?&gt;\"&gt;&lt;?php echo ucfirst($name); ?&gt;&lt;/button&gt;\n    &lt;?php } ?&gt;\n    &lt;button name=\"theme\" value=\"reset\"&gt;Reset&lt;/button&gt;\n  &lt;/form&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nChoose Blue and refresh: the page stays blue. Close the browser completely and open the page again: it is usually white. A browser set to restore its last windows may keep the session.\n\n\nProgram C: Tax preference (cookie)\nThe rates are sample values.\n\n\nexp03/tax.php\n\n&lt;?php\n$rates = [\"India\" =&gt; 18, \"USA\" =&gt; 7, \"UK\" =&gt; 20, \"UAE\" =&gt; 5];\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    $choice = $_POST[\"country\"] ?? \"\";\n\n    if (array_key_exists($choice, $rates)) {\n        setcookie(\"country\", $choice, [\n            \"expires\" =&gt; time() + 86400,\n            \"httponly\" =&gt; true,\n            \"samesite\" =&gt; \"Lax\",\n        ]);\n    }\n\n    header(\"Location: tax.php\");\n    exit;\n}\n\n$country = $_COOKIE[\"country\"] ?? \"\";\nif (!array_key_exists($country, $rates)) {\n    $country = \"\";\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Tax Preference&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Tax Preference&lt;/h1&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;label&gt;Country\n      &lt;select name=\"country\"&gt;\n        &lt;?php foreach ($rates as $name =&gt; $rate) { ?&gt;\n          &lt;option &lt;?php if ($name === $country) { echo \"selected\"; } ?&gt;&gt;&lt;?php echo $name; ?&gt;&lt;/option&gt;\n        &lt;?php } ?&gt;\n      &lt;/select&gt;\n    &lt;/label&gt;\n    &lt;button type=\"submit\"&gt;Remember&lt;/button&gt;\n  &lt;/form&gt;\n\n  &lt;?php if ($country === \"\") { ?&gt;\n    &lt;p&gt;No country chosen yet.&lt;/p&gt;\n  &lt;?php } else { ?&gt;\n    &lt;p class=\"result\"&gt;Tax rate for &lt;?php echo \"$country: $rates[$country]%\"; ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nChoose UK: the page shows 20%. Close the browser and open the page again: UK is still chosen, because the cookie lasts one day.\n\n\nProgram D: Language preference (cookie)\n\n\nexp03/language.php\n\n&lt;?php\n$welcome = [\n    \"English\" =&gt; \"Welcome!\",\n    \"Malayalam\" =&gt; \"സ്വാഗതം!\",\n    \"Hindi\" =&gt; \"स्वागत है!\",\n    \"Tamil\" =&gt; \"வரவேற்கிறோம்!\",\n];\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    $choice = $_POST[\"language\"] ?? \"\";\n\n    if (array_key_exists($choice, $welcome)) {\n        setcookie(\"language\", $choice, [\n            \"expires\" =&gt; time() + 86400,\n            \"httponly\" =&gt; true,\n            \"samesite\" =&gt; \"Lax\",\n        ]);\n    }\n\n    header(\"Location: language.php\");\n    exit;\n}\n\n$language = $_COOKIE[\"language\"] ?? \"English\";\nif (!array_key_exists($language, $welcome)) {\n    $language = \"English\";\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Language Preference&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"../style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;&lt;?php echo $welcome[$language]; ?&gt;&lt;/h1&gt;\n\n  &lt;form method=\"post\"&gt;\n    &lt;?php foreach ($welcome as $name =&gt; $text) { ?&gt;\n      &lt;button name=\"language\" value=\"&lt;?php echo $name; ?&gt;\"&gt;&lt;?php echo $name; ?&gt;&lt;/button&gt;\n    &lt;?php } ?&gt;\n  &lt;/form&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nChoose Malayalam: the welcome changes and stays after closing the browser.\n\n\n\nSample UI\nLayout: Program A shows a message and one button. Program B shows a row of buttons, with the background colour as the output. Program C shows a dropdown and a result box. Program D shows a heading and a row of buttons.\n\n\n\nProgram A after five visits\n\n\n\n\n\nProgram B with Blue chosen\n\n\n\n\n\nProgram C with UK chosen\n\n\n\n\n\nProgram D with Malayalam chosen\n\n\n\nPaste your own screenshots here, including one of the cookie in the developer tools.\n\n\n\nResult\nSession and cookie management was implemented in PHP. The session kept its data between requests, and the cookies kept the preferences after the browser was closed.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#legacy-manual-notes",
+    "href": "experiments/exp03-sessions-cookies.html#legacy-manual-notes",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Legacy manual notes",
+    "text": "Legacy manual notes\nThese programs are Experiments 12 to 15 of the printed manual. Experiment 11 is Demo 3 in Module 4, and Experiment 16 is a task below.\n\n\n\n\n\n\nWarning⚠️ What differs from the printed manual\n\n\n\n\nThe Reset button is broken on many servers. The manual calls header() below the HTML. With PHP’s default settings that gives Cannot modify header information - headers already sent. It appears to work in XAMPP, which holds back the first 4096 bytes. Here the reset is handled before any output.\nNo exit after the redirect in the two cookie programs, so the whole page still runs.\nThe language cookie is trusted. Setting it to French gives Undefined array key “French”. Here unknown values fall back to English.\nThe theme colour goes straight into the page, so a visitor can add their own HTML. Here only names from the list are accepted.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#practice-tasks",
+    "href": "experiments/exp03-sessions-cookies.html#practice-tasks",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Practice tasks",
+    "text": "Practice tasks\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nStored preferences. Save a font size (small, medium, large) and a language in cookies, and use both on the page.\nFix the inventory. Change Program E of Experiment 2 so that the stock is kept in $_SESSION. Add a “Restock” button.\nLast visit. Show “You were last here on …” using a cookie that lasts 30 days.\nForget me. Add a button to Program C that deletes the cookie.\n\n\n\n\n\n\n\n\n\nNoteHints\n\n\n\n\n\n\nUse two cookies, each checked against its own list. Put the size in &lt;body style=\"font-size: ...\"&gt;.\n$_SESSION[\"stock\"] ??= [\"Rice\" =&gt; 10, ...]; fills the stock on the first visit only.\nRead the old value into a variable before calling setcookie with the new one. Escape it when printing.\nDelete a cookie by setting it again with a time in the past: \"expires\" =&gt; time() - 3600.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#viva-questions",
+    "href": "experiments/exp03-sessions-cookies.html#viva-questions",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Viva questions",
+    "text": "Viva questions\n\nWhat does “HTTP is stateless” mean?\nWhere is $_SESSION data kept, and what does the browser hold?\nWhy must setcookie come before the HTML?\nWhy redirect after a POST?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nEach request is independent; the server does not connect it with earlier ones.\nOn the server. The browser holds only the session ID, in a cookie.\nCookies travel in the headers, which are sent before the body.\nSo that Refresh repeats a harmless GET and does not send the form again.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-sessions-cookies.html#next",
+    "href": "experiments/exp03-sessions-cookies.html#next",
+    "title": "Experiment 3: Sessions and cookies",
+    "section": "Next",
+    "text": "Next\nModule 5 stores data that outlives the visitor’s session.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Sessions and cookies"
+    ]
+  },
+  {
+    "objectID": "experiments/index.html",
+    "href": "experiments/index.html",
+    "title": "Experiments",
+    "section": "",
+    "text": "Work through them in order. Each one uses what the earlier ones taught. New experiments appear here as the semester goes on.\n\n\n\n\n\n\n\n\n\n\nExperiment\n\n\n\nWhat you build\n\n\n\n\n\n\n\n\nExperiment 1: Control structures and forms\n\n\nA calculator, an Armstrong number check, an electricity bill, a temperature status and a ticket price. (CO1, M1.01)\n\n\n\n\n\n\nExperiment 2: Arrays and data processing\n\n\nA price list, a name search, a result lookup form, a sales report and an inventory. (CO1, M1.02 and M1.03)\n\n\n\n\n\n\nExperiment 3: Sessions and cookies\n\n\nA refresh counter, a theme selector, and saved tax and language preferences. (CO2, M2.01)\n\n\n\n\n\n\nExperiment 4: File handling\n\n\nStore a form in users.txt, show it as a table, and count the contents of a text file. (CO2, M2.02)\n\n\n\n\n\n\nNo matching items\n Back to top",
+    "crumbs": [
+      "Experiments",
+      "All experiments"
+    ]
+  },
+  {
+    "objectID": "modules/01-how-php-works.html",
+    "href": "modules/01-how-php-works.html",
+    "title": "Module 1: How a PHP page works",
+    "section": "",
+    "text": "A web server is a program that waits for a browser to ask for a page. The browser’s message is called a request. What comes back is the response.\nFor a plain HTML file, the server sends the file as it is. For a .php file, the server first runs the PHP code inside it and sends whatever that code printed.\n\n\n\n\n\nsequenceDiagram\n    participant B as Browser\n    participant S as Web server (Apache)\n    participant P as PHP\n    B-&gt;&gt;S: Request: hello.php\n    S-&gt;&gt;P: Run this file\n    P--&gt;&gt;S: HTML text\n    S--&gt;&gt;B: Response: HTML text\n    Note over B: Draws the page\n\n\n\n\n\n\nTwo results of this matter in every experiment:\n\nThe browser never sees PHP code. Choose View source on a PHP page and you find only HTML.\nPHP forgets everything after each response. The next request starts the file from the first line, with empty variables. Module 4 shows how to remember things.\n\n\n\n\n\n\n\nTip🧠 Analogy: a restaurant kitchen\n\n\n\nYou (the browser) give an order to the waiter (the web server). The kitchen (PHP) cooks it, and the waiter brings a finished plate (HTML). You never see the recipe. The analogy stops there: a real cook remembers you next time, and PHP does not.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How a PHP page works"
+    ]
+  },
+  {
+    "objectID": "modules/01-how-php-works.html#the-request-and-the-response",
+    "href": "modules/01-how-php-works.html#the-request-and-the-response",
+    "title": "Module 1: How a PHP page works",
+    "section": "",
+    "text": "A web server is a program that waits for a browser to ask for a page. The browser’s message is called a request. What comes back is the response.\nFor a plain HTML file, the server sends the file as it is. For a .php file, the server first runs the PHP code inside it and sends whatever that code printed.\n\n\n\n\n\nsequenceDiagram\n    participant B as Browser\n    participant S as Web server (Apache)\n    participant P as PHP\n    B-&gt;&gt;S: Request: hello.php\n    S-&gt;&gt;P: Run this file\n    P--&gt;&gt;S: HTML text\n    S--&gt;&gt;B: Response: HTML text\n    Note over B: Draws the page\n\n\n\n\n\n\nTwo results of this matter in every experiment:\n\nThe browser never sees PHP code. Choose View source on a PHP page and you find only HTML.\nPHP forgets everything after each response. The next request starts the file from the first line, with empty variables. Module 4 shows how to remember things.\n\n\n\n\n\n\n\nTip🧠 Analogy: a restaurant kitchen\n\n\n\nYou (the browser) give an order to the waiter (the web server). The kitchen (PHP) cooks it, and the waiter brings a finished plate (HTML). You never see the recipe. The analogy stops there: a real cook remembers you next time, and PHP does not.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How a PHP page works"
+    ]
+  },
+  {
+    "objectID": "modules/01-how-php-works.html#set-up-your-computer",
+    "href": "modules/01-how-php-works.html#set-up-your-computer",
+    "title": "Module 1: How a PHP page works",
+    "section": "Set up your computer",
+    "text": "Set up your computer\nYou need a web server, PHP 8.0 or newer, and later MySQL. XAMPP installs all of them together. (WAMP on Windows and LAMP on Linux do the same job.)\n\nInstall XAMPP and open its control panel.\nStart Apache.\nOpen the web folder: C:\\xampp\\htdocs on Windows, /Applications/XAMPP/htdocs on macOS, /opt/lampp/htdocs on Linux.\nInside it, create a folder named wplab. All your work goes there.\n\nA file saved as htdocs/wplab/hello.php opens at http://localhost/wplab/hello.php. localhost means “this computer”.\n\n\n\n\n\n\nWarning⚠️ Do not double-click a PHP file\n\n\n\nDouble-clicking opens the file directly, without the server, so PHP never runs. The address bar must start with http://localhost, not file://.\n\n\n\n\n\n\n\n\nNoteWithout XAMPP: PHP’s own small server\n\n\n\n\n\nIf PHP is installed on its own, open a terminal in your wplab folder and run:\nphp -S localhost:8000\nThen open http://localhost:8000/hello.php. This server is for practice only.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How a PHP page works"
+    ]
+  },
+  {
+    "objectID": "modules/01-how-php-works.html#the-php-you-need-first",
+    "href": "modules/01-how-php-works.html#the-php-you-need-first",
+    "title": "Module 1: How a PHP page works",
+    "section": "The PHP you need first",
+    "text": "The PHP you need first\nPHP code sits between &lt;?php and ?&gt;. Everything outside is sent to the browser unchanged.\n\n\n\n\n\n\n\n\nYou want to\nWrite\nNote\n\n\n\n\nStore a value\n$name = \"Anu\";\nEvery variable starts with $\n\n\nPrint it\necho $name;\nEvery statement ends with ;\n\n\nPut a variable in text\n\"Hello, $name\"\nNeeds double quotes\n\n\nJoin two pieces of text\n\"Total: \" . $total\nA dot joins; + only adds numbers\n\n\nCompare\n$a === $b\nSame value and same type\n\n\nWrite a comment\n// note\nNot run, not sent\n\n\n\n=== and == are different. \"5\" == 5 is true, because PHP converts the text to a number first. \"5\" === 5 is false, because one is text and the other is a number. Use === unless you want the conversion.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How a PHP page works"
+    ]
+  },
+  {
+    "objectID": "modules/01-how-php-works.html#practice-demos",
+    "href": "modules/01-how-php-works.html#practice-demos",
+    "title": "Module 1: How a PHP page works",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: a page that changes\n\n\nhello.php\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Hello&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Hello from PHP&lt;/h1&gt;\n  &lt;p&gt;This page was built at &lt;?php echo date(\"H:i:s\"); ?&gt;.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nRefresh the page a few times. The time changes, because PHP builds the page again for each request. Now choose View source: the echo date(...) line is gone, and only its output is there.\n\n\nDemo 2: a decision\nif runs a block only when its condition is true. else runs when it is not.\n\n\nmarks.php\n\n&lt;?php\n$name = \"Anu\";\n$marks = 72;\n\nif ($marks &gt;= 40) {\n    $status = \"Pass\";\n} else {\n    $status = \"Fail\";\n}\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Marks&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;&lt;?php echo \"$name scored $marks: $status\"; ?&gt;&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\nThe PHP is at the top and the HTML below it uses the finished value. Every program in this portal is arranged this way: work first, page second.\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nChange $marks to 39 and check the output.\nRemove one semicolon and read the error. Which line does PHP name?\nAdd a third result, “Distinction”, for 75 and above.\n\n\n\n\n\n\n\n\n\nNoteSolutions\n\n\n\n\n\n\nThe page shows Anu scored 39: Fail.\nPHP usually names the line after the missing semicolon, because that is where it noticed the problem.\nTest the highest limit first:\n\nif ($marks &gt;= 75) {\n    $status = \"Distinction\";\n} elseif ($marks &gt;= 40) {\n    $status = \"Pass\";\n} else {\n    $status = \"Fail\";\n}",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How a PHP page works"
+    ]
+  },
+  {
+    "objectID": "modules/01-how-php-works.html#next",
+    "href": "modules/01-how-php-works.html#next",
+    "title": "Module 1: How a PHP page works",
+    "section": "Next",
+    "text": "Next\nSo far the values are written in the file. Module 2 gets them from the person using the page.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How a PHP page works"
+    ]
+  },
+  {
+    "objectID": "modules/03-arrays.html",
+    "href": "modules/03-arrays.html",
+    "title": "Module 3: Arrays",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Experiment 1. You need if and for.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Arrays"
+    ]
+  },
+  {
+    "objectID": "modules/03-arrays.html#why-arrays",
+    "href": "modules/03-arrays.html#why-arrays",
+    "title": "Module 3: Arrays",
+    "section": "Why arrays",
+    "text": "Why arrays\nTwelve monthly sales would need twelve variables, and adding them would need a line that names all twelve. An array is one variable that holds many values, so a loop can handle them however many there are.\nEach value has a key, which you use to get it back.\n\n\n\n\n\n\n\n\n\nKind\nKeys\nExample\nRead one value\n\n\n\n\nIndexed\n0, 1, 2, … given by PHP\n[\"Rice\", \"Sugar\"]\n$items[0]\n\n\nAssociative\nNames you choose\n[\"Rice\" =&gt; 10, \"Sugar\" =&gt; 5]\n$stock[\"Rice\"]\n\n\nArray of rows\nEach value is itself an array\n[[\"title\" =&gt; \"PHP Basics\", \"price\" =&gt; 250]]\n$books[0][\"title\"]\n\n\n\n\n\n\n\n\n\nTip🧠 Analogy: lockers and labels\n\n\n\nAn indexed array is a row of numbered lockers starting at 0. An associative array is the same row with a name label on each door.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Arrays"
+    ]
+  },
+  {
+    "objectID": "modules/03-arrays.html#practice-demos",
+    "href": "modules/03-arrays.html#practice-demos",
+    "title": "Module 3: Arrays",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: make, add, read\n\n\narray-basics.php\n\n&lt;?php\n$colours = [\"red\", \"green\"];\n$colours[] = \"blue\";\n\n$ages = [\"Anu\" =&gt; 19, \"Balaji\" =&gt; 20];\n$ages[\"Divya\"] = 18;\n\necho \"&lt;p&gt;First colour: $colours[0]&lt;/p&gt;\";\necho \"&lt;p&gt;Number of colours: \" . count($colours) . \"&lt;/p&gt;\";\n\nforeach ($ages as $name =&gt; $age) {\n    echo \"&lt;p&gt;$name is $age&lt;/p&gt;\";\n}\n\necho \"&lt;pre&gt;\";\nprint_r($ages);\necho \"&lt;/pre&gt;\";\n\n$colours[] = \"blue\" adds at the end. foreach visits every pair in turn, and $name =&gt; $age puts the key and the value in two variables.\n\n\nDemo 2: rows into a table\n\n\nrows.php\n\n&lt;?php\n$books = [\n    [\"title\" =&gt; \"PHP Basics\", \"price\" =&gt; 250],\n    [\"title\" =&gt; \"Learning SQL\", \"price\" =&gt; 320],\n];\n?&gt;\n&lt;table border=\"1\"&gt;\n  &lt;tr&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;\n  &lt;?php foreach ($books as $book) { ?&gt;\n    &lt;tr&gt;\n      &lt;td&gt;&lt;?php echo htmlspecialchars($book[\"title\"]); ?&gt;&lt;/td&gt;\n      &lt;td&gt;&lt;?php echo $book[\"price\"]; ?&gt;&lt;/td&gt;\n    &lt;/tr&gt;\n  &lt;?php } ?&gt;\n&lt;/table&gt;\n\nThe loop opens in one PHP block and closes in another, so the HTML between them repeats once per book. A database gives you rows in exactly this shape, so this pattern returns in Experiment 5.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Arrays"
+    ]
+  },
+  {
+    "objectID": "modules/03-arrays.html#useful-functions",
+    "href": "modules/03-arrays.html#useful-functions",
+    "title": "Module 3: Arrays",
+    "section": "Useful functions",
+    "text": "Useful functions\n\n\n\nFunction\nGives\n\n\n\n\ncount($a)\nNumber of values\n\n\narray_sum($a), max($a), min($a)\nTotal, largest, smallest\n\n\nin_array($value, $a, true)\nWhether a value is present\n\n\narray_key_exists($key, $a)\nWhether a key is present\n\n\narray_search($value, $a)\nThe key of the first match, or false\n\n\narray_keys($a, $value)\nThe keys of all matches\n\n\nunset($a[$key])\nRemoves one pair\n\n\n\n\n\n\n\n\n\nWarning⚠️ Index 0 is not false, but if() thinks it is\n\n\n\narray_search(\"red\", [\"red\", \"green\"]) returns 0, and if (0) is false. So if (array_search(...)) says “not found” for the first item. Compare with !== false.\n\n\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nWhat does $colours[3] give in Demo 1?\nAdd a third book to Demo 2. How many other lines must change?\n\n\n\n\n\n\n\n\n\nNoteSolutions\n\n\n\n\n\n\nA warning, Undefined array key 3. Three colours have the keys 0, 1 and 2.\nNone. The loop handles any number of rows.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Arrays"
+    ]
+  },
+  {
+    "objectID": "modules/03-arrays.html#next",
+    "href": "modules/03-arrays.html#next",
+    "title": "Module 3: Arrays",
+    "section": "Next",
+    "text": "Next\nExperiment 2 uses all three kinds of array.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Arrays"
+    ]
+  },
+  {
+    "objectID": "modules/05-files.html",
+    "href": "modules/05-files.html",
+    "title": "Module 5: Files",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Experiment 3.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 5: Files"
+    ]
+  },
+  {
+    "objectID": "modules/05-files.html#why-files",
+    "href": "modules/05-files.html#why-files",
+    "title": "Module 5: Files",
+    "section": "Why files",
+    "text": "Why files\nA session ends, and it belongs to one visitor. A file stays on the server and every visitor’s request can use it. That makes it the simplest way to store data permanently.\nWorking with a file has three steps: open, use, close.\n\n\n\nMode in fopen\nReads\nWrites\nIf the file exists\n\n\n\n\n\"r\"\nyes\nno\nStarts at the beginning\n\n\n\"w\"\nno\nyes\nErases it first\n\n\n\"a\"\nno\nyes\nAdds at the end\n\n\n\nFor small jobs PHP has shortcuts that do all three steps:\n\n\n\nFunction\nDoes\n\n\n\n\nfile_get_contents($path)\nReads the whole file into one text\n\n\nfile($path)\nReads it into an array, one line per value\n\n\nfile_put_contents($path, $text)\nWrites, erasing what was there\n\n\nfile_put_contents($path, $text, FILE_APPEND)\nAdds at the end\n\n\n\n__DIR__ is the folder of the current script. Writing __DIR__ . \"/data/users.txt\" finds the file wherever the page was called from.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 5: Files"
+    ]
+  },
+  {
+    "objectID": "modules/05-files.html#practice-demos",
+    "href": "modules/05-files.html#practice-demos",
+    "title": "Module 5: Files",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: a visit log\n\n\nvisit-log.php\n\n&lt;?php\n$file = __DIR__ . \"/data/visits.txt\";\n\nif (!is_dir(__DIR__ . \"/data\")) {\n    mkdir(__DIR__ . \"/data\");\n}\n\nfile_put_contents($file, date(\"Y-m-d H:i:s\") . \"\\n\", FILE_APPEND | LOCK_EX);\n\n$visits = file($file, FILE_IGNORE_NEW_LINES);\necho \"&lt;p&gt;Visits so far: \" . count($visits) . \"&lt;/p&gt;\";\necho \"&lt;p&gt;Latest: \" . end($visits) . \"&lt;/p&gt;\";\n\nTwo people may load the page at the same moment. LOCK_EX makes the second writer wait for the first, so their lines do not mix. \"\\n\" ends the line.\n\n\nDemo 2: a file that is not there\n\n\nmissing-file.php\n\n&lt;?php\n$file = __DIR__ . \"/not-here.txt\";\n\nif (file_exists($file)) {\n    echo file_get_contents($file);\n} else {\n    echo \"The file does not exist yet.\";\n}\n\nDelete the if and keep only file_get_contents. PHP then prints a warning that shows visitors the folder names on your server.\n\n\nDemo 3: a value that contains a comma\nOne line per person, with commas between the values, is a format called CSV (comma-separated values). What if a name contains a comma?\n\n\ncsv-line.php\n\n&lt;?php\n$row = [\"Anu, K\", \"anu@example.com\", \"19\"];\n\n$file = fopen(\"php://memory\", \"w+\");\nfputcsv($file, $row, escape: \"\");\nrewind($file);\necho \"&lt;p&gt;Stored line: \" . htmlspecialchars(fgets($file)) . \"&lt;/p&gt;\";\n\nrewind($file);\n$back = fgetcsv($file, escape: \"\");\necho \"&lt;p&gt;Name read back: \" . htmlspecialchars($back[0]) . \"&lt;/p&gt;\";\n\nThe stored line is \"Anu, K\",anu@example.com,19. fputcsv added the quotes, and fgetcsv used them to rebuild the name correctly. php://memory is a temporary file for testing.\n\n\n\n\n\n\nImportant🔓 New syntax: escape: “”\n\n\n\nescape: \"\" gives a value to the parameter called escape, skipping the ones before it. This is a named argument (PHP 8.0 and newer). It turns off an old backslash rule that can damage data; PHP 8.4 and newer warn when it is left out.\n\n\n\n\n\n\n\n\nNote✏️ Tasks\n\n\n\n\nIn Demo 1, remove FILE_APPEND | and refresh three times. What is the count?\nWhich mode should a “clear the log” page use?\n\n\n\n\n\n\n\n\n\nNoteSolutions\n\n\n\n\n\n\nAlways 1, because each visit erases the file first.\n\"w\", which empties the file.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 5: Files"
+    ]
+  },
+  {
+    "objectID": "modules/05-files.html#next",
+    "href": "modules/05-files.html#next",
+    "title": "Module 5: Files",
+    "section": "Next",
+    "text": "Next\nExperiment 4 stores a form in users.txt and shows it as a table.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 5: Files"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html",
+    "href": "reference/co-mapping.html",
+    "title": "Course outcomes and experiments",
+    "section": "",
+    "text": "CO\nOn completion, the student will be able to\nHours\nLevel\n\n\n\n\nCO1\nImplement dynamic web pages using PHP\n17\nApplying\n\n\nCO2\nDevelop web applications in PHP using cookie, session, file and database\n18\nApplying\n\n\nCO3\nMake use of a PHP framework in developing web applications\n11\nApplying\n\n\nCO4\nDesign and develop a complete database-driven multi-tiered web application\n10\nApplying\n\n\n\nLab exams\n4",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#course-outcomes",
+    "href": "reference/co-mapping.html#course-outcomes",
+    "title": "Course outcomes and experiments",
+    "section": "",
+    "text": "CO\nOn completion, the student will be able to\nHours\nLevel\n\n\n\n\nCO1\nImplement dynamic web pages using PHP\n17\nApplying\n\n\nCO2\nDevelop web applications in PHP using cookie, session, file and database\n18\nApplying\n\n\nCO3\nMake use of a PHP framework in developing web applications\n11\nApplying\n\n\nCO4\nDesign and develop a complete database-driven multi-tiered web application\n10\nApplying\n\n\n\nLab exams\n4",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#experiment-by-outcome",
+    "href": "reference/co-mapping.html#experiment-by-outcome",
+    "title": "Course outcomes and experiments",
+    "section": "Experiment by outcome",
+    "text": "Experiment by outcome\n● main coverage, ○ practised again.\n\n\n\nExperiment\nCO1\nCO2\nCO3\nCO4\nHours\n\n\n\n\n1. Control structures and forms\n●\n\n\n\n8\n\n\n2. Arrays and data processing\n●\n\n\n\n9\n\n\n3. Sessions and cookies\n○\n●\n\n\n4\n\n\n4. File handling\n○\n●\n\n\n4\n\n\n5. Banking system: insert and display\n○\n●\n\n○\n5\n\n\n6. Student management system\n○\n●\n\n○\n5\n\n\nLab Exam I\n\n\n\n\n2\n\n\n7. Web application with a framework\n\n○\n●\n\n11\n\n\n8. Open-ended project\n○\n○\n\n●\n10\n\n\nLab Exam II\n\n\n\n\n2\n\n\nTotal\n\n\n\n\n60",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#syllabus-item-to-page",
+    "href": "reference/co-mapping.html#syllabus-item-to-page",
+    "title": "Course outcomes and experiments",
+    "section": "Syllabus item to page",
+    "text": "Syllabus item to page\nThe last column gives the experiment number in the printed manual.\n\n\n\nSyllabus item\nHours\nConcept module\nExperiment\nPrinted manual\n\n\n\n\nM1.01 Control structures\n8\n1, 2\n1\n1 to 6\n\n\nM1.02 Arrays\n4\n3\n2, Programs A, B, D, E\n7 to 10\n\n\nM1.03 Data retrieval form\n5\n2, 3\n2, Programs B, C\n8\n\n\nM2.01 Session and cookie\n4\n4\n3\n11 to 16\n\n\nM2.02 File handling\n4\n5\n4\n17, 18\n\n\nM2.03 Web-based database administration\n2\n6\n5\n19 (SQL script only)\n\n\nM2.04 Insert, delete and update\n8\n6\n5, 6\n19, 20\n\n\nM3.01 Framework\n11\n7\n7\nnone\n\n\nM4.01 Open-ended\n10\nProject briefs\n8\nnone\n\n\n\nPages without a link are not released yet.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#programme-outcomes",
+    "href": "reference/co-mapping.html#programme-outcomes",
+    "title": "Course outcomes and experiments",
+    "section": "Programme outcomes",
+    "text": "Programme outcomes\n3 = strongly mapped, 2 = moderately, 1 = weakly. Values are from the syllabus.\n\n\n\n\nPO1\nPO2\nPO3\nPO4\nPO5\nPO6\nPO7\n\n\n\n\nCO1\n3\n\n\n3\n\n\n\n\n\nCO2\n3\n\n\n3\n\n\n\n\n\nCO3\n3\n\n\n3\n\n\n\n\n\nCO4\n3\n3\n3\n3\n3\n3\n3",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#what-was-changed-from-the-printed-manual",
+    "href": "reference/co-mapping.html#what-was-changed-from-the-printed-manual",
+    "title": "Course outcomes and experiments",
+    "section": "What was changed from the printed manual",
+    "text": "What was changed from the printed manual\n\nMerged: the manual’s 20 programs are grouped into six experiments, each built around one idea. The table above shows where each one went.\nMoved to practice: ATM withdrawal (5) and stored preferences (16) are tasks. Displaying user information with a session (11) is a demo in Module 4.\nAdded: a data retrieval form, a page that shows the saved users, an insert page for students, and all work for CO3 and CO4.\nCorrected: the aims of manual Experiments 9 and 18, which repeat text from other experiments.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/safe-php.html",
+    "href": "reference/safe-php.html",
+    "title": "Old habits and safe replacements",
+    "section": "",
+    "text": "The printed manual shows the logic of each program clearly, but some of its patterns are unsafe on a real website. This page puts each one beside its replacement.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Old habits and safe replacements"
+    ]
+  },
+  {
+    "objectID": "reference/safe-php.html#values-in-a-query",
+    "href": "reference/safe-php.html#values-in-a-query",
+    "title": "Old habits and safe replacements",
+    "section": "Values in a query",
+    "text": "Values in a query\n\nOldSafeSafe, with PDO\n\n\nmysqli_query($conn, \"INSERT INTO students (roll_no, name) VALUES ($roll_no, '$name')\");\nA name such as D'Souza already breaks this query, because its quote ends the text early. An attacker uses the same gap to write their own SQL.\n\n\n$stmt = mysqli_prepare($conn, \"INSERT INTO students (roll_no, name) VALUES (?, ?)\");\nmysqli_stmt_bind_param($stmt, \"is\", $roll_no, $name);\nmysqli_stmt_execute($stmt);\n\n\nPDO is PHP’s other database tool. It works with several databases, not only MySQL.\n$stmt = $pdo-&gt;prepare(\"INSERT INTO students (roll_no, name) VALUES (?, ?)\");\n$stmt-&gt;execute([$roll_no, $name]);",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Old habits and safe replacements"
+    ]
+  },
+  {
+    "objectID": "reference/safe-php.html#values-in-a-page",
+    "href": "reference/safe-php.html#values-in-a-page",
+    "title": "Old habits and safe replacements",
+    "section": "Values in a page",
+    "text": "Values in a page\n\nOldSafe\n\n\necho $row[\"name\"];\nIf someone saved &lt;script&gt;...&lt;/script&gt; as their name, it runs in the browser of everyone who opens the list.\n\n\necho htmlspecialchars($row[\"name\"]);\nEscape when printing, not when saving. The database should hold what the person really typed.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Old habits and safe replacements"
+    ]
+  },
+  {
+    "objectID": "reference/safe-php.html#database-passwords",
+    "href": "reference/safe-php.html#database-passwords",
+    "title": "Old habits and safe replacements",
+    "section": "Database passwords",
+    "text": "Database passwords\n\nOldSafe\n\n\n$conn = mysqli_connect(\"localhost\", \"root\", \"\", \"bank\");\n\n\n\n\nconfig.example.php\n\n&lt;?php\n// Copy this file to config.php and put your own values there.\n// config.php is listed in .gitignore, so it never reaches GitHub.\nreturn [\n    \"host\" =&gt; \"localhost\",\n    \"user\" =&gt; \"wplab\",\n    \"password\" =&gt; \"your-password\",\n];\n\n\n\ndb.php\n\n&lt;?php\n// Stop with an exception when a query fails, instead of carrying on.\nmysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);\n\nfunction connect(string $database): mysqli\n{\n    $config = require __DIR__ . \"/config.php\";\n\n    $conn = mysqli_connect(\n        $config[\"host\"],\n        $config[\"user\"],\n        $config[\"password\"],\n        $database\n    );\n    mysqli_set_charset($conn, \"utf8mb4\");\n\n    return $conn;\n}\n\nUpload config.example.php, and list config.php in .gitignore. On a real server, also use a MySQL user who can reach only the databases it needs, never root. Module 6 shows how to make one.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Old habits and safe replacements"
+    ]
+  },
+  {
+    "objectID": "reference/safe-php.html#mixed-code",
+    "href": "reference/safe-php.html#mixed-code",
+    "title": "Old habits and safe replacements",
+    "section": "Mixed code",
+    "text": "Mixed code\n\nOldOne file, two partsThree files\n\n\n&lt;html&gt;&lt;body&gt;\n&lt;?php\n$result = mysqli_query($conn, \"SELECT * FROM students\");\nwhile ($row = mysqli_fetch_assoc($result)) {\n    echo \"&lt;p&gt;\" . $row[\"name\"] . \"&lt;/p&gt;\";\n}\n?&gt;\n&lt;/body&gt;&lt;/html&gt;\n\n\n&lt;?php\nrequire __DIR__ . \"/../db.php\";\n$conn = connect(\"college\");\n\n$result = mysqli_query($conn, \"SELECT roll_no, name FROM students\");\n$students = mysqli_fetch_all($result, MYSQLI_ASSOC);\n?&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;body&gt;\n  &lt;?php foreach ($students as $student) { ?&gt;\n    &lt;p&gt;&lt;?php echo htmlspecialchars($student[\"name\"]); ?&gt;&lt;/p&gt;\n  &lt;?php } ?&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\n\n\n\n\n\n\n\n\n\nFile\nContains\nMVC name\n\n\n\n\nstudent_model.php\nFunctions that run the queries\nModel\n\n\nstudents_list.php\nReads the request, calls the model, loads the view\nController\n\n\nstudents_view.php\nThe HTML\nView\n\n\n\nFrameworks such as Laravel arrange every project this way.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Old habits and safe replacements"
+    ]
+  },
+  {
+    "objectID": "reference/safe-php.html#delete-and-update",
+    "href": "reference/safe-php.html#delete-and-update",
+    "title": "Old habits and safe replacements",
+    "section": "Delete and update",
+    "text": "Delete and update\n\nOldSafe\n\n\n&lt;a href=\"delete_student.php?roll_no=&lt;?php echo $row[\"roll_no\"]; ?&gt;\"&gt;Delete&lt;/a&gt;\n\n\n&lt;form method=\"post\" action=\"delete_student.php\"&gt;\n  &lt;input type=\"hidden\" name=\"roll_no\" value=\"&lt;?php echo $row[\"roll_no\"]; ?&gt;\"&gt;\n  &lt;button type=\"submit\"&gt;Delete&lt;/button&gt;\n&lt;/form&gt;\nA real site needs one more step. Another website could contain a hidden form that posts to yours while you are logged in (cross-site request forgery, CSRF). The usual cure is a random token kept in the session and sent with every form. Frameworks add it for you.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Old habits and safe replacements"
+    ]
+  },
+  {
+    "objectID": "reference/safe-php.html#passwords-of-your-users",
+    "href": "reference/safe-php.html#passwords-of-your-users",
+    "title": "Old habits and safe replacements",
+    "section": "Passwords of your users",
+    "text": "Passwords of your users\nNever store a password itself.\n$hash = password_hash($password, PASSWORD_DEFAULT);   // when registering: store $hash\n\nif (password_verify($password, $hash)) {              // when logging in\n    session_regenerate_id(true);\n    $_SESSION[\"user_id\"] = $user_id;\n}\nsession_regenerate_id(true) gives a fresh session ID at login, so an ID seen earlier is useless.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Old habits and safe replacements"
+    ]
+  }
+]
