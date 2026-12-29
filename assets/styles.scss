@@ -1,0 +1,102 @@
+/*-- scss:defaults --*/
+$primary: #1f5f99 !default;
+$navbar-bg: #1b2a41 !default;
+$navbar-fg: #ffffff !default;
+$navbar-hl: #a9d3f7 !default;
+$border-radius: 4px !default;
+
+/*-- scss:rules --*/
+.sidebar-title { display: none; }
+main.content h2 { margin-top: 2.5rem; }
+main.content p, main.content li { max-width: 75ch; }
+main.content :not(pre) > code { white-space: normal !important; overflow-wrap: anywhere !important; }
+
+/* Browser screenshots */
+main.content img.shot {
+  max-width: min(100%, 420px);
+  border: 1px solid var(--bs-border-color, #ccc);
+}
+
+/* Where students stick or paste their own screenshot */
+.screenshot-slot {
+  max-width: 420px;
+  min-height: 160px;
+  padding: 1rem;
+  border: 2px dashed var(--bs-border-color, #aaa);
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+/* ---- fill-in card ---- */
+.lab-card {
+  margin: 1rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--bs-border-color, #ccc);
+  border-top: 4px solid $primary;
+  border-radius: $border-radius;
+}
+.lab-card-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.9rem 1.25rem;
+}
+.lab-card-fields .long { grid-column: 1 / -1; }
+.lab-card label { display: block; font-weight: 600; font-size: 0.9rem; }
+.lab-card input, .lab-card textarea {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--bs-secondary-color, #6c757d);
+  border-radius: $border-radius;
+}
+.lab-card input::placeholder, .lab-card textarea::placeholder { color: inherit; opacity: 0.6; }
+.lab-card input:focus-visible, .lab-card textarea:focus-visible, .lab-card button:focus-visible {
+  outline: 3px solid $link-color;
+  outline-offset: 1px;
+}
+.lab-card-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.lab-card-status { min-height: 1.5em; margin: 0.7rem 0 0; font-size: 0.9rem; }
+
+.lab-identity table { width: auto; min-width: min(100%, 26rem); }
+.lab-identity thead { display: none; }
+.lab-identity td:first-child { font-weight: 600; white-space: nowrap; padding-right: 1.5rem; }
+.lab-identity td p { margin: 0; }
+.lab-long { display: block; white-space: pre-wrap; min-height: 3em; }
+
+/* Wide tables scroll inside the page on a phone. */
+@media screen and (max-width: 767px) {
+  main.content table { display: block; overflow-x: auto; }
+}
+
+/* ---- paper ---- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-size: 10.5pt; }
+  #quarto-header, #quarto-sidebar, #quarto-margin-sidebar, .nav-page, .page-navigation,
+  .nav-footer, .footer, #quarto-back-to-top, .quarto-color-scheme-toggle,
+  .code-copy-button, .lab-card, .anchorjs-link { display: none !important; }
+  #quarto-content, .page-columns { display: block !important; }
+  main.content { width: 100% !important; max-width: none !important; margin: 0 !important; }
+  main.content p, main.content li { max-width: none; }
+  pre, pre code, div.sourceCode {
+    white-space: pre-wrap !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere;
+    font-size: 8.5pt;
+  }
+  h2, h3, h4, .code-with-filename-file { break-after: avoid; }
+  figure, .screenshot-slot, tr { break-inside: avoid; }
+  main.content img.shot { max-width: 85mm; }
+  .lab-identity td { border: 1px solid #555; min-width: 45mm; height: 1.9em; }
+  .lab-identity td:last-child { min-width: 100mm; }
+
+  /* Room to write by hand on the blank record */
+  .lab-long:empty { min-height: 25mm; }
+  .lab-long[data-field="procedure"]:empty { min-height: 90mm; }
+
+  /* "Print record" prints the record section and nothing else. */
+  body.print-lab-record main.content > *:not(#lab-record) { display: none !important; }
+  body.print-lab-record #lab-record > h2 { margin-top: 0; }
+}

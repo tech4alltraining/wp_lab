@@ -1,0 +1,168 @@
+---
+title: "Old habits and safe replacements"
+description: "Insecure patterns in the printed lab manual and in many tutorials, with what to write instead."
+---
+
+The printed manual shows the logic of each program clearly, but some of its patterns are unsafe on a real website. This page puts each one beside its replacement.
+
+| Old pattern | Danger | Write instead |
+|---|---|---|
+| Values joined into SQL | SQL injection | Prepared statement |
+| `echo` of input or database rows | XSS | `htmlspecialchars()` |
+| User name and password in the program | The password is published with the code | `config.php`, kept out of GitHub |
+| PHP, HTML and SQL mixed | Hard to read, test and change | Work first, page second |
+| Delete by link | A visit to the link deletes the record | POST form |
+
+## Values in a query
+
+::: {.panel-tabset}
+### Old
+
+```php
+mysqli_query($conn, "INSERT INTO students (roll_no, name) VALUES ($roll_no, '$name')");
+```
+
+A name such as `D'Souza` already breaks this query, because its quote ends the text early. An attacker uses the same gap to write their own SQL.
+
+### Safe
+
+```php
+$stmt = mysqli_prepare($conn, "INSERT INTO students (roll_no, name) VALUES (?, ?)");
+mysqli_stmt_bind_param($stmt, "is", $roll_no, $name);
+mysqli_stmt_execute($stmt);
+```
+
+### Safe, with PDO
+
+PDO is PHP's other database tool. It works with several databases, not only MySQL.
+
+```php
+$stmt = $pdo->prepare("INSERT INTO students (roll_no, name) VALUES (?, ?)");
+$stmt->execute([$roll_no, $name]);
+```
+:::
+
+## Values in a page
+
+::: {.panel-tabset}
+### Old
+
+```php
+echo $row["name"];
+```
+
+If someone saved `<script>...</script>` as their name, it runs in the browser of everyone who opens the list.
+
+### Safe
+
+```php
+echo htmlspecialchars($row["name"]);
+```
+
+Escape when **printing**, not when saving. The database should hold what the person really typed.
+:::
+
+## Database passwords
+
+::: {.panel-tabset}
+### Old
+
+```php
+$conn = mysqli_connect("localhost", "root", "", "bank");
+```
+
+### Safe
+
+```{.php filename="config.example.php"}
+{{< include ../code/config.example.php >}}
+```
+
+```{.php filename="db.php"}
+{{< include ../code/db.php >}}
+```
+
+Upload `config.example.php`, and list `config.php` in `.gitignore`. On a real server, also use a MySQL user who can reach only the databases it needs, never `root`. [Module 6](../modules/06-databases.qmd) shows how to make one.
+:::
+
+## Mixed code
+
+::: {.panel-tabset}
+### Old
+
+```php
+<html><body>
+<?php
+$result = mysqli_query($conn, "SELECT * FROM students");
+while ($row = mysqli_fetch_assoc($result)) {
+    echo "<p>" . $row["name"] . "</p>";
+}
+?>
+</body></html>
+```
+
+### One file, two parts
+
+```php
+<?php
+require __DIR__ . "/../db.php";
+$conn = connect("college");
+
+$result = mysqli_query($conn, "SELECT roll_no, name FROM students");
+$students = mysqli_fetch_all($result, MYSQLI_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<body>
+  <?php foreach ($students as $student) { ?>
+    <p><?php echo htmlspecialchars($student["name"]); ?></p>
+  <?php } ?>
+</body>
+</html>
+```
+
+### Three files
+
+| File | Contains | MVC name |
+|---|---|---|
+| `student_model.php` | Functions that run the queries | Model |
+| `students_list.php` | Reads the request, calls the model, loads the view | Controller |
+| `students_view.php` | The HTML | View |
+
+Frameworks such as Laravel arrange every project this way.
+:::
+
+## Delete and update
+
+::: {.panel-tabset}
+### Old
+
+```php
+<a href="delete_student.php?roll_no=<?php echo $row["roll_no"]; ?>">Delete</a>
+```
+
+### Safe
+
+```php
+<form method="post" action="delete_student.php">
+  <input type="hidden" name="roll_no" value="<?php echo $row["roll_no"]; ?>">
+  <button type="submit">Delete</button>
+</form>
+```
+
+A real site needs one more step. Another website could contain a hidden form that posts to yours while you are logged in (**cross-site request forgery**, CSRF). The usual cure is a random token kept in the session and sent with every form. Frameworks add it for you.
+:::
+
+## Passwords of your users
+
+Never store a password itself.
+
+```php
+$hash = password_hash($password, PASSWORD_DEFAULT);   // when registering: store $hash
+
+if (password_verify($password, $hash)) {              // when logging in
+    session_regenerate_id(true);
+    $_SESSION["user_id"] = $user_id;
+}
+```
+
+`session_regenerate_id(true)` gives a fresh session ID at login, so an ID seen earlier is useless.

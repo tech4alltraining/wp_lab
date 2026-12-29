@@ -1,0 +1,98 @@
+project:
+  type: website
+  output-dir: _site
+  # Files starting with _ or . are never rendered; code/ and README.md are not pages.
+  render:
+    - "*.qmd"
+    - "modules/*.qmd"
+    - "experiments/*.qmd"
+    - "templates/*.qmd"
+    - "reference/*.qmd"
+
+# Pages with executable cells re-run only when their source changes.
+# The portal has none yet (PHP runs on a web server, not in Quarto), so no
+# _freeze/ folder appears until you add one. Commit that folder if it does.
+execute:
+  freeze: auto
+
+website:
+  title: "Web Programming Lab"
+  description: "Lab portal for course 4137, Semester 4"
+  site-url: https://tech4alltraining.github.io/wp_lab/
+  repo-url: https://github.com/tech4alltraining/wp_lab
+
+  # A page with `draft: true` is not published: no content, no menu entry,
+  # no search result. Delete that line to release the page.
+  draft-mode: gone
+
+  search:
+    location: navbar
+    type: overlay
+  # Off, because the automatic Next button also leads to unreleased (blank) pages.
+  # The "Next" link written at the end of each page turns into plain text instead.
+  page-navigation: false
+  back-to-top-navigation: true
+
+  navbar:
+    title: "Web Programming Lab 4137"
+    left:
+      - href: experiments/index.qmd
+        text: Experiments
+      - href: templates/worksheet.qmd
+        text: Lab record
+      - href: reference/cheatsheet.qmd
+        text: Cheat sheet
+      - href: reference/co-mapping.qmd
+        text: CO map
+
+  sidebar:
+    style: docked
+    collapse-level: 2
+    contents:
+      - href: index.qmd
+        text: Start here
+      - section: "Concept modules"
+        contents:
+          - modules/01-how-php-works.qmd
+          - modules/02-forms-validation.qmd
+          - modules/03-arrays.qmd
+          - modules/04-cookies-sessions.qmd
+          - modules/05-files.qmd
+          - modules/06-databases.qmd
+          - modules/07-mvc-frameworks.qmd
+      - section: "Experiments"
+        contents:
+          - href: experiments/index.qmd
+            text: All experiments
+          - experiments/exp01-control-structures.qmd
+          - experiments/exp02-arrays.qmd
+          - experiments/exp03-sessions-cookies.qmd
+          - experiments/exp04-files.qmd
+          - experiments/exp05-database-insert.qmd
+          - experiments/exp06-crud.qmd
+          - experiments/exp07-frameworks.qmd
+          - experiments/exp08-open-ended.qmd
+      - section: "Reference"
+        contents:
+          - reference/cheatsheet.qmd
+          - reference/safe-php.qmd
+          - reference/co-mapping.qmd
+          - reference/project-briefs.qmd
+          - templates/worksheet.qmd
+
+  page-footer:
+    left: "Web Programming Lab, course code 4137"
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/styles.scss]
+      dark: [darkly, assets/dark.scss, assets/styles.scss]
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-overflow: scroll
+    highlight-style: github
+    lang: en
+    include-after-body:
+      - text: '<script src="/assets/lab-record.js" defer></script>'

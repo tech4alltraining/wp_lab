@@ -1,0 +1,101 @@
+---
+title: "Module 4: Cookies and sessions"
+description: "How a site remembers you, when PHP forgets everything after each page."
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 2](../experiments/exp02-arrays.qmd).
+:::
+
+## The problem
+
+HTTP, the language browsers and servers speak, is **stateless**: each request stands alone, and the server does not know that two requests came from the same person. A shopping cart would be empty on every page.
+
+Both solutions give the browser something to bring back next time.
+
+- A **cookie** is a small piece of text that the server asks the browser to keep. The browser sends it back with every request to that site.
+- A **session** keeps the data in a file **on the server**. The browser holds only a cookie with a long random number, the **session ID**, that says which file is theirs.
+
+```{mermaid}
+sequenceDiagram
+    participant B as Browser
+    participant S as Server
+    B->>S: First request (no cookie)
+    S-->>B: Page + "keep PHPSESSID=k3v9..."
+    Note over S: Stores count = 1 under k3v9...
+    B->>S: Next request + PHPSESSID=k3v9...
+    Note over S: Finds count = 1, makes it 2
+    S-->>B: Page showing 2
+```
+
+::: {.callout-tip title="🧠 Analogy: a note and a token"}
+A cookie is a note you carry yourself; you can read it and change it. A session is a cloakroom: you carry a numbered token and the coat stays behind the counter. The token is still valuable, because whoever holds it gets the coat.
+:::
+
+| | Cookie | Session |
+|---|---|---|
+| Data is kept | In the browser | On the server |
+| The visitor can change it | **Yes** | No |
+| Lasts until | The time you set | Usually until the browser closes |
+| Good for | Language, theme | Login, cart, anything private |
+| Start with | `setcookie(...)` | `session_start()` |
+| Read with | `$_COOKIE["name"]` | `$_SESSION["name"]` |
+
+## Practice demos
+
+### Demo 1: your first cookie
+
+```{.php filename="first-cookie.php"}
+{{< include ../code/demos/first-cookie.php >}}
+```
+
+The first visit says "First visit", even though `setcookie` ran one line earlier. **`$_COOKIE` holds what the browser sent with this request**, and the browser received the new cookie only in the response.
+
+To see it: open the developer tools (F12), then *Application* (Chrome) or *Storage* (Firefox), then *Cookies*.
+
+### Demo 2: a session
+
+```{.php filename="session-start.php"}
+{{< include ../code/demos/session-start.php >}}
+```
+
+Refresh: the arrival time stays and the current time moves. Open the page in a private window and you are a new visitor with a new session.
+
+### Demo 3: carry data to another page
+
+```{.php filename="profile-form.php"}
+{{< include ../code/demos/profile-form.php >}}
+```
+
+```{.php filename="profile-show.php"}
+{{< include ../code/demos/profile-show.php >}}
+```
+
+`header("Location: ...")` tells the browser to open another page. This is a **redirect**. Always write `exit` after it, because PHP otherwise runs the rest of the file.
+
+::: {.callout-warning title="⚠️ Headers already sent"}
+A response has two parts: **headers** (information about the page, including cookies and redirects) and then the **body** (the HTML). Once any body text has gone out, headers cannot be added. So `session_start()`, `setcookie()` and `header()` must come **before any HTML, `echo`, blank line or space**, even one before `<?php`.
+:::
+
+::: {.callout-note title="✏️ Tasks"}
+1. Put `<p>Hello</p>` above `<?php` in Demo 1. Does the cookie still work?
+2. Write `profile-clear.php`, which forgets the details and returns to the form.
+:::
+
+::: {.callout-note collapse="true" title="Solutions"}
+1. With PHP's own server you get *Cannot modify header information - headers already sent*. XAMPP usually hides the mistake, because it is set to collect the first 4096 bytes before sending them. The page then fails on another server.
+2. 
+
+```php
+<?php
+session_start();
+$_SESSION = [];
+session_destroy();
+header("Location: profile-form.php");
+exit;
+```
+:::
+
+## Next
+
+[Experiment 3](../experiments/exp03-sessions-cookies.qmd) builds a counter, a theme and two saved preferences.

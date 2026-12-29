@@ -1,0 +1,60 @@
+---
+title: "Blank lab record"
+description: "A record sheet for any program: fill it in here and print it, or print it empty and write by hand."
+toc: false
+---
+
+Use this page for a program that has no experiment page of its own, such as a practice task or your open-ended project. To write by hand, press **Print or save as PDF** while the boxes are empty.
+
+## Lab Record {#lab-record}
+
+::: {.lab-card}
+What you type is copied into the record below and saved in this browser only. **On a shared lab computer, download or print your record, then press Clear.**
+
+| Detail                 | Suggested value |
+|------------------------|-----------------|
+| Exp No                 |                 |
+| Title                  |                 |
+| Project / app name     |                 |
+| Local server / stack   |                 |
+| PHP and MySQL version  |                 |
+| Database name          |                 |
+| Primary table(s)       |                 |
+| Entry point            |                 |
+| Script names           |                 |
+| Student name           |                 |
+| Roll number            |                 |
+| Execution date         |                 |
+| Aim                    |                 |
+| Procedure              |                 |
+| Sample UI notes        |                 |
+| Result                 |                 |
+:::
+
+::: {.lab-identity}
+|         |     |
+|---------|-----|
+| Exp No  |     |
+| Date    |     |
+| Title   |     |
+:::
+
+### Aim
+
+[]{.lab-long data-field="aim"}
+
+### Procedure
+
+[]{.lab-long data-field="procedure"}
+
+### Sample UI
+
+[]{.lab-long data-field="sample-ui-notes"}
+
+::: {.screenshot-slot}
+Paste your screenshot here, or sketch the form and the output table.
+:::
+
+### Result
+
+[]{.lab-long data-field="result"}

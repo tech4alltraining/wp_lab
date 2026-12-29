@@ -1,0 +1,152 @@
+---
+title: "Module 6: Databases from PHP"
+description: "Why a database replaces users.txt, and how a query travels safely from PHP to MySQL."
+draft: true
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 4](../experiments/exp04-files.qmd). You also need basic SQL from Semester 3.
+:::
+
+## Why not keep using files
+
+To change one line of `users.txt`, PHP must read the whole file, find the line, and write everything back. A **database** such as MySQL does this with one sentence, refuses wrong data (`balance` must be a number), and handles many visitors at once.
+
+| In `users.txt` | In MySQL |
+|---|---|
+| The file | A **table** |
+| One line | A **row** |
+| One value in the line | A **column** |
+| Finding a line by reading them all | `WHERE account_no = 101` |
+
+## Set up MySQL
+
+XAMPP includes MySQL (in a version called MariaDB, which works the same way here) and **phpMyAdmin**, a web page for managing it.
+
+1. In the XAMPP control panel, start **Apache** and **MySQL**.
+2. Open `http://localhost/phpmyadmin`.
+3. Open the **SQL** tab, paste the script below and press **Go**. It creates a database with one table and three rows.
+
+```{.sql filename="practice.sql"}
+{{< include ../code/demos/practice.sql >}}
+```
+
+Click `practice`, then `books`, to see the rows. Everything you can do with the buttons, phpMyAdmin does by running SQL, and it shows you that SQL.
+
+### A user for your programs
+
+XAMPP comes with a user named `root`, who has no password and may do anything. A program should have its own user, who can reach only the databases it needs. Choose a password, put it in the first line, and run this in the SQL tab:
+
+```{.sql filename="create-user.sql"}
+{{< include ../code/create-user.sql >}}
+```
+
+`bank` and `college` are the databases of the next two experiments. Permission can be given before they exist.
+
+## Connect from PHP
+
+The connection needs a user name and password. If they are inside a program, they are published with it. So they get a file of their own. Save this in `wplab` as **`config.php`**, with your password:
+
+```{.php filename="wplab/config.example.php"}
+{{< include ../code/config.example.php >}}
+```
+
+The second file, `db.php`, reads those values and connects. Every page that needs the database uses it.
+
+```{.php filename="wplab/db.php"}
+{{< include ../code/db.php >}}
+```
+
+::: {.callout-important title="🔓 New syntax: your own function"}
+`function connect(string $database): mysqli` defines a **function**: a named piece of code that you run by writing its name. It takes one value, the database name as text, and `return` hands back the open connection. So `$conn = connect("bank");` connects to `bank`.
+
+`require` runs another PHP file at that point, and stops the page if the file is missing.
+:::
+
+## The path of a query
+
+```{mermaid}
+sequenceDiagram
+    participant B as Browser
+    participant P as PHP
+    participant D as MySQL
+    B->>P: GET book-search.php?title=PHP Basics
+    P->>D: SELECT ... WHERE title = ?
+    P->>D: The value, sent separately
+    D-->>P: The matching rows
+    P-->>B: HTML
+```
+
+## Practice demos
+
+### Demo 1: rows into a table
+
+Save this and the next demo in the folder `wplab/demos`.
+
+```{.php filename="demos/books.php"}
+{{< include ../code/demos/books.php >}}
+```
+
+`mysqli_query` runs the query. `mysqli_fetch_all` with `MYSQLI_ASSOC` gives an array of rows, with the column names as keys. From there the page is the same as Demo 2 in [Module 3](03-arrays.qmd).
+
+**Now change it:** add a book in phpMyAdmin and refresh the page. You did not touch the PHP.
+
+### Demo 2: a query with a value
+
+```{.php filename="demos/book-search.php"}
+{{< include ../code/demos/book-search.php >}}
+```
+
+A query that contains a value from the visitor takes four steps:
+
+| Step | Function | Does |
+|---|---|---|
+| 1. Prepare | `mysqli_prepare` | Sends the SQL, with `?` in place of each value |
+| 2. Bind | `mysqli_stmt_bind_param` | Says which variable goes in each `?`, and its type |
+| 3. Execute | `mysqli_stmt_execute` | Sends the values and runs the query |
+| 4. Fetch | `mysqli_stmt_get_result`, `mysqli_fetch_assoc` | Gets the result, then one row (`null` if there is none) |
+
+The types are letters, one for each `?`: `i` whole number, `d` decimal, `s` text.
+
+## Why not just join the text?
+
+Many tutorials, and the printed manual, build the query by joining:
+
+```php
+mysqli_query($conn, "DELETE FROM students WHERE roll_no = $roll_no");
+```
+
+If someone sends `1 OR 1=1`, MySQL reads `WHERE roll_no = 1 OR 1=1`. The second part is true for every row, so **the whole table is deleted**. We ran this on a test table of three students, and all three went. This attack is called **SQL injection**.
+
+A **prepared statement**, as in Demo 2, prevents it. MySQL already knows the whole query before the value arrives, so the value can never become part of the SQL.
+
+::: {.callout-tip title="🧠 Analogy: a printed form"}
+A prepared statement is a printed form with a blank box. Whatever is written in the box is only an answer. Joining text is like letting the visitor write the form itself.
+:::
+
+::: {.callout-warning title="⚠️ Only values can be ?"}
+Table and column names cannot. If a visitor chooses a column to sort by, compare the choice with a fixed list, as Experiment 3 does with themes.
+:::
+
+::: {.callout-note title="✏️ Tasks"}
+1. In Demo 2, search for `x' OR '1'='1`. What happens, and why?
+2. Change the search to show every book up to a price that the visitor types.
+3. Write a wrong password in `config.php` and read the error. Then put the right one back.
+:::
+
+::: {.callout-note collapse="true" title="Solutions"}
+1. "No book has that title." The whole text was treated as a title.
+2. Check the number first, then fetch all rows instead of one:
+
+```php
+$stmt = mysqli_prepare($conn, "SELECT title, price FROM books WHERE price <= ?");
+mysqli_stmt_bind_param($stmt, "i", $limit);
+mysqli_stmt_execute($stmt);
+$books = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+```
+3. *Access denied for user 'wplab'@'localhost'*.
+:::
+
+## Next
+
+[Experiment 5](../experiments/exp05-database-insert.qmd) creates a bank database and adds accounts to it.

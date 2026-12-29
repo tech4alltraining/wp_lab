@@ -1,0 +1,35 @@
+---
+title: "Open-ended project briefs"
+description: "Project ideas for M4.01, with suggested tables and a first and second goal."
+---
+
+The open-ended project counts for internal evaluation, not for the end-semester examination. Work in a group of two or three. **No two groups may have the same project.** It must use HTML, CSS, JavaScript, PHP and MySQL.
+
+Projects marked * are suggested in the syllabus.
+
+| # | Project | Main tables | First goal | Then add |
+|--:|---|---|---|---|
+| 1 | Student attendance * | `students`, `attendance` | Mark a class present or absent for a date | Percentage per student, and a list below 75% |
+| 2 | Banking application * | `accounts`, `transactions` | Deposit and withdraw, with a statement | Transfer that never loses money halfway |
+| 3 | Blood bank * | `donors`, `donations` | Register donors and search by group and place | Hide donors who gave recently |
+| 4 | Library | `books`, `members`, `loans` | Issue and return a book | Overdue list and fine |
+| 5 | Lab equipment register | `items`, `issues` | Issue equipment to a student | Items not returned, and damage notes |
+| 6 | Canteen orders | `menu`, `orders`, `order_items` | Choose items and place an order | Kitchen page and daily total |
+| 7 | Event registration | `events`, `registrations` | Register for an event until it is full | Printable list of participants |
+| 8 | Complaint box | `users`, `complaints` | Submit a complaint and see its status | Staff page to reply and close |
+| 9 | Clinic appointments | `doctors`, `slots`, `bookings` | Book a free slot | Prevent two bookings of one slot |
+| 10 | Second-hand book exchange | `users`, `listings` | List a book and search | Picture upload with type and size checks |
+
+## Every project needs
+
+- a login with at least two kinds of user, such as staff and student;
+- at least two related tables;
+- add, list, edit and delete for the main records;
+- one page that calculates something, such as a total or a percentage;
+- a JavaScript check on at least one form, **repeated in PHP**.
+
+## Write this down before any code
+
+1. Who uses the application, and what may each kind of user do?
+2. Which tables are needed, and which column joins them?
+3. Which pages are needed, and what does each one read or change?

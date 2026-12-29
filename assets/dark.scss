@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+// Lighter links, readable on the dark background
+$link-color: #8cc4f5 !default;
+
+/*-- scss:rules --*/
+/* Quarto leaves the text and arrows of diagrams too dark. */
+main.content svg .messageText,
+main.content svg text.actor > tspan { fill: #f1f1f1 !important; stroke: none !important; }
+main.content svg .messageLine0,
+main.content svg .messageLine1 { stroke: #c4c4c4 !important; }
+main.content svg marker path { fill: #c4c4c4 !important; stroke: #c4c4c4 !important; }
+main.content svg .nodeLabel,
+main.content svg .nodeLabel p { color: #f1f1f1 !important; }
+main.content svg .flowchart-link { stroke: #c4c4c4 !important; }
+main.content svg .edgeLabel,
+main.content svg .edgeLabel p,
+main.content svg .labelBkg { color: #f1f1f1 !important; background-color: #222 !important; }

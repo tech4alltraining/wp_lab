@@ -1,0 +1,74 @@
+---
+title: "Experiment 8: Open-ended project"
+description: "A complete database-driven, multi-tiered web application, in groups of two or three. (CO4, M4.01)"
+order: 8
+draft: true
+lab:
+  exp: "8"
+  title: "Database-driven multi-tiered web application"
+  aim: "To design and develop a complete database-driven multi-tiered web application using HTML, CSS, JavaScript, PHP and MySQL."
+  project: "Name of your application"
+  stack: "XAMPP (Apache, PHP and MySQL/MariaDB)"
+  database: "One database for your project"
+  tables: "At least two related tables"
+  entry: "index.php"
+  scripts: "config.php, db.php, and one file per page"
+---
+
+::: {.callout-important title="Outline only"}
+Still to write before release: one worked example, and the marking scheme your department uses.
+:::
+
+Choose a project from the [project briefs](../reference/project-briefs.qmd). No two groups may choose the same one.
+
+## Concept primer
+
+| Tier | Made with | Does | Must not |
+|---|---|---|---|
+| **Presentation** | HTML, CSS, JavaScript | Shows pages and helps the user | Decide what is allowed |
+| **Application** | PHP | Checks, decides, manages login | Send raw input to MySQL or the page |
+| **Data** | MySQL | Keeps records and their rules | Be reachable from the browser |
+
+## Suggested stages
+
+| Stage | Hours | Show your instructor |
+|---|---:|---|
+| 1. Plan | 1 | Users, pages and tables on one sheet |
+| 2. Database | 1 | `schema.sql` with sample rows |
+| 3. Main records | 3 | Add, list, edit and delete |
+| 4. Login | 2 | Private pages refuse a visitor who is not logged in |
+| 5. Look and feel | 2 | Shared header, CSS, JavaScript checks |
+| 6. Test and demonstrate | 1 | A test table, and the running application |
+
+## Check before the demonstration
+
+- [ ] Every query with a value uses a prepared statement.
+- [ ] Every value printed from a user or the database goes through `htmlspecialchars`.
+- [ ] Passwords are stored with `password_hash` and checked with `password_verify`.
+- [ ] Input is checked in PHP, even where JavaScript also checks it.
+- [ ] Every private page checks the session.
+- [ ] `config.php` is not in the submitted files.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Describe the users of the application and what each can do.
+2. Draw the tables and how they are related.
+3. List the pages, with the method and the query each one uses.
+4. Give the complete code of the main pages.
+5. Give the test table: input, expected output, actual output.
+
+### Sample UI
+
+::: {.screenshot-slot}
+Paste screenshots of the login page, the main list, one form and one error message.
+:::
+
+### Result
+
+A complete database-driven web application was designed, developed and demonstrated.
+
+## Legacy manual notes
+
+The printed manual has no experiment for CO4. The syllabus suggests the first three projects in the briefs.

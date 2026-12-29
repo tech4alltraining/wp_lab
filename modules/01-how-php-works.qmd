@@ -1,0 +1,117 @@
+---
+title: "Module 1: How a PHP page works"
+description: "What happens between typing an address and seeing a page, and how to run your first one."
+---
+
+## The request and the response
+
+A **web server** is a program that waits for a browser to ask for a page. The browser's message is called a **request**. What comes back is the **response**.
+
+For a plain HTML file, the server sends the file as it is. For a `.php` file, the server first runs the PHP code inside it and sends **whatever that code printed**.
+
+```{mermaid}
+sequenceDiagram
+    participant B as Browser
+    participant S as Web server (Apache)
+    participant P as PHP
+    B->>S: Request: hello.php
+    S->>P: Run this file
+    P-->>S: HTML text
+    S-->>B: Response: HTML text
+    Note over B: Draws the page
+```
+
+Two results of this matter in every experiment:
+
+- **The browser never sees PHP code.** Choose *View source* on a PHP page and you find only HTML.
+- **PHP forgets everything after each response.** The next request starts the file from the first line, with empty variables. Module 4 shows how to remember things.
+
+::: {.callout-tip title="🧠 Analogy: a restaurant kitchen"}
+You (the browser) give an order to the waiter (the web server). The kitchen (PHP) cooks it, and the waiter brings a finished plate (HTML). You never see the recipe. The analogy stops there: a real cook remembers you next time, and PHP does not.
+:::
+
+## Set up your computer
+
+You need a web server, PHP 8.0 or newer, and later MySQL. **XAMPP** installs all of them together. (WAMP on Windows and LAMP on Linux do the same job.)
+
+1. Install XAMPP and open its control panel.
+2. Start **Apache**.
+3. Open the web folder: `C:\xampp\htdocs` on Windows, `/Applications/XAMPP/htdocs` on macOS, `/opt/lampp/htdocs` on Linux.
+4. Inside it, create a folder named `wplab`. All your work goes there.
+
+A file saved as `htdocs/wplab/hello.php` opens at `http://localhost/wplab/hello.php`. **`localhost`** means "this computer".
+
+::: {.callout-warning title="⚠️ Do not double-click a PHP file"}
+Double-clicking opens the file directly, without the server, so PHP never runs. The address bar must start with `http://localhost`, not `file://`.
+:::
+
+::: {.callout-note collapse="true" title="Without XAMPP: PHP's own small server"}
+If PHP is installed on its own, open a terminal in your `wplab` folder and run:
+
+```bash
+php -S localhost:8000
+```
+
+Then open `http://localhost:8000/hello.php`. This server is for practice only.
+:::
+
+## The PHP you need first
+
+PHP code sits between `<?php` and `?>`. Everything outside is sent to the browser unchanged.
+
+| You want to | Write | Note |
+|---|---|---|
+| Store a value | `$name = "Anu";` | Every variable starts with `$` |
+| Print it | `echo $name;` | Every statement ends with `;` |
+| Put a variable in text | `"Hello, $name"` | Needs double quotes |
+| Join two pieces of text | `"Total: " . $total` | A dot joins; `+` only adds numbers |
+| Compare | `$a === $b` | Same value and same type |
+| Write a comment | `// note` | Not run, not sent |
+
+**`===` and `==` are different.** `"5" == 5` is true, because PHP converts the text to a number first. `"5" === 5` is false, because one is text and the other is a number. Use `===` unless you want the conversion.
+
+## Practice demos
+
+### Demo 1: a page that changes
+
+```{.php filename="hello.php"}
+{{< include ../code/demos/hello.php >}}
+```
+
+Refresh the page a few times. The time changes, because PHP builds the page again for each request. Now choose *View source*: the `echo date(...)` line is gone, and only its output is there.
+
+### Demo 2: a decision
+
+`if` runs a block only when its condition is true. `else` runs when it is not.
+
+```{.php filename="marks.php"}
+{{< include ../code/demos/marks.php >}}
+```
+
+The PHP is at the top and the HTML below it uses the finished value. **Every program in this portal is arranged this way: work first, page second.**
+
+::: {.callout-note title="✏️ Tasks"}
+1. Change `$marks` to 39 and check the output.
+2. Remove one semicolon and read the error. Which line does PHP name?
+3. Add a third result, "Distinction", for 75 and above.
+:::
+
+::: {.callout-note collapse="true" title="Solutions"}
+1. The page shows `Anu scored 39: Fail`.
+2. PHP usually names the line *after* the missing semicolon, because that is where it noticed the problem.
+3. Test the highest limit first:
+
+```php
+if ($marks >= 75) {
+    $status = "Distinction";
+} elseif ($marks >= 40) {
+    $status = "Pass";
+} else {
+    $status = "Fail";
+}
+```
+:::
+
+## Next
+
+So far the values are written in the file. [Module 2](02-forms-validation.qmd) gets them from the person using the page.

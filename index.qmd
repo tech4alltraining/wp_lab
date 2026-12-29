@@ -1,0 +1,42 @@
+---
+title: "Web Programming Lab"
+subtitle: "Course 4137, Semester 4"
+description: "Learn to build web applications with PHP and MySQL, one idea at a time."
+toc: false
+---
+
+In Web Technology Lab you made pages that look the same to everyone. In this lab the server builds each page when it is asked for, so a page can answer a form, remember a visitor and show records from a database. By the end you will have built a complete application with a login and its own database.
+
+You need HTML forms from Semester 3 and basic SQL. You do not need any PHP.
+
+**New here?** Set up your computer with [Module 1](modules/01-how-php-works.qmd), then go to [Module 2](modules/02-forms-validation.qmd).
+
+## The path
+
+| Read | Then build | You can now |
+|---|---|---|
+| [1. How PHP works](modules/01-how-php-works.qmd) and [2. Forms](modules/02-forms-validation.qmd) | [Experiment 1](experiments/exp01-control-structures.qmd) | Answer a form |
+| [3. Arrays](modules/03-arrays.qmd) | [Experiment 2](experiments/exp02-arrays.qmd) | Search and show a list |
+| [4. Cookies and sessions](modules/04-cookies-sessions.qmd) | [Experiment 3](experiments/exp03-sessions-cookies.qmd) | Remember a visitor |
+| [5. Files](modules/05-files.qmd) | [Experiment 4](experiments/exp04-files.qmd) | Keep data permanently |
+| [6. Databases](modules/06-databases.qmd) | [Experiment 5](experiments/exp05-database-insert.qmd) and [6](experiments/exp06-crud.qmd) | Manage records in MySQL |
+| [7. Frameworks](modules/07-mvc-frameworks.qmd) | [Experiment 7](experiments/exp07-frameworks.qmd) | Use a professional structure |
+| [Project briefs](reference/project-briefs.qmd) | [Experiment 8](experiments/exp08-open-ended.qmd) | Build a complete application |
+
+Items without a link are released later in the semester.
+
+## In each lab session
+
+1. **Before the lab,** read the module and run its demos.
+2. **In the lab,** read the experiment's primer, then follow the Procedure in its Lab Record section.
+3. **Fill in the record card** on that page: project name, server, file names, your name and the date.
+4. **Print the record** or download it. Printing leaves out the menus and the rest of the page.
+
+Type the programs yourself, at least the first time. The mistakes you make and fix are most of what you learn.
+
+## Keep these open
+
+- [Cheat sheet](reference/cheatsheet.qmd): syntax and error messages
+- [Old habits and safe replacements](reference/safe-php.qmd): why this portal's code differs from the printed manual
+- [Blank lab record](templates/worksheet.qmd): for practice tasks and projects
+- [Course outcomes](reference/co-mapping.qmd): what each experiment covers

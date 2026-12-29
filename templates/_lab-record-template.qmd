@@ -1,0 +1,36 @@
+<!--
+Start of the Lab Record section, shared by every experiment page.
+Include it, then write "### Procedure", "### Sample UI" and "### Result"
+below it. All values come from the page's `lab:` front matter; see
+templates/_experiment-template.qmd for a page to copy.
+-->
+## Lab Record {#lab-record}
+
+::: {.lab-card}
+Fill this in as you work. What you type is copied into the record below and saved in this browser only. **On a shared lab computer, download or print your record, then press Clear.**
+
+| Detail                 | Suggested value            |
+|------------------------|----------------------------|
+| Project / app name     | {{< meta lab.project >}}   |
+| Local server / stack   | {{< meta lab.stack >}}     |
+| PHP and MySQL version  |                            |
+| Database name          | {{< meta lab.database >}}  |
+| Primary table(s)       | {{< meta lab.tables >}}    |
+| Entry point            | {{< meta lab.entry >}}     |
+| Script names           | {{< meta lab.scripts >}}   |
+| Student name           |                            |
+| Roll number            |                            |
+| Execution date         |                            |
+:::
+
+::: {.lab-identity}
+|         |                        |
+|---------|------------------------|
+| Exp No  | {{< meta lab.exp >}}   |
+| Date    |                        |
+| Title   | {{< meta lab.title >}} |
+:::
+
+### Aim
+
+{{< meta lab.aim >}}

@@ -1,0 +1,16 @@
+---
+title: "Experiments"
+description: "Every experiment released so far, in order."
+listing:
+  contents: "exp*.qmd"
+  type: table
+  sort: "order"
+  fields: [title, description]
+  sort-ui: false
+  filter-ui: false
+  field-display-names:
+    title: "Experiment"
+    description: "What you build"
+---
+
+Work through them in order. Each one uses what the earlier ones taught. New experiments appear here as the semester goes on.

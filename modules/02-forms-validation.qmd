@@ -1,0 +1,99 @@
+---
+title: "Module 2: Forms and input checking"
+description: "How a form reaches PHP, how GET and POST differ, and how to check what arrives."
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Module 1](01-how-php-works.qmd), so that you can run a PHP page.
+:::
+
+## From form to variable
+
+When someone presses the button, the browser sends each input as a pair: **the `name` attribute, and what was typed**. PHP puts the pairs in a ready-made variable.
+
+| In the HTML form | In PHP |
+|---|---|
+| `<form method="get">` and `<input name="city">` | `$_GET["city"]` |
+| `<form method="post">` and `<input name="city">` | `$_POST["city"]` |
+
+`$_GET` and `$_POST` are called **superglobals**: variables that PHP fills in for you and that work everywhere in the file. An input without a `name` is never sent.
+
+## GET or POST
+
+| | GET | POST |
+|---|---|---|
+| Where the data travels | In the address: `page.php?city=Kannur` | In the body of the request |
+| Can be bookmarked | Yes | No |
+| Use it to | **Ask** for something: search, look up, calculate | **Change** something: save, buy, delete, log in |
+
+POST hides the data from the address bar, but does not encrypt it. Only HTTPS does that.
+
+## Practice demos
+
+### Demo 1: a greeting
+
+```{.php filename="greeting.php"}
+{{< include ../code/demos/greeting.php >}}
+```
+
+`$_GET["full_name"] ?? ""` means "the value if it was sent, otherwise empty text". Without it, the first visit gives an *Undefined array key* warning, because nobody has submitted the form yet. `trim()` removes spaces from both ends.
+
+### Demo 2: see both methods
+
+```{.php filename="get-post.php"}
+{{< include ../code/demos/get-post.php >}}
+```
+
+Send a city with each form and watch the address bar. `print_r` prints everything inside a variable, which makes it the first tool to reach for when a value is missing.
+
+## Never trust the input
+
+Anyone can type anything, and anyone can edit the address. So there are two separate jobs.
+
+**On the way in, check it.** Which check depends on what you need:
+
+```{.php filename="check-number.php"}
+{{< include ../code/demos/check-number.php >}}
+```
+
+This prints:
+
+| Input | `empty()` | `is_numeric()` | `ctype_digit()` |
+|---|:-:|:-:|:-:|
+| *(nothing)* | yes | no | no |
+| `0` | **yes** | yes | yes |
+| `12` | no | yes | yes |
+| `-3` | no | yes | no |
+| `4.5` | no | yes | no |
+| `1e3` | no | **yes** | no |
+| `12abc` | no | no | no |
+
+- **`empty("0")` is true**, so it rejects a real zero. Compare with `=== ""` instead.
+- `is_numeric` accepts any number, including negative, decimal and `1e3` (1000).
+- `ctype_digit` accepts digits only, which suits ages, quantities and roll numbers.
+
+**On the way out, escape it.** If someone types `<b>Anu`, a plain `echo` sends a real `<b>` tag. A `<script>` tag would run in the reader's browser. This attack is called **cross-site scripting** (XSS). `htmlspecialchars()` turns `<` into `&lt;`, so the browser shows the character instead of obeying it.
+
+::: {.callout-warning title="⚠️ required is not a check"}
+`<input required>` runs in the browser. Anyone can remove it or skip the form. It helps honest users notice a mistake; **the check in PHP is the one that counts.**
+:::
+
+::: {.callout-note title="✏️ Tasks"}
+1. In `greeting.php`, remove `htmlspecialchars(` and its closing `)`. Submit `<h1>Anu</h1>`. What happens? Put it back and submit again.
+2. Show "Please enter your name" when the form is sent empty, but not on the first visit.
+:::
+
+::: {.callout-note collapse="true" title="Solutions"}
+1. Without it, the name appears as a large heading: the page obeyed the visitor. With it, the tags appear as plain text.
+2. `isset` tells you whether the box was sent at all:
+
+```php
+if (isset($_GET["full_name"]) && $name === "") {
+    echo "<p>Please enter your name.</p>";
+}
+```
+:::
+
+## Next
+
+You can now read, check and print input. [Experiment 1](../experiments/exp01-control-structures.qmd) uses this to build five small applications.

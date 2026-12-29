@@ -1,0 +1,68 @@
+---
+title: "Course outcomes and experiments"
+description: "Which experiment covers which outcome of syllabus 4137."
+---
+
+## Course outcomes
+
+| CO | On completion, the student will be able to | Hours | Level |
+|----|--------------------------------------------|------:|-------|
+| CO1 | Implement dynamic web pages using PHP | 17 | Applying |
+| CO2 | Develop web applications in PHP using cookie, session, file and database | 18 | Applying |
+| CO3 | Make use of a PHP framework in developing web applications | 11 | Applying |
+| CO4 | Design and develop a complete database-driven multi-tiered web application | 10 | Applying |
+| | Lab exams | 4 | |
+
+## Experiment by outcome
+
+● main coverage, ○ practised again.
+
+| Experiment | CO1 | CO2 | CO3 | CO4 | Hours |
+|------------|:---:|:---:|:---:|:---:|------:|
+| 1. Control structures and forms | ● | | | | 8 |
+| 2. Arrays and data processing | ● | | | | 9 |
+| 3. Sessions and cookies | ○ | ● | | | 4 |
+| 4. File handling | ○ | ● | | | 4 |
+| 5. Banking system: insert and display | ○ | ● | | ○ | 5 |
+| 6. Student management system | ○ | ● | | ○ | 5 |
+| *Lab Exam I* | | | | | 2 |
+| 7. Web application with a framework | | ○ | ● | | 11 |
+| 8. Open-ended project | ○ | ○ | | ● | 10 |
+| *Lab Exam II* | | | | | 2 |
+| **Total** | | | | | **60** |
+
+## Syllabus item to page
+
+The last column gives the experiment number in the printed manual.
+
+| Syllabus item | Hours | Concept module | Experiment | Printed manual |
+|---------------|------:|---|------------|----------------|
+| M1.01 Control structures | 8 | [1](../modules/01-how-php-works.qmd), [2](../modules/02-forms-validation.qmd) | [1](../experiments/exp01-control-structures.qmd) | 1 to 6 |
+| M1.02 Arrays | 4 | [3](../modules/03-arrays.qmd) | [2, Programs A, B, D, E](../experiments/exp02-arrays.qmd) | 7 to 10 |
+| M1.03 Data retrieval form | 5 | [2](../modules/02-forms-validation.qmd), [3](../modules/03-arrays.qmd) | [2, Programs B, C](../experiments/exp02-arrays.qmd) | 8 |
+| M2.01 Session and cookie | 4 | [4](../modules/04-cookies-sessions.qmd) | [3](../experiments/exp03-sessions-cookies.qmd) | 11 to 16 |
+| M2.02 File handling | 4 | [5](../modules/05-files.qmd) | [4](../experiments/exp04-files.qmd) | 17, 18 |
+| M2.03 Web-based database administration | 2 | [6](../modules/06-databases.qmd) | [5](../experiments/exp05-database-insert.qmd) | 19 (SQL script only) |
+| M2.04 Insert, delete and update | 8 | [6](../modules/06-databases.qmd) | [5](../experiments/exp05-database-insert.qmd), [6](../experiments/exp06-crud.qmd) | 19, 20 |
+| M3.01 Framework | 11 | [7](../modules/07-mvc-frameworks.qmd) | [7](../experiments/exp07-frameworks.qmd) | none |
+| M4.01 Open-ended | 10 | [Project briefs](project-briefs.qmd) | [8](../experiments/exp08-open-ended.qmd) | none |
+
+Pages without a link are not released yet.
+
+## Programme outcomes
+
+3 = strongly mapped, 2 = moderately, 1 = weakly. Values are from the syllabus.
+
+| | PO1 | PO2 | PO3 | PO4 | PO5 | PO6 | PO7 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| CO1 | 3 | | | 3 | | | |
+| CO2 | 3 | | | 3 | | | |
+| CO3 | 3 | | | 3 | | | |
+| CO4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+
+## What was changed from the printed manual
+
+- **Merged:** the manual's 20 programs are grouped into six experiments, each built around one idea. The table above shows where each one went.
+- **Moved to practice:** ATM withdrawal (5) and stored preferences (16) are tasks. Displaying user information with a session (11) is a demo in Module 4.
+- **Added:** a data retrieval form, a page that shows the saved users, an insert page for students, and all work for CO3 and CO4.
+- **Corrected:** the aims of manual Experiments 9 and 18, which repeat text from other experiments.

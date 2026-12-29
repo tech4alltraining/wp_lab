@@ -1,0 +1,7 @@
+# quarto preview --profile instructor
+# Shows draft pages, each marked with a "Draft" banner. Never used by the
+# publishing workflow. Builds into its own folder so it cannot be deployed by mistake.
+project:
+  output-dir: _site-instructor
+website:
+  draft-mode: visible

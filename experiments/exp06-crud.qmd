@@ -1,0 +1,215 @@
+---
+title: "Experiment 6: Student management system"
+description: "Insert, display, edit and delete student records. (CO2, M2.04)"
+order: 6
+draft: true
+lab:
+  exp: "6"
+  title: "Student management system: insert, display, update and delete"
+  aim: "To develop a PHP application that inserts, displays, edits and deletes student records in a MySQL table."
+  project: "exp06"
+  stack: "XAMPP (Apache, PHP and MySQL/MariaDB)"
+  database: "college"
+  tables: "students"
+  entry: "students_list.php"
+  scripts: "config.php, db.php, students_list.php, add_student.php, edit_student.php, delete_student.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 5](exp05-database-insert.qmd). You should be able to insert a row with a prepared statement.
+:::
+
+## Concept primer
+
+Almost every business application does four things to its records. Together they are called **CRUD**.
+
+| | SQL | Page | Method |
+|---|---|---|---|
+| **C**reate | `INSERT` | `add_student.php` | POST |
+| **R**ead | `SELECT` | `students_list.php` | GET |
+| **U**pdate | `UPDATE ... WHERE roll_no = ?` | `edit_student.php` | GET to load, POST to save |
+| **D**elete | `DELETE ... WHERE roll_no = ?` | `delete_student.php` | POST |
+
+**`UPDATE` or `DELETE` without `WHERE` changes every row**, and there is no undo.
+
+### How the edit page knows which student
+
+The Edit link carries the roll number in the address. The page loads that row into a form, and the same page saves it.
+
+```{mermaid}
+sequenceDiagram
+    participant B as Browser
+    participant P as edit_student.php
+    participant D as MySQL
+    B->>P: GET ?roll_no=103
+    P->>D: SELECT ... WHERE roll_no = 103
+    D-->>P: Divya, Cyber Forensics, 35
+    P-->>B: The form, already filled
+    B->>P: POST ?roll_no=103 (marks=48)
+    P->>D: UPDATE ... WHERE roll_no = 103
+    P-->>B: Redirect to the list
+```
+
+## Practice demos
+
+Run `schema.sql` from the Procedure first.
+
+### Demo 1: look before you delete
+
+In phpMyAdmin, run the `SELECT` and note which rows it shows:
+
+```sql
+SELECT * FROM college.students WHERE marks < 40;
+```
+
+A `DELETE` with the same `WHERE` would remove exactly those rows. **Make this a habit: run the `SELECT` first.**
+
+### Demo 2: change one value
+
+```sql
+UPDATE college.students SET marks = 40 WHERE roll_no = 103;
+```
+
+phpMyAdmin reports *1 row affected*. Run it again and it reports 0, because the value was already 40. "0 rows affected" does not always mean the row is missing.
+
+## Anatomy of the program
+
+| Part | Code | Note |
+|---|---|---|
+| Edit link | `edit_student.php?roll_no=101` | GET, because opening the form changes nothing |
+| Delete button | A small POST form in each row | See below |
+| Is the row there? | `if (!$student)` | The address can name a student who does not exist |
+| Bind | `"ssii"` | One letter for each `?`, in the same order, including the one in `WHERE` |
+| Message | `$messages[$_GET["done"] ?? ""] ?? ""` | The address holds only a key; the text comes from the program |
+
+**Why Delete is not a link.** A link sends GET, and browsers and search engines may open links by themselves, for example to load a page early. Each one would delete a student. A POST happens only when someone presses the button. `onsubmit="return confirm(...)"` is JavaScript that asks first and cancels if the answer is no.
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| Every student has the same marks | `UPDATE` without `WHERE` | Always write the `WHERE` first |
+| The form opens empty | The names in `value` do not match the columns | Check with `print_r($student)` |
+| Changes go to the wrong student, or to none | The letters or variables in `bind_param` are in the wrong order | Match them with each `?` from left to right |
+| *Trying to access array offset on null* | The row was not found | Test `$student` before using it |
+
+## Where this fits in a full application
+
+With a login page built from Experiment 3 in front of it, this is a complete small application, and a good starting point for the open-ended project. Two things are still missing: only staff should be able to delete, and the forms need the token described in [Old habits and safe replacements](../reference/safe-php.qmd).
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache and MySQL.
+2. In phpMyAdmin, open the **SQL** tab and run `schema.sql`. It creates the table with three students.
+3. In `wplab`, create the folder `exp06`. The programs use `config.php`, `db.php` and `style.css` from `wplab`, which you already have.
+4. Save `students_list.php` and open `http://localhost/wplab/exp06/students_list.php`. Three students appear.
+5. Add `add_student.php`, `edit_student.php` and `delete_student.php`, **testing each one before the next**.
+6. Test every row of the test table.
+
+```{.sql filename="exp06/schema.sql"}
+{{< include ../code/exp06/schema.sql >}}
+```
+
+#### Display
+
+```{.php filename="exp06/students_list.php"}
+{{< include ../code/exp06/students_list.php >}}
+```
+
+#### Insert
+
+```{.php filename="exp06/add_student.php"}
+{{< include ../code/exp06/add_student.php >}}
+```
+
+#### Update
+
+```{.php filename="exp06/edit_student.php"}
+{{< include ../code/exp06/edit_student.php >}}
+```
+
+#### Delete
+
+```{.php filename="exp06/delete_student.php"}
+{{< include ../code/exp06/delete_student.php >}}
+```
+
+#### Test table
+
+| Do this | Expected |
+|---|---|
+| Add 104, Fathima, Computer Engineering, 91 | Record Added Successfully |
+| Add 104 again | Roll number 104 already exists. |
+| Add 105 with marks 101 | Enter marks from 0 to 100. |
+| Edit 103 and set marks to 48 | Record Updated Successfully |
+| Open `edit_student.php?roll_no=999` | No student has that roll number. |
+| Delete 102 and press OK | Record Deleted Successfully |
+| Delete 101 and press Cancel | Nothing changes |
+
+### Sample UI
+
+Layout: `students_list.php` shows a message and a table with five columns; the Action column holds an Edit link and a Delete button. The add and edit pages show a form, and the edit form opens already filled.
+
+![The list after an update](../images/exp06-list.png){.shot}
+
+![The edit form, filled from the table](../images/exp06-edit.png){.shot}
+
+![Marks above 100 are refused](../images/exp06-add.png){.shot}
+
+![The list after deleting 102](../images/exp06-deleted.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshots here: the list, the edit form, and the list after a delete.
+:::
+
+### Result
+
+Student records were inserted, displayed, updated and deleted from PHP pages, and wrong input was refused.
+
+## Legacy manual notes
+
+This is Experiment 20 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **`delete_student.php?roll_no=1 OR 1=1` deletes every student** in the manual's version, because the value is joined into the query. Here the value must be digits, and it is sent separately.
+- **Delete by link** is replaced by a POST form that asks first.
+- **There is no insert page** in the manual, though the syllabus asks for one. `add_student.php` is new.
+- **The table is not given** in the manual. `schema.sql` is new.
+- **An unknown roll number** gives PHP warnings on the manual's edit page. Here it gives a message.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Add a search box above the list that finds part of a name.
+2. Show the class average below the table.
+3. Let the visitor sort the list by name or by marks.
+4. Allow deleting only after login. Keep the user name in `$_SESSION`.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. `WHERE name LIKE ?`, and bind `$pattern = "%" . $search . "%"`. The `%` signs belong in the value, not in the SQL.
+2. `SELECT AVG(marks) AS average FROM students`.
+3. A column name cannot be a `?`. Use a list: `$columns = ["name" => "name", "marks" => "marks DESC"]`, and accept only its keys.
+4. At the top of `delete_student.php`: `session_start()`, and redirect if `$_SESSION["user"]` is not set. Hiding the button is not enough, because the request can be sent without it.
+:::
+
+## Viva questions
+
+1. What does CRUD stand for?
+2. What happens if `WHERE` is left out of a `DELETE`?
+3. Why does the edit page use both GET and POST?
+4. Why does the program check that the student exists, when the link came from the list?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Create, Read, Update, Delete.
+2. Every row is deleted.
+3. GET loads the form and changes nothing. POST saves the changes.
+4. Someone may have deleted the student in the meantime, or the address may have been typed by hand.
+:::
+
+## Next
+
+[Module 7](../modules/07-mvc-frameworks.qmd) splits a program into parts, as frameworks do.

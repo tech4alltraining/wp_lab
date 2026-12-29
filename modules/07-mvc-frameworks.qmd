@@ -1,0 +1,46 @@
+---
+title: "Module 7: From one file to a framework"
+description: "Split a program into model, view and controller, and see why frameworks do it for you."
+draft: true
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 6](../experiments/exp06-crud.qmd).
+:::
+
+## Three jobs, three places
+
+Every program so far does its work at the top and shows the page below. **MVC** gives each job its own file.
+
+| Part | Job | In your programs so far |
+|---|---|---|
+| **Model** | Talks to the database | The query lines |
+| **View** | Shows the page | The HTML at the bottom |
+| **Controller** | Reads the request, asks the model, picks a view | The `if` statements at the top |
+
+```{mermaid}
+flowchart LR
+    B[Browser] -->|request| C[Controller]
+    C -->|asks| M[Model]
+    M <-->|SQL| D[(MySQL)]
+    M -->|rows| C
+    C -->|rows| V[View]
+    V -->|HTML| B
+```
+
+A **framework** is a ready-made project with these places already set out, plus login, forms and database code that many people have tested. A **content management system** (CMS) goes further: it is a finished website that you configure.
+
+| | WordPress | Joomla | Laravel |
+|---|---|---|---|
+| It is | A CMS | A CMS | A framework |
+| You mostly | Configure, choose a theme and plugins | Configure, build menus and modules | Write PHP |
+| Good for | Blogs, college sites | Sites with many user roles | Your own application |
+| Clear MVC | No | Yes, in its extensions | Yes |
+
+::: {.callout-note title="To be added before release"}
+Two practice demos: split the student list into three files; follow one Laravel route from address to view.
+:::
+
+## Next
+
+[Experiment 7](../experiments/exp07-frameworks.qmd) builds a site with one of these.

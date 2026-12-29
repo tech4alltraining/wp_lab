@@ -1,0 +1,83 @@
+---
+title: "Experiment 7: A web application with a framework"
+description: "Build a site with WordPress, Joomla or Laravel. (CO3, M3.01)"
+order: 7
+draft: true
+lab:
+  exp: "7"
+  title: "Web application using a PHP framework"
+  aim: "To design and develop a web application using a PHP framework or content management system."
+  project: "exp07"
+  stack: "XAMPP, with WordPress, Joomla or Laravel"
+  database: "Created during installation"
+  tables: "Created by the framework"
+  entry: "index.php"
+  scripts: "Theme or template files, or routes, controllers and views"
+---
+
+::: {.callout-important title="Outline only"}
+Still to write before release: tested installation steps for the framework your class will use, with version numbers and screenshots.
+:::
+
+::: {.callout-note title="Before you start"}
+Finish [Module 7](../modules/07-mvc-frameworks.qmd).
+:::
+
+## Concept primer
+
+A framework has already solved the parts you wrote by hand: input checks, sessions, database access and page layout. Your work moves to deciding **where your part goes**.
+
+## Practice demos
+
+1. Install the framework and find its database tables in phpMyAdmin.
+2. Change one visible thing: a theme colour in WordPress, a module position in Joomla, or the text of a Laravel view.
+
+## Choose a track
+
+| Track | You build | Main parts |
+|---|---|---|
+| **WordPress** | A department site: home, staff, news, contact form | Pages, posts, menu, child theme, one plugin |
+| **Joomla** | A college site with a members-only page | Articles, menus, modules, user groups |
+| **Laravel** | Experiment 6 again, as a Laravel project | Route, controller, Eloquent model, Blade view, migration |
+
+## Anatomy: your code and Laravel's
+
+| You wrote | Laravel has |
+|---|---|
+| `students_list.php` in the address | A **route** in `routes/web.php` |
+| The `if` statements at the top | A **controller** |
+| `mysqli_prepare` and `SELECT` | An Eloquent **model**, which uses prepared statements for you |
+| `htmlspecialchars($name)` | `{{ $name }}` in a Blade **view** |
+| `config.php` | The `.env` file |
+| `schema.sql` | A **migration** |
+
+## Where this fits in a full application
+
+Groups may use the framework for the open-ended project only if the instructor agrees, because M4.01 asks for HTML, CSS, JavaScript, PHP and MySQL.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Create an empty database in phpMyAdmin.
+2. Install the framework in `htdocs`, or with Composer for Laravel.
+3. Build the pages of your track.
+4. Test as a visitor, not only as the administrator.
+
+### Sample UI
+
+::: {.screenshot-slot}
+Paste your own screenshots here: the home page, one inner page and the administration screen.
+:::
+
+### Result
+
+A web application was developed with a PHP framework and its pages were tested.
+
+## Legacy manual notes
+
+The printed manual has no experiment for CO3. This one is new.
+
+## Next
+
+[Experiment 8](exp08-open-ended.qmd) is your own project.

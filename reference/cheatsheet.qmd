@@ -1,0 +1,137 @@
+---
+title: "PHP and MySQL cheat sheet"
+description: "The syntax used in this lab, on one page."
+---
+
+## PHP basics
+
+| Task | Write |
+|---|---|
+| Variable | `$name = "Anu";` |
+| Print | `echo "Hello, $name";` |
+| Join text | `"Total: " . $total` |
+| Value or default | `$_GET["page"] ?? ""` |
+| Condition in one line | `$marks >= 40 ? "Pass" : "Fail"` |
+| Remainder | `$n % 10` |
+| Divide, no remainder | `intdiv($n, 10)` |
+| Two decimals | `number_format($bill, 2)` |
+| Look inside a variable | `print_r($data);` or `var_dump($data);` |
+
+```php
+if ($a > 0) { } elseif ($a < 0) { } else { }
+
+switch ($op) {
+    case "add": $r = $x + $y; break;
+    default:    $r = 0;
+}
+
+for ($i = 0; $i < 5; $i++) { }
+while ($n > 0) { $n--; }
+foreach ($list as $key => $value) { }
+
+function area(float $w, float $h): float
+{
+    return $w * $h;
+}
+```
+
+## Superglobals
+
+| Variable | Holds |
+|---|---|
+| `$_GET` | Values from the address |
+| `$_POST` | Values from a POST form |
+| `$_SESSION` | Data kept on the server for this visitor |
+| `$_COOKIE` | Cookies sent with this request |
+| `$_SERVER["REQUEST_METHOD"]` | `"GET"` or `"POST"` |
+| `$_FILES` | Uploaded files |
+
+## Checking and escaping
+
+| Need | Write |
+|---|---|
+| Nothing typed | `trim($x) === ""` |
+| Any number | `is_numeric($x)` |
+| Whole number, 0 or more | `ctype_digit($x)`, where `$x` is text from a form |
+| Email | `filter_var($x, FILTER_VALIDATE_EMAIL)` |
+| One of a list | `in_array($x, $list, true)` |
+| Print safely | `htmlspecialchars($x)` |
+
+## Arrays
+
+| Task | Write |
+|---|---|
+| Add at the end | `$a[] = $x;` |
+| Add with a key | `$a["Rice"] = 10;` |
+| Remove | `unset($a["Rice"]);` |
+| Size, total | `count($a)`, `array_sum($a)` |
+| Largest, smallest | `max($a)`, `min($a)` |
+| Key exists | `array_key_exists($k, $a)` |
+| Sort by value, keep keys | `asort($a);` |
+| Sort by key | `ksort($a);` |
+| To text | `implode(", ", $a)` |
+
+## Sessions, cookies, redirects
+
+All of these come **before any HTML**.
+
+```php
+session_start();
+$_SESSION["user"] = "Anu";
+unset($_SESSION["user"]);
+session_destroy();
+
+setcookie("lang", "ml", ["expires" => time() + 86400, "httponly" => true, "samesite" => "Lax"]);
+setcookie("lang", "", ["expires" => time() - 3600]);   // delete
+
+header("Location: list.php");
+exit;
+```
+
+## Files
+
+| Task | Write |
+|---|---|
+| Path beside this script | `__DIR__ . "/data/users.txt"` |
+| Read all | `file_get_contents($path)` |
+| Read lines | `file($path, FILE_IGNORE_NEW_LINES)` |
+| Add a line | `file_put_contents($path, "text\n", FILE_APPEND \| LOCK_EX)` |
+| Add a CSV row | `fputcsv($file, $row, escape: "")` |
+
+## SQL
+
+```sql
+CREATE TABLE students (roll_no INT PRIMARY KEY, name VARCHAR(50) NOT NULL, marks INT);
+INSERT INTO students (roll_no, name, marks) VALUES (101, 'Anu', 82);
+SELECT roll_no, name FROM students WHERE marks >= 40 ORDER BY name;
+UPDATE students SET marks = 85 WHERE roll_no = 101;
+DELETE FROM students WHERE roll_no = 101;
+```
+
+## MySQL from PHP
+
+```php
+$conn = mysqli_connect($host, $user, $password, $database);
+
+// A query with values
+$stmt = mysqli_prepare($conn, "SELECT name, marks FROM students WHERE roll_no = ?");
+mysqli_stmt_bind_param($stmt, "i", $roll_no);          // i whole, d decimal, s text
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$row = mysqli_fetch_assoc($result);                    // null if nothing was found
+
+// Many rows
+while ($row = mysqli_fetch_assoc($result)) { }
+```
+
+## Error messages
+
+| Message | Usual cause |
+|---|---|
+| *Parse error: unexpected ...* | Missing `;`, quote or bracket, often on the line before |
+| *Undefined array key* | The form was not sent, or the `name` is spelt differently |
+| *Undefined variable* | Spelling, or set inside an `if` that did not run |
+| *Cannot modify header information* | Something was printed before `header`, `setcookie` or `session_start` |
+| *Call to undefined function mysqli_connect()* | The mysqli extension is off in `php.ini` |
+| *404 Not Found* | Wrong folder or file name in the address |
+| The browser shows or downloads the code | The page was not opened through `http://localhost` |

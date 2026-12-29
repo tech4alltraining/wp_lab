@@ -1,0 +1,55 @@
+name: Publish portal
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Needed to push the finished site to the gh-pages branch.
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    # An empty database server that exists only while the tests run.
+    services:
+      mariadb:
+        image: mariadb:lts
+        env:
+          MARIADB_ROOT_PASSWORD: test-only
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s
+          --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The pages include these files, so a broken program stops the release.
+      - name: Test the PHP programs
+        run: php code/test.php
+        env:
+          WPLAB_DB_HOST: 127.0.0.1
+          WPLAB_DB_PORT: 3307
+          WPLAB_DB_USER: root
+          WPLAB_DB_PASSWORD: test-only
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.8.26
+
+      # Draft pages are left out.
+      - name: Render and publish to gh-pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

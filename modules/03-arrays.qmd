@@ -1,0 +1,72 @@
+---
+title: "Module 3: Arrays"
+description: "Keep many values in one variable, walk through them, and turn them into an HTML table."
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 1](../experiments/exp01-control-structures.qmd). You need `if` and `for`.
+:::
+
+## Why arrays
+
+Twelve monthly sales would need twelve variables, and adding them would need a line that names all twelve. An **array** is one variable that holds many values, so a loop can handle them however many there are.
+
+Each value has a **key**, which you use to get it back.
+
+| Kind | Keys | Example | Read one value |
+|---|---|---|---|
+| **Indexed** | 0, 1, 2, ... given by PHP | `["Rice", "Sugar"]` | `$items[0]` |
+| **Associative** | Names you choose | `["Rice" => 10, "Sugar" => 5]` | `$stock["Rice"]` |
+| **Array of rows** | Each value is itself an array | `[["title" => "PHP Basics", "price" => 250]]` | `$books[0]["title"]` |
+
+::: {.callout-tip title="🧠 Analogy: lockers and labels"}
+An indexed array is a row of numbered lockers starting at 0. An associative array is the same row with a name label on each door.
+:::
+
+## Practice demos
+
+### Demo 1: make, add, read
+
+```{.php filename="array-basics.php"}
+{{< include ../code/demos/array-basics.php >}}
+```
+
+`$colours[] = "blue"` adds at the end. `foreach` visits every pair in turn, and `$name => $age` puts the key and the value in two variables.
+
+### Demo 2: rows into a table
+
+```{.php filename="rows.php"}
+{{< include ../code/demos/rows.php >}}
+```
+
+The loop opens in one PHP block and closes in another, so the HTML between them repeats once per book. **A database gives you rows in exactly this shape**, so this pattern returns in Experiment 5.
+
+## Useful functions
+
+| Function | Gives |
+|---|---|
+| `count($a)` | Number of values |
+| `array_sum($a)`, `max($a)`, `min($a)` | Total, largest, smallest |
+| `in_array($value, $a, true)` | Whether a **value** is present |
+| `array_key_exists($key, $a)` | Whether a **key** is present |
+| `array_search($value, $a)` | The key of the first match, or `false` |
+| `array_keys($a, $value)` | The keys of **all** matches |
+| `unset($a[$key])` | Removes one pair |
+
+::: {.callout-warning title="⚠️ Index 0 is not false, but if() thinks it is"}
+`array_search("red", ["red", "green"])` returns `0`, and `if (0)` is false. So `if (array_search(...))` says "not found" for the first item. Compare with `!== false`.
+:::
+
+::: {.callout-note title="✏️ Tasks"}
+1. What does `$colours[3]` give in Demo 1?
+2. Add a third book to Demo 2. How many other lines must change?
+:::
+
+::: {.callout-note collapse="true" title="Solutions"}
+1. A warning, *Undefined array key 3*. Three colours have the keys 0, 1 and 2.
+2. None. The loop handles any number of rows.
+:::
+
+## Next
+
+[Experiment 2](../experiments/exp02-arrays.qmd) uses all three kinds of array.

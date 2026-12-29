@@ -1,0 +1,73 @@
+---
+title: "Experiment N: Title"
+description: "One sentence: what the student builds. (CO?, M?.??)"
+order: 99
+draft: true            # delete this line to publish the page
+lab:
+  exp: "N"
+  title: "Title for the record"
+  aim: "To ..."
+  project: "expNN"
+  stack: "XAMPP (Apache and PHP)"
+  database: "None"
+  tables: "None"
+  entry: "index.php"
+  scripts: "index.php"
+---
+
+<!--
+Copy to experiments/expNN-name.qmd and add the file to the sidebar in _quarto.yml.
+Keep every program in code/expNN/ and include it, as under Procedure below, so that
+`php code/test.php` can check it.
+-->
+
+::: {.callout-note title="Before you start"}
+Which module to read first.
+:::
+
+## Concept primer
+
+## Practice demos
+
+### Demo 1
+
+## Anatomy of the program
+
+### Common mistakes
+
+## Where this fits in a full application
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Create the file `index.php` in the folder `expNN` and type the program.
+2. Open `http://localhost/wplab/expNN/index.php`.
+
+```{.php filename="index.php"}
+{{< include ../code/expNN/index.php >}}
+```
+
+### Sample UI
+
+::: {.screenshot-slot}
+Paste your own screenshot here.
+:::
+
+### Result
+
+The program was run and the output was verified.
+
+## Legacy manual notes
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. First task.
+:::
+
+## Viva questions
+
+::: {.callout-note collapse="true" title="Answers"}
+1. First answer.
+:::

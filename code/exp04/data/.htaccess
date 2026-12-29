@@ -1,0 +1,2 @@
+# Apache: refuse every direct request for files in this folder.
+Require all denied

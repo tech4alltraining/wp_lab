@@ -1,0 +1,209 @@
+---
+title: "Experiment 5: Banking system, insert and display"
+description: "Create a database in phpMyAdmin, then add accounts from a form and list them. (CO2, M2.03 and M2.04)"
+order: 5
+draft: true
+lab:
+  exp: "5"
+  title: "Banking system: create a table, insert and display records"
+  aim: "To create a database and table with a web-based administration tool, and to insert and display records from PHP."
+  project: "exp05"
+  stack: "XAMPP (Apache, PHP and MySQL/MariaDB)"
+  database: "bank"
+  tables: "accounts"
+  entry: "accounts_list.php"
+  scripts: "config.php, db.php, create_account.php, accounts_list.php"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Module 6](../modules/06-databases.qmd). Its two demos must work, because this experiment uses the same `config.php` and `db.php`.
+:::
+
+## Concept primer
+
+Experiment 4 had one page that wrote a file and one that read it. This experiment has the same two pages, with a table in place of the file.
+
+```{mermaid}
+flowchart LR
+    F[Form] -->|POST| C[create_account.php]
+    C -->|INSERT| D[(accounts)]
+    C -->|redirect| L[accounts_list.php]
+    D -->|SELECT| L
+    L --> H[HTML table]
+```
+
+### Let the table protect itself
+
+A file accepts anything. A table has rules, and MySQL refuses a row that breaks them, whichever program sends it.
+
+| Column | Rule | Effect |
+|---|---|---|
+| `account_no` | `INT PRIMARY KEY` | A number, never repeated |
+| `customer_name` | `VARCHAR(50) NOT NULL` | At most 50 characters, never missing |
+| `account_type` | `ENUM('Savings', 'Current')` | One of these two words |
+| `balance` | `DECIMAL(10,2)` | Exact, with two decimals |
+
+PHP still checks first, so that it can show a helpful message. The table's rules are the second line of defence.
+
+**Money is never `FLOAT`.** `FLOAT` stores an approximate value. We stored 1234567.89 in both types: `FLOAT` gave back 1234570, and `DECIMAL(10,2)` gave back 1234567.89.
+
+## Practice demos
+
+### Demo 1: watch phpMyAdmin write SQL
+
+In phpMyAdmin, open `practice` and then `books`, and choose **Insert**. Fill in a title and a price, leave `id` empty, and press **Go**. phpMyAdmin shows the `INSERT` statement it ran.
+
+### Demo 2: break a rule on purpose
+
+After step 3 of the Procedure, run this in the SQL tab **twice**:
+
+```sql
+INSERT INTO bank.accounts VALUES (1, 'Test', 'Savings', 100);
+```
+
+The second time MySQL answers *Duplicate entry '1' for key 'PRIMARY'*. The program has to deal with this same error. Then remove the row:
+
+```sql
+DELETE FROM bank.accounts WHERE account_no = 1;
+```
+
+## Anatomy of the program
+
+| File | Job |
+|---|---|
+| `wplab/config.php` | Your user name and password. Never uploaded |
+| `wplab/db.php` | Defines `connect()` |
+| `exp05/create_account.php` | Form, checks, `INSERT`, redirect |
+| `exp05/accounts_list.php` | `SELECT` and the table |
+
+The insert follows the steps from Module 6: prepare, bind, execute. The types are `"isss"`: one whole number and three texts. The balance is sent as text so that it reaches `DECIMAL` exactly as typed.
+
+::: {.callout-important title="🔓 New syntax: try and catch"}
+When a query fails, mysqli **throws an exception**: it stops the program unless something catches it.
+
+```php
+try {
+    mysqli_stmt_execute($stmt);
+} catch (mysqli_sql_exception $e) {
+    // runs only if the query failed
+}
+```
+
+`$e->getCode()` gives MySQL's error number, and 1062 means "duplicate". The program handles that one, and uses `throw $e` to pass on any other, because hiding an unknown error makes it hard to find.
+:::
+
+### Common mistakes
+
+| You see | Cause | Do this |
+|---|---|---|
+| *Access denied for user* | Wrong name or password in `config.php` | Compare with the user you made in Module 6 |
+| *Unknown database 'bank'* | The script was not run | Run `schema.sql` |
+| *No connection could be made* or *Connection refused* | MySQL is not started | Start it in XAMPP |
+| *Failed to open stream: config.php* | Only `config.example.php` exists | Save your copy as `config.php` |
+| *The number of elements in the type definition string must match...* | `"isss"` does not have one letter for each `?` | Count both |
+
+## Where this fits in a full application
+
+This is the first program with all three tiers: the browser shows, PHP decides, MySQL keeps. Every page of your open-ended project will be a form page like `create_account.php` or a list page like `accounts_list.php`.
+
+{{< include /templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+1. Start Apache and MySQL, and open `http://localhost/phpmyadmin`.
+2. Check that `config.php` and `db.php` from Module 6 are in the folder `wplab`.
+3. Open the **SQL** tab, paste `schema.sql` and press **Go**. Then open `bank` and `accounts`, and look at the **Structure** tab.
+4. In `wplab`, create the folder `exp05` and save the two programs in it.
+5. Open `http://localhost/wplab/exp05/accounts_list.php`. It says "No accounts yet."
+6. Create at least five accounts, and test every row of the test table.
+7. Open the `accounts` table in phpMyAdmin and compare it with your page.
+
+```{.sql filename="exp05/schema.sql"}
+{{< include ../code/exp05/schema.sql >}}
+```
+
+```{.php filename="wplab/config.php"}
+{{< include ../code/config.example.php >}}
+```
+
+```{.php filename="wplab/db.php"}
+{{< include ../code/db.php >}}
+```
+
+```{.php filename="exp05/create_account.php"}
+{{< include ../code/exp05/create_account.php >}}
+```
+
+```{.php filename="exp05/accounts_list.php"}
+{{< include ../code/exp05/accounts_list.php >}}
+```
+
+| Account no. | Name | Type | Balance | Expected |
+|---|---|---|---|---|
+| 101 | Anu | Savings | 1500.75 | Account Created Successfully |
+| 102 | Rahul D'Souza | Current | 25000 | Account Created Successfully |
+| 101 | Balaji | Savings | 500 | Account number 101 already exists. |
+| abc | Balaji | Savings | 500 | Enter an account number from 1 to 999999. |
+| 103 | Balaji | Savings | -5 | Enter a balance from 0 to 99999999. |
+
+### Sample UI
+
+Layout: `create_account.php` shows a form with three boxes and a dropdown, with an error box above it. `accounts_list.php` shows a message and a table with four columns.
+
+![The list after creating an account](../images/exp05-list.png){.shot}
+
+![A repeated account number is refused](../images/exp05-form.png){.shot}
+
+::: {.screenshot-slot}
+Paste your own screenshots here, including the accounts table in phpMyAdmin.
+:::
+
+### Result
+
+The database and table were created with phpMyAdmin, and account details were inserted and displayed from PHP.
+
+## Legacy manual notes
+
+This is Experiment 19 of the printed manual.
+
+::: {.callout-warning title="⚠️ What differs from the printed manual"}
+- **SQL injection.** The manual joins `$_POST` values into the query. Even an honest name breaks it: `D'Souza` gives *You have an error in your SQL syntax*. Here the values are sent separately.
+- **The password is in the program.** The manual writes `"root"` and an empty password in `db.php`. Here they are in `config.php`.
+- **`FLOAT` for money** loses paise, as shown above.
+- **No checks.** An empty form or a repeated number gives a raw PHP error in the manual's version.
+- **Rows are printed without `htmlspecialchars`**, which allows XSS.
+:::
+
+## Practice tasks
+
+::: {.callout-note title="✏️ Tasks"}
+1. Show the number of accounts and the total balance below the table. Let MySQL calculate them.
+2. Add a box that finds one account by its number.
+3. List only Savings or only Current accounts, chosen from a dropdown.
+4. Refuse a Savings account that opens with less than ₹500.
+:::
+
+::: {.callout-note collapse="true" title="Hints"}
+1. `SELECT COUNT(*) AS n, SUM(balance) AS total FROM accounts`, then `mysqli_fetch_assoc`.
+2. Follow `book-search.php` from Module 6, with `"i"` in place of `"s"`.
+3. `WHERE account_type = ?`. Use GET, because it only asks.
+4. One more `elseif`, after the check that the balance is a number.
+:::
+
+## Viva questions
+
+1. What does `PRIMARY KEY` guarantee?
+2. Why is the balance `DECIMAL` and not `FLOAT`?
+3. What does the `?` in a prepared statement stand for?
+4. PHP already checks the input. Why have rules in the table too?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. That no two rows have the same value in that column, and that it is never empty.
+2. `DECIMAL` is exact. `FLOAT` is approximate, so amounts can change.
+3. A value that is sent separately and is never read as SQL.
+4. Other programs, or phpMyAdmin, can also write to the table. And two people may add the same number at the same moment, which only the database can refuse.
+:::
+
+## Next
+
+[Experiment 6](exp06-crud.qmd) adds editing and deleting.

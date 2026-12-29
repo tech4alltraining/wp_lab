@@ -1,0 +1,77 @@
+---
+title: "Module 5: Files"
+description: "Keep data after the browser closes, by writing it to a file and reading it back."
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 3](../experiments/exp03-sessions-cookies.qmd).
+:::
+
+## Why files
+
+A session ends, and it belongs to one visitor. A **file** stays on the server and every visitor's request can use it. That makes it the simplest way to **store data permanently**.
+
+Working with a file has three steps: **open, use, close**.
+
+| Mode in `fopen` | Reads | Writes | If the file exists |
+|---|:-:|:-:|---|
+| `"r"` | yes | no | Starts at the beginning |
+| `"w"` | no | yes | **Erases it first** |
+| `"a"` | no | yes | Adds at the end |
+
+For small jobs PHP has shortcuts that do all three steps:
+
+| Function | Does |
+|---|---|
+| `file_get_contents($path)` | Reads the whole file into one text |
+| `file($path)` | Reads it into an array, one line per value |
+| `file_put_contents($path, $text)` | Writes, erasing what was there |
+| `file_put_contents($path, $text, FILE_APPEND)` | Adds at the end |
+
+`__DIR__` is the folder of the current script. Writing `__DIR__ . "/data/users.txt"` finds the file wherever the page was called from.
+
+## Practice demos
+
+### Demo 1: a visit log
+
+```{.php filename="visit-log.php"}
+{{< include ../code/demos/visit-log.php >}}
+```
+
+Two people may load the page at the same moment. `LOCK_EX` makes the second writer wait for the first, so their lines do not mix. `"\n"` ends the line.
+
+### Demo 2: a file that is not there
+
+```{.php filename="missing-file.php"}
+{{< include ../code/demos/missing-file.php >}}
+```
+
+Delete the `if` and keep only `file_get_contents`. PHP then prints a warning that shows visitors the folder names on your server.
+
+### Demo 3: a value that contains a comma
+
+One line per person, with commas between the values, is a format called **CSV** (comma-separated values). What if a name contains a comma?
+
+```{.php filename="csv-line.php"}
+{{< include ../code/demos/csv-line.php >}}
+```
+
+The stored line is `"Anu, K",anu@example.com,19`. `fputcsv` added the quotes, and `fgetcsv` used them to rebuild the name correctly. `php://memory` is a temporary file for testing.
+
+::: {.callout-important title="🔓 New syntax: escape: \"\""}
+`escape: ""` gives a value to the parameter called `escape`, skipping the ones before it. This is a **named argument** (PHP 8.0 and newer). It turns off an old backslash rule that can damage data; PHP 8.4 and newer warn when it is left out.
+:::
+
+::: {.callout-note title="✏️ Tasks"}
+1. In Demo 1, remove `FILE_APPEND | ` and refresh three times. What is the count?
+2. Which mode should a "clear the log" page use?
+:::
+
+::: {.callout-note collapse="true" title="Solutions"}
+1. Always 1, because each visit erases the file first.
+2. `"w"`, which empties the file.
+:::
+
+## Next
+
+[Experiment 4](../experiments/exp04-files.qmd) stores a form in `users.txt` and shows it as a table.
